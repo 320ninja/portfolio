@@ -84,7 +84,7 @@
    ========================================================================== */
 body{overflow-x:clip}   /* "hidden" turns body into a scroll box and breaks position:sticky */
 /* hero keeps its original 140px top padding: the straight flag line ends ~127px down */
-.globe-journey{position:relative;height:560vh;background:#030712}
+.globe-journey{position:relative;height:320vh;background:#030712}
 .gj-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .gj-sky{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 45%,#0d1f4d 0%,#030712 70%)}
 .gj-canvas{position:absolute;inset:0;opacity:var(--g-op,1)}
@@ -109,7 +109,7 @@ body{overflow-x:clip}   /* "hidden" turns body into a scroll box and breaks posi
 .gj-portrait .b6{left:-86%;top:56%;animation:ptFloat 6.2s ease-in-out -5s infinite;background:linear-gradient(rgba(14,14,20,.9),rgba(14,14,20,.9)) padding-box,linear-gradient(120deg,#d01020,#ff2e7e,#2d5bd8) border-box}
 .gj-cap3{bottom:7%;opacity:var(--c3o,0);translate:0 var(--c3y,30px)}
 @media (max-width:860px){
-  .globe-journey{height:420vh}
+  .globe-journey{height:260vh}
   .gj-portrait{width:min(190px,48vw)}
   .gj-portrait .b1{left:-34%;top:-8%}.gj-portrait .b2{right:-38%;top:auto;bottom:-16%}.gj-portrait .b3{left:-36%;bottom:4%}
   .gj-portrait .b4{right:-30%;top:4%}.gj-portrait .b5,.gj-portrait .b6{display:none}   /* phones: four chips, not six */

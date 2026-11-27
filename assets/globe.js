@@ -366,13 +366,13 @@ if (section && host && !reduce) {
     const toAsia = ss(p, 0.62, 0.72);
     const routesOn = ss(p, 0.68, 0.76) * (1 - ss(q, 0.55, 0.6));
 
-    idle += dt * 0.03 * (1 - focus);
-    const spin = idle + p * Math.PI * 2;                     // one full turn over the journey
+    idle += dt * 0.01 * (1 - focus);
+    const spin = NEPAL.y + 0.7 * (1 - ss(p, 0, 0.34)) + (idle - 2.4);  // a slow quarter-turn that settles on Nepal, no full spins
     const back = toAsia * (1 - home);
     const target = { y: lerp(NEPAL.y, ASIA.y, back), x: lerp(NEPAL.x, ASIA.x, back) };
     earth.rotation.y = lerp(spin, near(spin, target.y), focus);
     world.rotation.x = lerp(0.25 + (1 - enter) * 0.5, target.x, focus);
-    world.rotation.z = (1 - enter) * -1.4;
+    world.rotation.z = (1 - enter) * -0.3;
 
     const zoom = 1 + dive * 0.7 + back * 0.25 * (1 - dive) + home * 0.9;
     world.scale.setScalar(lerp(0.35, 1, enter) * zoom * (1 + open * 1.6));
@@ -429,7 +429,7 @@ if (section && host && !reduce) {
     });
 
     // the red plane keeps circling, except in the Nepal close-up
-    orbit.rotation.y += dt * 0.55;
+    orbit.rotation.y += dt * 0.2;
     orbit.visible = trail.visible = dive < 0.2 && home < 0.2;
     jet.getWorldPosition(tmp); history.unshift(tmp.clone()); if (history.length > TRAIL) history.pop();
     history.forEach((v, i) => { trailPos.set([v.x, v.y, v.z], i * 3); const k = 1 - i / TRAIL; trailCol.set([k, k * 0.1, k * 0.15], i * 3); });
