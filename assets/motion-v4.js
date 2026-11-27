@@ -169,8 +169,47 @@
     new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { footer.classList.add('f-in'); o.disconnect(); } }), { threshold: 0.05 }).observe(footer);
   }
 
+  /* ---------- section transitions: each section unrolls up from below and folds back as it leaves ---------- */
+  const folds = $$('.zoomer');
+  const foldTick = () => {
+    if (reduce) return;
+    const vh = innerHeight, band = vh * 0.6;
+    for (const el of folds) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      const enter = clamp((vh - r.top) / band, 0, 1), leave = clamp(r.bottom / band, 0, 1);
+      const ein = 1 - Math.pow(1 - enter, 3), eout = 1 - Math.pow(1 - leave, 3);
+      let rot = 0, oy = '50%';
+      if (enter < 1) { rot = (1 - ein) * 18; oy = '0%'; }            // hinge at the top: the page lifts up towards you
+      else if (leave < 1) { rot = -(1 - eout) * 14; oy = '100%'; }  // hinge at the bottom: the page folds away
+      el.style.setProperty('--zr', rot.toFixed(2) + 'deg');
+      el.style.setProperty('--zoy', oy);
+      el.style.setProperty('--zsh', (Math.abs(rot) / 18).toFixed(3));
+    }
+  };
+
+  /* ---------- paragraphs and headings: masked wipe-in, headings drift and tighten into place ---------- */
+  const paras = $$('.section p, .footer p').filter(p => p.textContent.trim().length > 40 && !p.closest('.skill, .work-card, .step, .t-card, .modal, .form, .sk-slide, .wk-slide'));
+  paras.forEach(p => p.classList.add('p-rev'));
+  const heads = $$('.section-head .h2, .about-copy .h2, .contact .h2');
+  heads.forEach(h => h.classList.add('h-drift'));
+  if (reduce) paras.forEach(p => p.classList.add('p-in'));
+  // checked by position on scroll: an IntersectionObserver never fires here because the clip-path hides the target
+  let waiting = paras.slice();
+  const headTick = () => {
+    if (reduce) return;
+    const vh = innerHeight;
+    if (waiting.length) waiting = waiting.filter(p => { const r = p.getBoundingClientRect(); if (r.top < vh * 0.9 && r.bottom > 0) { p.classList.add('p-in'); return false; } return true; });
+    heads.forEach(h => {
+      const r = h.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      const k = clamp((vh * 0.95 - r.top) / (vh * 0.55), 0, 1), e = 1 - Math.pow(1 - k, 3);
+      h.style.setProperty('--hx', ((1 - e) * -36).toFixed(1) + 'px');
+      h.style.setProperty('--hs', ((1 - e) * 0.06).toFixed(3) + 'em');
+    });
+  };
+
   let ticking = false;
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { procTick(); ttTick(); ticking = false; }); } };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { procTick(); ttTick(); foldTick(); headTick(); ticking = false; }); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
