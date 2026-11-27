@@ -171,7 +171,7 @@ $('#filters').innerHTML = [['all', 'All'], ['web', 'Web'], ['design', 'Design'],
 $('#workGrid').innerHTML = PROJECTS.map((p, i) => `
   <button class="work-card ${i===PROJECTS.length-1&&PROJECTS.length%2?'full':(Math.floor(i/2)%2?(i%2?'wide':'narrow'):(i%2?'narrow':'wide'))}" data-id="${p.id}" data-cat="${p.cat}" style="--cat:${CAT[p.cat].c};--c1:${p.c1}" aria-label="${p.ext ? 'Visit website' : 'Open live demo'}: ${p.t}">
     <div class="wc-media">
-      <img src="assets/shots/${p.id}.jpg" alt="${p.t} screenshot" loading="lazy" onerror="this.remove()">
+      <img src="assets/shots/${p.id}.jpg?v=d1127r" alt="${p.t} screenshot" loading="lazy" onerror="this.remove()">
       ${p.vid ? `<video class="wc-vid" muted loop playsinline preload="none" poster="media/img/poster-${p.vid}.jpg"><source src="media/video/${p.vid}.mp4" type="video/mp4"></video><span class="wc-play"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Hover to preview</span>` : ''}
       <span class="wc-badge"><i></i>${CAT[p.cat].n}</span><span class="wc-live">LIVE</span>
     </div>
