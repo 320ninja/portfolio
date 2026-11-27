@@ -9,6 +9,10 @@
 .pill .dot,.pill .np-flag{flex:none}
 .np-flag{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
 
+/* ---------- tighter rhythm between sections ---------- */
+.section{padding:clamp(40px,5vw,72px) 0}
+.section-head{margin-bottom:36px}
+
 /* ---------- hero aurora: slow drifting colour behind the constellation ---------- */
 .hero-aurora{position:absolute;inset:-10% -5%;pointer-events:none;z-index:0;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
 .hero-aurora i{position:absolute;border-radius:50%;will-change:transform}
@@ -92,7 +96,7 @@
 @keyframes foot-run{to{left:100%}}
 .foot-glow{position:absolute;left:50%;bottom:-40%;width:min(1200px,120vw);aspect-ratio:2/1;transform:translateX(-50%);z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent);filter:blur(30px);animation:glow 12s ease-in-out infinite alternate}
-.foot-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 48px;flex-wrap:wrap;padding:clamp(70px,10vw,120px) 0 clamp(50px,7vw,80px);border-bottom:1px solid var(--line)}
+.foot-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 48px;flex-wrap:wrap;padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
 .foot-h{max-width:760px;font-size:clamp(36px,5.6vw,76px)}
 .foot-cta-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .foot-mail{font-family:var(--display);font-size:clamp(18px,1.8vw,22px);letter-spacing:-.02em;color:var(--mute);position:relative;padding-bottom:4px}
