@@ -160,3 +160,8 @@ body:has(.modal:not([hidden])) .to-top{opacity:0;pointer-events:none}
 .t-nav{margin-top:24px}
 .contact-links{margin-top:24px}
 @media (max-width:640px){.section{padding:20px 0}.section-head{margin-bottom:18px}.hero-meta{margin-top:32px}}
+/* skill cards: a taller, brighter video window so more of each clip shows */
+.skill-media{height:clamp(220px,18vw,290px)}
+.skill-media video{filter:saturate(.95) brightness(.9)}
+.skill-media::after{background:linear-gradient(180deg,transparent 58%,var(--card))}
+@media(max-width:560px){.skill-media{height:190px}}
