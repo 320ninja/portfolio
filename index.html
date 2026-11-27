@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=1794470042">
-<link rel="stylesheet" href="assets/motion-v3.css?v=14">
+<link rel="stylesheet" href="assets/motion-v3.css?v=21">
+<link rel="stylesheet" href="assets/motion-v4.css?v=1">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="ld-logo">nin<span>ja</span>.</div><div class="ld-num" id="ldNum">0</div><div class="ld-bar"><i id="ldBar"></i></div></div>
@@ -133,7 +134,12 @@
 <section id="skills" class="section">
   <div class="container">
     <div class="section-head"><p class="eyebrow reveal">What I do</p><h2 class="h2 reveal">Skills that <em class="serif">ship.</em></h2></div>
-    <div class="skills-grid" id="skillsGrid"></div>
+    <div class="sk-carousel" id="skCarousel" aria-roledescription="carousel" aria-label="Skills">
+      <button type="button" class="sk-btn sk-prev" aria-label="Previous skill">&#8592;</button>
+      <div class="skills-grid sk-stage" id="skillsGrid" tabindex="0"></div>
+      <button type="button" class="sk-btn sk-next" aria-label="Next skill">&#8594;</button>
+    </div>
+    <div class="sk-dots" id="skDots" role="tablist" aria-label="Choose a skill"></div>
   </div>
 </section>
 
@@ -144,7 +150,13 @@
       <div class="filters reveal" id="filters" role="tablist"></div>
     </div>
     <p class="work-note reveal">Every card opens a real, working app, not a screenshot. Try swiping in the dating app, bidding on a house, booking a tour, dragging tasks or training a neural net.</p>
-    <div class="work-grid" id="workGrid"></div>
+    <div class="wk-carousel" id="wkCarousel" aria-roledescription="carousel" aria-label="Selected work">
+      <button type="button" class="sk-btn wk-prev" aria-label="Previous project">&#8592;</button>
+      <div class="work-grid wk-stage" id="workGrid" tabindex="0"></div>
+      <button type="button" class="sk-btn wk-next" aria-label="Next project">&#8594;</button>
+    </div>
+    <div class="sk-dots wk-dots" id="wkDots" aria-hidden="true"></div>
+    <p class="wk-count" id="wkCount" aria-live="polite"></p>
   </div>
 </section>
 
@@ -266,8 +278,9 @@
   </div>
 </div>
 
-<script src="assets/main.js?v=1794470042"></script>
-<script src="assets/motion-v3.js?v=7"></script>
-<script type="module" src="assets/globe.js?v=10"></script>
+<script src="assets/main.js?v=1794470045"></script>
+<script src="assets/motion-v3.js?v=21"></script>
+<script src="assets/motion-v4.js?v=1"></script>
+<script type="module" src="assets/globe.js?v=11"></script>
 </body>
 </html>

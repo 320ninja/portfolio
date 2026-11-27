@@ -298,7 +298,7 @@ if (section && host && !reduce) {
     const curve = new THREE.QuadraticBezierCurve3(kathmandu, apex, to);
     const geo = new THREE.TubeGeometry(curve, 80, 0.0032, 6);
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#ff2a3a', transparent: true, opacity: 0.9 }));
-    const tag = label(`${d.name} · ${kmBetween(KATHMANDU, d).toLocaleString('en')} km`, { height: 0.065 });
+    const tag = label(d.name, { height: 0.065 });   // city name only, no distance
     tag.position.copy(to.clone().multiplyScalar(1.06)); routeLabels.push(tag);
     const dot = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 12), new THREE.MeshBasicMaterial({ color: '#ffc46b' })); dot.position.copy(to);
     const jet = plane(); jet.scale.setScalar(0.45);

@@ -136,3 +136,110 @@ body{overflow-x:clip}   /* "hidden" turns body into a scroll box and breaks posi
 .gj-canvas canvas{background:transparent}
 /* style.css hides every .pt-photo until the hero portrait gets .in; the globe portrait drives its own reveal */
 .gj-portrait .pt-photo{opacity:1;scale:1;filter:none;transition:none}
+
+/* ==========================================================================
+   Skills: swipeable 3D coverflow carousel. One card in front, neighbours turn away in depth.
+   ========================================================================== */
+.sk-carousel{position:relative;perspective:1400px;padding:10px 0 20px}
+.sk-carousel .skills-grid.sk-stage{display:block;position:relative;transform-style:preserve-3d;touch-action:pan-y;user-select:none;outline:none;min-height:420px}
+.sk-stage:focus-visible{outline:2px solid var(--acc);outline-offset:10px;border-radius:var(--r)}
+.sk-slide{--w:min(560px,84vw);position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w) / -2);
+  transform:translateX(calc(var(--d,0) * 62%)) translateZ(calc(var(--ad,0) * -220px)) rotateY(calc(var(--d,0) * -38deg));
+  opacity:clamp(0,calc(3 - var(--ad,0)),1);filter:brightness(calc(1 - min(var(--ad,0),2) * .28));
+  transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .65s ease;will-change:transform}
+.sk-slide:not(.on){cursor:pointer}
+.sk-slide:not(.on) .skill{pointer-events:none}
+.sk-slide .skill,.sk-slide .skill.in{translate:none;rotate:none}
+.sk-slide.on .skill{box-shadow:0 40px 110px -40px color-mix(in srgb,var(--c) 55%,transparent)}
+.skills-grid>.sk-slide:last-child .skill{grid-column:auto}
+.sk-btn{position:absolute;top:50%;z-index:30;translate:0 -50%;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--ink);
+  background:rgba(14,14,20,.7);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,border-color .3s,scale .3s var(--ease)}
+.sk-btn:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,rgba(14,14,20,.8));scale:1.08}
+.sk-btn:active{scale:.94}
+.sk-prev{left:max(0px,calc(50% - 560px))}.sk-next{right:max(0px,calc(50% - 560px))}
+.sk-dots{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.sk-dots button{width:9px;height:9px;padding:0;border-radius:99px;background:rgba(255,255,255,.25);transition:width .4s var(--ease),background .3s}
+.sk-dots button.on{width:28px;background:var(--grad)}
+@media (max-width:860px){
+  .sk-slide{--w:84vw;transform:translateX(calc(var(--d,0) * 80%)) translateZ(calc(var(--ad,0) * -200px)) rotateY(calc(var(--d,0) * -42deg))}
+  .sk-btn{width:44px;height:44px;font-size:17px;top:auto;bottom:-62px;translate:none}
+  .sk-prev{left:16px}.sk-next{right:16px}
+  .sk-dots{margin:30px 60px 0}
+}
+@media (prefers-reduced-motion:reduce){.sk-slide{transition:none}}
+
+/* Testimonials: same 3D coverflow as the skills (main.js picks the active card) */
+.t-wrap.t-cf{overflow:visible;perspective:1400px;padding:10px 0 10px}
+.t-cf .t-track{transform:none!important;display:block;position:relative;transform-style:preserve-3d;touch-action:pan-y;user-select:none}
+.t-cf .t-card{--w:min(760px,84vw);position:absolute;left:50%;top:0;width:var(--w);margin:0 0 0 calc(var(--w) / -2);padding:clamp(24px,3.4vw,44px);
+  border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)) ,var(--card);border:1px solid var(--line2);
+  box-shadow:0 40px 100px -45px rgba(0,0,0,.9);opacity:clamp(0,calc(3 - var(--ad,0)),1);
+  transform:translateX(calc(var(--d,0) * 60%)) translateZ(calc(var(--ad,0) * -220px)) rotateY(calc(var(--d,0) * -36deg));
+  filter:brightness(calc(1 - min(var(--ad,0),2) * .3));rotate:none;scale:none;
+  transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .65s ease,box-shadow .5s}
+.t-cf .t-card.side-l,.t-cf .t-card.side-r{rotate:none;scale:none;filter:brightness(calc(1 - min(var(--ad,0),2) * .3))}
+.t-cf .t-card.on{box-shadow:0 50px 120px -45px color-mix(in srgb,var(--acc) 50%,transparent),0 0 0 1px rgba(255,255,255,.06)}
+.t-cf .t-card:not(.on){cursor:pointer}
+.t-cf .t-card blockquote{font-size:clamp(20px,2.4vw,32px)}
+.t-stars{color:#ffb02e;letter-spacing:.18em;font-size:15px;margin-bottom:14px}
+.t-cf>.edge{display:none}
+@media (max-width:860px){.t-cf .t-card{--w:86vw;transform:translateX(calc(var(--d,0) * 82%)) translateZ(calc(var(--ad,0) * -200px)) rotateY(calc(var(--d,0) * -42deg))}}
+@media (prefers-reduced-motion:reduce){.t-cf .t-card{transition:none}}
+
+/* ==========================================================================
+   Selected work: same 3D coverflow. Filters still choose which projects are in the deck.
+   ========================================================================== */
+.wk-carousel{position:relative;perspective:1600px;padding:10px 0 20px}
+.wk-carousel .work-grid.wk-stage{display:block;position:relative;transform-style:preserve-3d;touch-action:pan-y;user-select:none;outline:none;min-height:300px}
+.wk-stage:focus-visible{outline:2px solid var(--acc);outline-offset:10px;border-radius:var(--r)}
+.wk-slide{--w:min(760px,84vw);position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w) / -2);
+  transform:translateX(calc(var(--d,0) * 60%)) translateZ(calc(var(--ad,0) * -240px)) rotateY(calc(var(--d,0) * -36deg));
+  opacity:clamp(0,calc(3 - var(--ad,0)),1);filter:brightness(calc(1 - min(var(--ad,0),2) * .3));
+  transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease,filter .65s ease;will-change:transform}
+.wk-slide .work-card,.wk-slide .work-card.wide,.wk-slide .work-card.narrow,.wk-slide .work-card.full{width:100%;grid-column:auto;opacity:1;translate:none}
+.wk-slide .work-card .wc-media,.wk-slide .work-card.full .wc-media{height:calc(var(--w) * .5)}
+.wk-slide:not(.on){cursor:pointer}
+.wk-slide:not(.on) .work-card{pointer-events:none}
+.wk-slide.on .work-card{box-shadow:0 50px 120px -45px var(--cat)}
+.wk-prev{left:max(0px,calc(50% - 600px))}.wk-next{right:max(0px,calc(50% - 600px))}
+.wk-count{text-align:center;color:var(--mute);font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+  .wk-slide{--w:86vw;transform:translateX(calc(var(--d,0) * 80%)) translateZ(calc(var(--ad,0) * -200px)) rotateY(calc(var(--d,0) * -42deg))}
+  .wk-prev,.wk-next{top:auto;bottom:-62px;translate:none}
+  .wk-prev{left:16px}.wk-next{right:16px}
+  .wk-dots{margin:30px 60px 0}
+}
+@media (prefers-reduced-motion:reduce){.wk-slide{transition:none}}
+
+/* Client feedback: white review cards like the Nepal Yatra reviews */
+.t-cf .t-card{background:#fff;border:1px solid #e3e7ef;border-radius:10px;color:#0b1426;box-shadow:0 30px 70px -35px rgba(0,0,0,.75)}
+.t-cf .t-card.on{box-shadow:0 40px 100px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.4)}
+.t-cf .t-card::before{content:'\201D';position:absolute;right:28px;top:14px;font-family:var(--serif);font-size:64px;line-height:1;color:#d9dee7;pointer-events:none}
+.t-cf .t-card blockquote{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#0b1426;font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.5;font-size:clamp(17px,1.9vw,24px);transition:color .6s}
+.t-cf .t-card.on blockquote{color:#d01020}
+.t-cf .t-card blockquote::before{display:none}
+.t-cf .t-stars{color:#d01020;font-size:18px;letter-spacing:.12em}
+.t-cf .t-who{margin-top:24px;padding-top:20px;border-top:1px solid #d9dee7}
+.t-cf .t-who b{color:#0b1426}.t-cf .t-who span{color:#5b6478}
+.t-cf .t-av{box-shadow:0 0 0 3px #fff,0 0 0 4px #d9dee7}
+
+/* slides moving in 3D must never make the browser re-anchor the page scroll */
+.sk-carousel,.wk-carousel,.t-wrap,.sk-dots,.wk-count{overflow-anchor:none}
+
+/* Fix: gradient italic words in split headings ("All", "ship.", "better.") could vanish in GPU Chrome, because the
+   gradient was clipped to text on the <em> while its word span is blurred/moved on its own layer.
+   Paint the gradient on the word span itself. */
+.h2.split em.serif,.h2.split .serif{background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;color:inherit}
+.h2.split em.serif .w>span,.h2.split .serif .w>span{background:linear-gradient(100deg,var(--acc),var(--acc2),#ffb02e,var(--acc));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:serif-sheen 7s linear infinite;padding-right:.08em}
+@media (prefers-reduced-motion:reduce){.h2.split em.serif .w>span,.h2.split .serif .w>span{animation:none}}
+
+/* Cinematic zoom in / out between sections (values come from motion-v3.js on scroll) */
+.zoomer{scale:var(--zs,1);opacity:var(--zo,1);translate:0 var(--zy,0px);transform-origin:50% 50%;will-change:scale,opacity}
+@media (prefers-reduced-motion:reduce){.zoomer{scale:none;opacity:1;translate:none;will-change:auto}}
+
+/* Scroll-pinned sliders: the section's content sticks while the extra scroll below it flips the cards */
+.deck-pinned{overflow:visible}
+.deck-pin{position:sticky;z-index:1}
+.deck-spacer{pointer-events:none}
+.deck-pinned .section-head{margin-bottom:28px}
