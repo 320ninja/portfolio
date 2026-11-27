@@ -138,10 +138,10 @@ const PROCESS = [
   ['Launch & grow', 'Deployment, SEO, analytics and a hand-over session, plus 30 days of free support after launch.', 'Ongoing']
 ];
 const TESTI = [
-  ['nin ja rebuilt our café website and online ordering in three weeks. Pickup orders went up 40% in the first month, and the site finally looks like us.', 'Sujata Shrestha', 'Owner, Himalayan Brew House', '#ff5b2e', 48],
+  ['ninja rebuilt our café website and online ordering in three weeks. Pickup orders went up 40% in the first month, and the site finally looks like us.', 'Sujata Shrestha', 'Owner, Himalayan Brew House', '#ff5b2e', 48],
   ['The brand identity and launch video were so consistent it felt like one agency did everything. Turns out it was one very talented person.', 'Rohan Karki', 'Founder, Saathi Rides', '#4f8cff', 52],
   ['Our support chatbot now answers 70% of customer questions automatically. Setup was smooth and everything was explained clearly.', 'Anjali Gurung', 'Ops lead, Kora Travels', '#38e8b0', 45],
-  ['Fast, reliable and genuinely creative. Our YouTube retention jumped after nin ja took over editing. We have not looked back.', 'Bikash Thapa', 'Creator, 450k subscribers', '#ffb02e', 57]
+  ['Fast, reliable and genuinely creative. Our YouTube retention jumped after ninja took over editing. We have not looked back.', 'Bikash Thapa', 'Creator, 450k subscribers', '#ffb02e', 57]
 ];
 const ROLES = ['App Developer', 'Web Developer', 'SaaS Builder', 'Brand Designer', 'Video Editor', 'AI Builder', 'Social Media Manager', 'Digital Marketer', 'SEO Expert', 'Growth Partner'];
 const TOOLS = ['React', 'Next.js', 'Figma', 'After Effects', 'Premiere Pro', 'Illustrator', 'Python', 'DaVinci Resolve', 'Tailwind', 'OpenAI', 'Photoshop', 'Node.js', 'Blender', 'TypeScript', 'Meta Ads', 'Google Ads', 'Search Console', 'Ahrefs', 'Stripe', 'Supabase', 'HubSpot'];
@@ -465,7 +465,7 @@ form.addEventListener('submit', e => {
   try { const l = JSON.parse(localStorage.getItem('nj-messages') || '[]'); l.push(data); localStorage.setItem('nj-messages', JSON.stringify(l)); } catch (_) {}
   const btn = $('#sendBtn'); btn.disabled = true; btn.innerHTML = 'Sending…';
   setTimeout(() => {
-    const body = encodeURIComponent(`Hi nin ja,\n\n${data.msg}\n\nNeed: ${data.need.join(', ')}\nBudget: ${data.budget}\n\n${data.name} (${data.email})`);
+    const body = encodeURIComponent(`Hi ninja,\n\n${data.msg}\n\nNeed: ${data.need.join(', ')}\nBudget: ${data.budget}\n\n${data.name} (${data.email})`);
     $('#formOk').hidden = false;
     $('#formOk').innerHTML = `Thanks ${data.name.split(' ')[0].replace(/</g, '')}! Your message is ready. <a href="mailto:hello@ninja.com.np?subject=${encodeURIComponent('New project: ' + data.need.join(', '))}&body=${body}" style="text-decoration:underline">Click here to send it from your email app</a> and I'll reply within 24 hours.`;
     btn.innerHTML = 'Message ready ✓';
