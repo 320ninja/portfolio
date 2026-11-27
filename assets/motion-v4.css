@@ -165,3 +165,28 @@ body:has(.modal:not([hidden])) .to-top{opacity:0;pointer-events:none}
 .skill-media video{filter:saturate(.95) brightness(.9)}
 .skill-media::after{background:linear-gradient(180deg,transparent 58%,var(--card))}
 @media(max-width:560px){.skill-media{height:190px}}
+/* process cards: red hover with lift, glow and a few small moving details */
+.process .step{--red:#ff2a3a;--red2:#ff6a5c;transition:filter .6s,opacity .6s,background .45s,box-shadow .45s,scale .5s cubic-bezier(.34,1.56,.64,1),rotate .5s cubic-bezier(.34,1.56,.64,1),clip-path .9s,transform .9s}
+.process .step.in{animation:step-float 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.5s)}
+@keyframes step-float{0%,100%{translate:0 var(--sy,0px)}50%{translate:0 calc(var(--sy,0px) - 6px)}}
+.process .step:hover{scale:1.035;rotate:-.6deg;background:linear-gradient(160deg,color-mix(in srgb,var(--red) 16%,transparent),color-mix(in srgb,var(--red) 4%,transparent) 70%);
+  box-shadow:0 30px 70px -34px var(--red),inset 0 0 0 1px color-mix(in srgb,var(--red) 55%,transparent);animation-play-state:paused}
+.process .step:nth-child(even):hover{rotate:.6deg}
+.process .step::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--red) 30%,transparent),transparent 70%);transition:opacity .4s}
+.process .step:hover::after{opacity:1}
+.process .step:hover::before{background:linear-gradient(90deg,var(--red),var(--red2),var(--red));background-size:200% 100%;animation:step-line 1.6s linear infinite}
+@keyframes step-line{to{background-position:-200% 0}}
+.process .step:hover h3{background:linear-gradient(90deg,#fff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;translate:4px 0;transition:translate .45s cubic-bezier(.34,1.56,.64,1)}
+.process .step h3{transition:translate .45s cubic-bezier(.34,1.56,.64,1),opacity .7s,transform .7s}
+.process .step:hover .n{background:linear-gradient(90deg,var(--red),var(--red2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:step-pop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes step-pop{0%{scale:1}40%{scale:1.35;rotate:-8deg}100%{scale:1;rotate:0deg}}
+.process .step small{transition:color .3s,border-color .3s,background .3s,translate .45s cubic-bezier(.34,1.56,.64,1),opacity .7s,transform .7s}
+.process .step:hover small{color:#fff;border-color:var(--red);background:color-mix(in srgb,var(--red) 30%,transparent);translate:6px 0}
+.process .step p{transition:color .3s,opacity .7s,transform .7s}
+.process .step:hover p{color:color-mix(in srgb,#fff 82%,var(--red))}
+@media (prefers-reduced-motion:reduce){.process .step.in,.process .step:hover::before,.process .step:hover .n{animation:none}.process .step:hover{scale:none;rotate:none}}
+/* skills deck: the stage hugs the front card, dots sit right under it */
+.sk-carousel .skills-grid.sk-stage{min-height:0;transition:height .5s cubic-bezier(.22,1,.36,1)}
+.sk-dots{margin-top:14px}
+@media(max-width:640px){.sk-dots{margin:16px 60px 0}}

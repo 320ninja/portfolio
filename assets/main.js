@@ -174,7 +174,7 @@ $('#workGrid').innerHTML = PROJECTS.map((p, i) => `
     <div class="wc-body"><div><h3>${String(i + 1).padStart(2, '0')} · ${p.t}</h3><p>${p.sub}</p><div class="wc-tags">${p.stack.slice(0, 3).map(s => `<span>${s}</span>`).join('')}</div></div><span class="wc-arrow">↗</span></div>
   </button>`).join('');
 
-$('#processList').innerHTML = PROCESS.map(([h, p, t], i) => `<div class="step"><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p><small>${t}</small></div>`).join('');
+$('#processList').innerHTML = PROCESS.map(([h, p, t], i) => `<div class="step" style="--i:${i}"><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p><small>${t}</small></div>`).join('');
 
 $('#tTrack').innerHTML = TESTI.map(([q, n, r, c, av]) => `<div class="t-card"><blockquote>${q}</blockquote><div class="t-who"><span class="t-av" style="background:${c}"><img src="https://i.pravatar.cc/150?img=${av}" alt="${n}" loading="lazy"></span><div><b>${n}</b><span>${r}</span></div></div></div>`).join('');
 $('#tDots').innerHTML = TESTI.map((_, i) => `<i data-i="${i}" class="${i ? '' : 'on'}"></i>`).join('');

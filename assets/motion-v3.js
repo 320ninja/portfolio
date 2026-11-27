@@ -119,7 +119,7 @@ setTimeout(() => pinned.forEach(d => {
   dotsBox.innerHTML = cards.map((c, k) => `<button type="button" role="tab" aria-label="${(c.querySelector('h3') || {}).textContent || 'Skill ' + (k + 1)}"></button>`).join('');
   const dots = $$('button', dotsBox);
   let cur = 0;
-  const fit = () => { stage.style.height = Math.max(...cards.map(c => c.offsetHeight)) + 'px'; };
+  const fit = () => { stage.style.height = (cards[cur] || cards[0]).offsetHeight + 'px'; };   // hug the front card, so no empty band under it
   const layout = () => {
     slides.forEach((s, k) => {
       let d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
@@ -130,6 +130,7 @@ setTimeout(() => pinned.forEach(d => {
       if (v) { if (d === 0 && !reduce) v.play().catch(() => {}); else v.pause(); }
     });
     dots.forEach((d, k) => { d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', k === cur); });
+    fit();
   };
   const go = k => { cur = (k + n) % n; layout(); };
   $('.sk-prev', box).onclick = () => go(cur - 1);
