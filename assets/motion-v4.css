@@ -191,6 +191,25 @@ body:has(.modal:not([hidden])) .to-top{opacity:0;pointer-events:none}
 .sk-dots{margin-top:14px}
 @media(max-width:640px){.sk-dots{margin:16px 60px 0}}
 
+/* skill cards v2: wide cards, a big video window, compact text below it */
+@media (min-width:641px){
+  .sk-slide{--w:min(760px,84vw)}
+  .sk-slide .skill{padding:24px 28px}
+  .sk-slide .skill-media{height:clamp(280px,25vw,380px);margin:-24px -28px 18px}
+  .sk-slide .skill-top{margin-top:-46px}
+}
+.sk-slide .skill-ic{width:44px;height:44px;border-radius:13px}
+.sk-slide .skill-ic svg{width:22px;height:22px}
+.sk-slide .skill h3{font-size:22px;margin:10px 0 4px}
+.sk-slide .skill>p{font-size:13px;line-height:1.5}
+.sk-slide .best{margin-top:10px;font-size:10.5px;padding:4px 10px}
+.sk-slide .bars{gap:7px;margin-top:12px}
+.sk-slide .bar-row{font-size:11.5px}
+.sk-slide .bar-row div{margin-bottom:4px}
+.sk-slide .tools{margin-top:12px;gap:6px}
+.sk-slide .tools span{font-size:11px;padding:3px 9px}
+@media (max-width:640px){.sk-slide .skill-media{height:240px}}
+
 /* section transitions: each section rolls up on a top hinge as it arrives and folds back on a bottom hinge as it leaves (angles from motion-v4.js) */
 .zoomer{transform:perspective(1600px) rotateX(var(--zr,0deg));transform-origin:50% var(--zoy,50%)}
 .section.zoomer::after,.reel.zoomer::after,.deck-pin.zoomer::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:50;opacity:var(--zsh,0);
