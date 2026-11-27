@@ -294,8 +294,13 @@ if (section && host && !reduce) {
   const routeLabels = [];
   const routes = DESTINATIONS.map((d, i) => {
     const to = toVec(d.lat, d.lon, R * 1.004);
-    const apex = kathmandu.clone().add(to).multiplyScalar(0.5).normalize().multiplyScalar(R * (1.08 + kathmandu.distanceTo(to) * 0.16));
-    const curve = new THREE.QuadraticBezierCurve3(kathmandu, apex, to);
+    // follow the great circle just above the surface, with only a gentle rise mid-flight
+    const ua = kathmandu.clone().normalize(), ub = to.clone().normalize(), ang = ua.angleTo(ub), pts = [];
+    for (let j = 0; j <= 48; j++) {
+      const t = j / 48, v = ua.clone().multiplyScalar(Math.sin((1 - t) * ang)).add(ub.clone().multiplyScalar(Math.sin(t * ang))).divideScalar(Math.sin(ang));
+      pts.push(v.multiplyScalar(R * (1.004 + Math.sin(Math.PI * t) * Math.min(0.03, ang * 0.012))));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
     const geo = new THREE.TubeGeometry(curve, 80, 0.0032, 6);
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#ff2a3a', transparent: true, opacity: 0.9 }));
     const tag = label(d.name, { height: 0.065 });   // city name only, no distance
@@ -303,7 +308,7 @@ if (section && host && !reduce) {
     const dot = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 12), new THREE.MeshBasicMaterial({ color: '#ffc46b' })); dot.position.copy(to);
     const jet = plane(); jet.scale.setScalar(0.45);
     routeLayer.add(mesh, tag, dot, jet);
-    return { geo, mesh, curve, jet, offset: i * 0.13 };
+    return { geo, mesh, curve, jet, t: 0, delay: i * 0.12 };
   });
 
   // the red plane circling the whole globe
@@ -361,8 +366,8 @@ if (section && host && !reduce) {
     const toAsia = ss(p, 0.62, 0.72);
     const routesOn = ss(p, 0.68, 0.76) * (1 - ss(q, 0.55, 0.6));
 
-    idle += dt * 0.08 * (1 - focus);
-    const spin = idle + p * Math.PI * 5;
+    idle += dt * 0.03 * (1 - focus);
+    const spin = idle + p * Math.PI * 2;                     // one full turn over the journey
     const back = toAsia * (1 - home);
     const target = { y: lerp(NEPAL.y, ASIA.y, back), x: lerp(NEPAL.x, ASIA.x, back) };
     earth.rotation.y = lerp(spin, near(spin, target.y), focus);
@@ -386,13 +391,15 @@ if (section && host && !reduce) {
     routeLayer.visible = routesOn > 0.01;
     fade(routeLabels, routesOn);
     routes.forEach(r => {
-      const k = ((clock * 0.18 + r.offset) % 1);
+      // each plane leaves Kathmandu once and stays parked at its city; it resets when the routes hide
+      if (routesOn > 0.6) r.t += dt; else if (routesOn < 0.05) r.t = 0;
+      const k = clamp((r.t - r.delay) / 2.6, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       r.geo.setDrawRange(0, Math.floor(ss(routesOn, 0, 1) * r.geo.index.count / 3) * 3);
       r.mesh.material.opacity = 0.85 * routesOn;
-      r.curve.getPointAt(k, r.jet.position);
+      r.curve.getPointAt(Math.max(0.001, Math.min(0.999, e)), r.jet.position);
       const n = r.jet.position.clone().normalize(); r.jet.up.copy(n);
-      r.jet.lookAt(r.jet.position.clone().sub(r.curve.getTangentAt(k)));
-      r.jet.visible = routesOn > 0.6;
+      r.jet.lookAt(r.jet.position.clone().sub(r.curve.getTangentAt(Math.max(0.001, Math.min(0.999, e)))));
+      r.jet.visible = routesOn > 0.6 && k > 0 && k < 1;
     });
 
     // background: stars drift, the moon turns, a shooting star now and then
