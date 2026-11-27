@@ -261,12 +261,13 @@ if (section && host && !reduce) {
 
   // world landmarks: shown while the globe is small
   const landmarkLayer = new THREE.Group(); earth.add(landmarkLayer);
+  let ktmSite = null;
   const labels = [];
   LANDMARKS.forEach((l, i) => {
     const site = standOn(l.lat, l.lon);
     const m = l.make(); m.scale.setScalar(l.scale * 1.9); site.add(m, houses(i + 1));
     const tag = label(l.name); tag.position.y = 0.25; site.add(tag); labels.push(tag);
-    landmarkLayer.add(site);
+    landmarkLayer.add(site); if (l.name === 'Kathmandu') ktmSite = site;
   });
 
   // Nepal sites: tiny pins with labels, shown only in the close-up
@@ -328,6 +329,8 @@ if (section && host && !reduce) {
   resize(); addEventListener('resize', resize);
 
   const NEPAL = facing(28.3, 84.2), ASIA = facing(12, 98);
+  // the tour, west to east: New York, London and Paris, Dubai, then Nepal last
+  const STOPS = [facing(38, -74), facing(46, 0), facing(27, 50)];
   const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
   const near = (from, to) => to + Math.PI * 2 * Math.round((from - to) / (Math.PI * 2));
   const tmp = new THREE.Vector3();
@@ -344,7 +347,7 @@ if (section && host && !reduce) {
   const set = (k, v) => section.style.setProperty(k, v);
   const backOut = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
 
-  let raf = 0, last = performance.now(), idle = 2.4, visible = false, clock = 0, shown = progress();
+  let raf = 0, last = performance.now(), visible = false, clock = 0, shown = progress();
   const frame = t => {
     raf = visible ? requestAnimationFrame(frame) : 0;
     const dt = Math.min(0.05, (t - last) / 1000); last = t; clock += dt;
@@ -355,26 +358,29 @@ if (section && host && !reduce) {
     const open = ss(q, 0.68, 0.8);                             // the globe swells and dissolves into the iris
 
     /*
-     * Scroll choreography (p, from the original)
-     *   0.00-0.12  spiral in       0.12-0.34  fast spin with the world landmarks
-     *   0.34-0.48  turn and dive to Nepal      0.48-0.62  hold on the Nepal sites
-     *   0.62-0.72  pull back over Asia         0.72-0.90  routes with distances
+     * Scroll choreography (p)
+     *   0.00-0.10  spiral in on New York      0.10-0.42  stop at New York, London/Paris, Dubai
+     *   0.42-0.54  turn east and dive to Nepal 0.54-0.64  hold on the Nepal sites
+     *   0.64-0.72  pull back over Asia         0.70-0.90  planes fly out of Nepal, then home to Kathmandu
      */
-    const enter = ss(p, 0, 0.12);
-    const focus = ss(p, 0.34, 0.48);
-    const dive = ss(p, 0.34, 0.48) - ss(p, 0.62, 0.72);
-    const toAsia = ss(p, 0.62, 0.72);
-    const routesOn = ss(p, 0.68, 0.76) * (1 - ss(q, 0.55, 0.6));
+    const enter = ss(p, 0, 0.1);
+    const leg1 = ss(p, 0.16, 0.24), leg2 = ss(p, 0.3, 0.38);
+    const focus = ss(p, 0.42, 0.54);
+    const dive = focus - ss(p, 0.64, 0.72);
+    const toAsia = ss(p, 0.64, 0.72);
+    const routesOn = ss(p, 0.7, 0.77) * (1 - ss(q, 0.55, 0.6));
 
-    idle += dt * 0.01 * (1 - focus);
-    const spin = NEPAL.y + 0.7 * (1 - ss(p, 0, 0.34)) + (idle - 2.4);  // a slow quarter-turn that settles on Nepal, no full spins
+    const a = STOPS[0], b = STOPS[1], c = STOPS[2];
+    const tourY = lerp(lerp(a.y, near(a.y, b.y), leg1), near(a.y, c.y), leg2);
+    const tourX = lerp(lerp(a.x, b.x, leg1), c.x, leg2);
+    const pause = Math.sin(Math.PI * leg1) * 0.6 + Math.sin(Math.PI * leg2) * 0.6;   // ease out a touch between stops
     const back = toAsia * (1 - home);
-    const target = { y: lerp(NEPAL.y, ASIA.y, back), x: lerp(NEPAL.x, ASIA.x, back) };
-    earth.rotation.y = lerp(spin, near(spin, target.y), focus);
-    world.rotation.x = lerp(0.25 + (1 - enter) * 0.5, target.x, focus);
+    const target = { y: lerp(NEPAL.y, near(NEPAL.y, ASIA.y), back), x: lerp(NEPAL.x, ASIA.x, back) };
+    earth.rotation.y = lerp(tourY - (1 - enter) * 0.25, near(tourY, target.y), focus);
+    world.rotation.x = lerp(lerp(tourX * 0.8, tourX * 0.8 + 0.4, 1 - enter), target.x, focus);
     world.rotation.z = (1 - enter) * -0.3;
 
-    const zoom = 1 + dive * 0.7 + back * 0.25 * (1 - dive) + home * 0.9;
+    const zoom = 1 + (1 - focus) * enter * (0.3 - pause * 0.25) + dive * 0.7 + back * 0.25 * (1 - dive) + home * 0.9;
     world.scale.setScalar(lerp(0.35, 1, enter) * zoom * (1 + open * 1.6));
     world.position.set(0, (1 - enter) * -0.8, -(zoom - 1) * 0.9);
     world.position.y += dive * 0.25;
@@ -384,6 +390,7 @@ if (section && host && !reduce) {
 
     cloudMat.opacity = 0.28 * (1 - dive); clouds.rotation.y += dt * 0.02;
     landmarkLayer.visible = dive < 0.25 && routesOn < 0.5 && home < 0.05;
+    if (ktmSite) ktmSite.visible = focus > 0.15;   // Kathmandu stays hidden until the tour reaches it
     fade(labels, (1 - dive * 4) * (1 - routesOn));
     nepalLayer.visible = dive > 0.3 || (home > 0.3 && open < 0.4);
     fade(nepalLabels, Math.max(ss(dive, 0.6, 0.95), home * (1 - ss(q, 0.66, 0.7))));
@@ -440,7 +447,7 @@ if (section && host && !reduce) {
       const o = ss(q, a, a + 0.03) * (1 - ss(q, b - 0.03, b));
       set(`--c${n}o`, o.toFixed(3)); set(`--c${n}y`, lerp(40, -40, clamp((q - a) / (b - a), 0, 1)).toFixed(1) + 'px'); set(`--c${n}b`, ((1 - o) * 10).toFixed(1) + 'px');
     };
-    cap(2, 0.06, 0.22);   // Clients worldwide, over the landmarks
+    cap(2, 0.06, 0.27);   // Clients worldwide, over the landmarks
     cap(1, 0.31, 0.44);   // Based in Nepal, over the close-up
     // the iris and the photo open out of the Kathmandu pin, wherever it is on screen
     world.updateMatrixWorld(true);
