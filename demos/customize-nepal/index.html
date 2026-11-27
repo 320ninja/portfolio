@@ -357,6 +357,49 @@ footer a:hover{color:#fff;transform:translateX(4px)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.split-w>span{transform:none}}
 @media (hover:none){.cursor-dot{display:none}}
+
+/* ---------- real-photo layer ---------- */
+.mock{position:relative;width:100%;height:100%;overflow:hidden;container-type:inline-size;background:#e9e6e1}
+.mock>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.print{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2cqw;cursor:grab;touch-action:none}
+.print .art{display:block;width:100%;aspect-ratio:1/1.05;overflow:hidden;border-radius:1px;mix-blend-mode:multiply;filter:saturate(1.05) contrast(1.04)}
+.print.on-dark .art{mix-blend-mode:normal;opacity:.93;filter:saturate(.95) contrast(1.02) brightness(.97)}
+.print .art img{width:100%;height:100%;object-fit:cover;display:block}
+.print .art-t{white-space:nowrap;line-height:1;letter-spacing:.02em;mix-blend-mode:multiply}
+.print.on-dark .art-t{mix-blend-mode:normal;opacity:.95}
+.hero-shirt{inset:4%;border-radius:32px;overflow:hidden;filter:none;box-shadow:0 50px 90px -30px rgba(0,0,0,.7)}
+.hero-shirt .mock{border-radius:32px}
+#stage{position:absolute;inset:0;width:auto;z-index:0}
+#stage .mock{border-radius:0}
+#stage.dragging .print{cursor:grabbing}
+.canvas-wrap .canvas-tools{z-index:2}
+.blank-opt{display:flex;align-items:center;gap:8px;padding:0 12px 0 4px;height:48px}
+.blank-opt img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+.d-pick button{padding:0;overflow:hidden}
+.d-pick img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.d-pick button:hover img{transform:scale(1.1)}
+.d-tile{padding:10px}
+.d-img{aspect-ratio:1;border-radius:14px;overflow:hidden}
+.d-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.d-tile:hover .d-img img{transform:scale(1.08)}
+.cats{grid-template-columns:repeat(4,1fr)}
+.cat{padding:10px 10px 16px}
+.cat-img{aspect-ratio:4/3.4;border-radius:calc(var(--r) - 6px);overflow:hidden;margin-bottom:6px}
+.cat-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.cat:hover .cat-img img{transform:scale(1.07)}
+.card-media{background:#ece8e2}
+.card-media::before{display:none}
+.card-media .m{position:absolute;inset:0}
+.card-media .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),opacity .6s var(--ease)}
+.card-media .m img.alt{opacity:0}
+.card:hover .card-media .m img{transform:scale(1.05)}
+.card:hover .card-media .m img.alt{opacity:1}
+.ci-img{padding:0;overflow:hidden;background:#ece8e2}
+.ci-img>img{width:100%;height:100%;object-fit:cover}
+.empty img{width:140px;height:140px;object-fit:cover;border-radius:20px;margin:0 auto 14px;opacity:.85}
+.flyer{padding:0;overflow:hidden}
+.flyer>img{width:100%;height:100%;object-fit:cover}
+@media (max-width:640px){.cats{grid-template-columns:repeat(2,1fr)}.d-tile{width:170px}}
 </style>
 </head>
 <body>
@@ -387,7 +430,7 @@ footer a:hover{color:#fff;transform:translateX(4px)}
       <span class="hero-tag"><b>NEW</b> Dashain–Tihar drop is live · up to 25% off</span>
       <h1><span class="ln"><span>Wear your</span></span><span class="ln"><span><em class="serif">roots.</em></span></span><span class="ln"><span>Make it yours.</span></span></h1>
       <div class="hero-dev">आफ्नो कथा, आफ्नै टिसर्टमा।</div>
-      <p>Custom T-shirts, hoodies, caps and gifts with Dhaka weaves, Swayambhu eyes, Himalayan line art and Devanagari type. Designed by you, printed by hand in Kathmandu.</p>
+      <p>Premium tees, hoodies and gifts printed with real photographs of Everest, Swayambhu, Boudha and Machhapuchhre, plus Dhaka topi, pashmina and singing bowls made in Nepal.</p>
       <div class="hero-cta">
         <a href="#studio" class="btn btn-red mag">Start designing <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#shop" class="btn btn-line mag">Shop the collection</a>
@@ -402,7 +445,7 @@ footer a:hover{color:#fff;transform:translateX(4px)}
       <svg class="hero-ring" viewBox="0 0 200 200"><defs><path id="ringP" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#ringP">Printed in Kathmandu · Made with love · नेपालमा छापिएको ·</textPath></text></svg>
       <div class="hero-shirt" id="heroShirt"></div>
       <div class="hero-chip c1"><i>✓</i><div>Live 3D preview<br><span style="font-weight:400;color:var(--mute)">See it before you buy</span></div></div>
-      <div class="hero-chip c2"><div class="swatch-dots"><s style="background:#121010"></s><s style="background:#dc143c"></s><s style="background:#f7f1e8"></s><s style="background:#003893"></s><s style="background:#1f7a52"></s></div>12 colours</div>
+      <div class="hero-chip c2"><div class="swatch-dots"><s style="background:#121010"></s><s style="background:#f7f1e8"></s><s style="background:#dc143c"></s></div>24 photo prints</div>
     </div>
   </div>
   <div class="scroll-cue">Scroll</div>
@@ -410,7 +453,7 @@ footer a:hover{color:#fff;transform:translateX(4px)}
 
 <section class="sec" id="cats">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Shop by product</span><h2 class="h2 split">Pick a blank, <em class="serif">make it Nepali.</em></h2></div><p class="lead">Every product can be printed or embroidered with any of our 24 Nepali designs, or your own text in English or Devanagari.</p></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Shop by product</span><h2 class="h2 split">Shop by <em class="serif">category.</em></h2></div><p class="lead">Premium blanks printed with real photographs of Nepal, and crafts made by hand in the valley: Dhaka topi, pashmina and singing bowls.</p></div>
     <div class="cats" id="catGrid"></div>
   </div>
 </section>
@@ -428,34 +471,32 @@ footer a:hover{color:#fff;transform:translateX(4px)}
 </section>
 
 <section class="sec designs" id="designs">
-  <div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="color:var(--gold)">Design library</span><h2 class="h2 split" style="color:var(--cream)">24 designs, <em class="serif" style="color:var(--gold)">all from home.</em></h2></div><p class="lead">Drawn by Nepali illustrators: Dhaka weaves, temple roofs, prayer flags, the eyes of Swayambhu, and Devanagari lettering. Tap one to try it in the studio.</p></div></div>
+  <div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="color:var(--gold)">Photo print library</span><h2 class="h2 split" style="color:var(--cream)">24 prints, <em class="serif" style="color:var(--gold)">all shot in Nepal.</em></h2></div><p class="lead">Everest, Swayambhu, Boudha, Machhapuchhre, Bhaktapur, Patan, Annapurna and lali gurans, printed edge to edge in archival inks. Tap one to try it in the studio.</p></div></div>
   <div class="d-row" id="dRow1"></div>
   <div class="d-row rev" id="dRow2"></div>
 </section>
 
 <section class="sec" id="studio">
   <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">Design studio</span><h2 class="h2 split">Design it <em class="serif">in a minute.</em></h2></div><p class="lead">Choose a product and colour, drop in a Nepali design, add your name in English or नेपाली. Drag the artwork to place it.</p></div>
+    <div class="sec-head rv"><div><span class="eyebrow">Design studio</span><h2 class="h2 split">Design it <em class="serif">in a minute.</em></h2></div><p class="lead">Pick a blank, drop in a photo of Nepal, add your name in English or नेपाली. Drag the print to place it.</p></div>
     <div class="studio">
       <div class="canvas-wrap rv">
-        <svg id="stage" viewBox="0 0 300 330" aria-label="Live product preview"></svg>
-        <div class="canvas-tools"><span class="hint">Drag the artwork to move it</span><span class="price-tag"><small>Total</small><span id="sPrice">Rs 1,450</span></span></div>
+        <div id="stage" aria-label="Live product preview"></div>
+        <div class="canvas-tools"><span class="hint">Drag the print to move it</span><span class="price-tag"><small>Total</small><span id="sPrice">Rs 1,450</span></span></div>
       </div>
       <div class="panel rv">
         <div class="step-t"><em>1</em>Product</div>
         <div class="opt-row" id="sProd"></div>
-        <div class="step-t"><em>2</em>Colour</div>
-        <div class="opt-row" id="sColor"></div>
-        <div class="step-t"><em>3</em>Nepali design</div>
+        <div class="step-t"><em>2</em>Photo print</div>
         <div class="d-pick" id="sDesign"></div>
-        <div class="step-t"><em>4</em>Your text</div>
+        <div class="step-t"><em>3</em>Your text</div>
         <div class="field"><input id="sText" maxlength="18" placeholder="e.g. Ramesh, काठमाडौं, Ke garne" aria-label="Custom text"></div>
         <div class="mini-row">
           <button class="font-t on" data-f="sans">Aa Bold</button><button class="font-t" data-f="serif">Aa Serif</button><button class="font-t" data-f="dev">देवनागरी</button>
           <label>Size <input type="range" id="sSize" min="12" max="34" value="22"></label>
           <span id="sTColors" class="opt-row"></span>
         </div>
-        <div class="step-t"><em>5</em>Size &amp; quantity</div>
+        <div class="step-t"><em>4</em>Size &amp; quantity</div>
         <div class="opt-row size-row" id="sSizes"></div>
         <div class="studio-buy">
           <div class="qty"><button id="sMinus" aria-label="Less">−</button><span id="sQty">1</span><button id="sPlus" aria-label="More">+</button></div>
@@ -476,7 +517,7 @@ footer a:hover{color:#fff;transform:translateX(4px)}
     </div>
     <div class="stats">
       <div class="stat rv"><b data-count="42000">0</b><span>pieces printed</span></div>
-      <div class="stat rv"><b data-count="24">0</b><span>Nepali designs</span></div>
+      <div class="stat rv"><b data-count="102">0</b><span>products in store</span></div>
       <div class="stat rv"><b data-count="3">0</b><span>day average dispatch</span></div>
       <div class="stat rv"><b data-count="38">0</b><span>countries shipped</span></div>
     </div>
@@ -494,8 +535,8 @@ footer a:hover{color:#fff;transform:translateX(4px)}
   <div class="wrap">
     <div class="sec-head rv"><div><span class="eyebrow">How it works</span><h2 class="h2 split">Four steps <em class="serif">to your tee.</em></h2></div></div>
     <div class="how">
-      <div class="how-s rv"><span class="n">01</span><h3>Pick a product</h3><p>Tees, hoodies, caps, totes, mugs and more, in 12 colours.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></div>
-      <div class="how-s rv"><span class="n">02</span><h3>Add a design</h3><p>Choose from 24 Nepali designs or upload your own artwork.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg></div>
+      <div class="how-s rv"><span class="n">01</span><h3>Pick a product</h3><p>Premium tees, hoodies, totes and mugs, from 180 to 320 GSM.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></div>
+      <div class="how-s rv"><span class="n">02</span><h3>Add a design</h3><p>Choose one of 24 photographs of Nepal or upload your own.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg></div>
       <div class="how-s rv"><span class="n">03</span><h3>We print it</h3><p>Screen print, DTG or embroidery, checked by hand in Lalitpur.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/></svg></div>
       <div class="how-s rv"><span class="n">04</span><h3>Delivered fast</h3><p>Valley in 1–2 days, the rest of Nepal in 3–5, worldwide in 7–12.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/></svg></div>
     </div>
@@ -558,204 +599,229 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
 let uid = 0;
 
-/* ---------- Nepali designs (SVG, 100x100) ---------- */
+/* ---------- photos: everything is a real photograph (Pexels, free licence) ---------- */
+const px = (id, w = 600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+const img = (id, alt, w = 600, cls = '') => `<img src="${px(id, w)}" alt="${alt}" loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''}>`;
+
+/* ---------- photo prints: real photographs of Nepal ---------- */
 const DESIGNS = {
-  dhaka: { n: 'Dhaka weave', s: 'Palpali dhaka pattern', svg: id => `<defs><pattern id="dk${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#dc143c"/><path d="M10 0 20 10 10 20 0 10z" fill="#121010"/><path d="M10 4 16 10 10 16 4 10z" fill="#e9a23b"/><path d="M10 7.5 12.5 10 10 12.5 7.5 10z" fill="#fff"/><path d="M0 0h3v3H0zM17 17h3v3h-3zM17 0h3v3h-3zM0 17h3v3H0z" fill="#f7f1e8"/></pattern></defs><rect x="6" y="6" width="88" height="88" rx="10" fill="url(#dk${id})"/>` },
-  eyes: { n: 'Buddha eyes', s: 'Swayambhunath stupa', svg: () => `<path d="M50 6 60 26H40z" fill="#e9a23b"/><rect x="38" y="26" width="24" height="10" fill="#e9a23b"/><path d="M14 52q36-26 72 0v10H14z" fill="#f7f1e8" stroke="#121010" stroke-width="2"/><path d="M24 50q9-7 18 0q-9 5-18 0zM58 50q9-7 18 0q-9 5-18 0z" fill="#121010"/><circle cx="33" cy="49.5" r="2.6" fill="#003893"/><circle cx="67" cy="49.5" r="2.6" fill="#003893"/><path d="M48 56q-4 6 0 10q5 1 4-4" fill="none" stroke="#121010" stroke-width="2.4" stroke-linecap="round"/><path d="M26 42q7-4 15 0M59 42q7-4 15 0" stroke="#121010" stroke-width="2" fill="none"/><path d="M8 66q42 22 84 0v8q-42 22-84 0z" fill="#dc143c"/><path d="M14 80l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" stroke="#2e6bd6" stroke-width="2.2" fill="none"/>` },
-  everest: { n: 'Sagarmatha', s: '8,849 m line art', svg: () => `<circle cx="72" cy="28" r="11" fill="#e9a23b"/><path d="M4 82 30 44l10 12 18-30 38 56z" fill="#121010"/><path d="M58 26 49 41l6-2 4 6 5-7 6 3z" fill="#fff"/><path d="M30 44 24 53l5-1 3 3 3-4z" fill="#fff"/><path d="M4 82h92" stroke="#dc143c" stroke-width="3"/><text x="50" y="96" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="9" text-anchor="middle" fill="#121010" letter-spacing="2">8,849 M</text>` },
-  flag: { n: 'Two pennants', s: 'Our flag, the only one', svg: () => `<path d="M24 6v88h56L46 52h32L24 6z" fill="#dc143c" stroke="#003893" stroke-width="5" stroke-linejoin="round"/><path d="M32 30a9 9 0 0 0 16 0a8 8 0 0 1-16 0z" fill="#fff"/><circle cx="40" cy="74" r="8" fill="#fff"/>` },
-  nepal: { n: 'नेपाल', s: 'Devanagari type', svg: () => `<text x="50" y="62" font-family="Tiro Devanagari Hindi,serif" font-size="34" text-anchor="middle" fill="#dc143c">नेपाल</text><path d="M14 72h72" stroke="#121010" stroke-width="2.5"/><text x="50" y="86" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="8" letter-spacing="3" text-anchor="middle" fill="#121010">NEPAL · EST. 1768</text>` },
-  kegarne: { n: 'Ke garne', s: 'Kathmandu attitude', svg: () => `<text x="50" y="44" font-family="Instrument Serif,serif" font-style="italic" font-size="30" text-anchor="middle" fill="#121010">Ke garne</text><text x="50" y="68" font-family="Tiro Devanagari Hindi,serif" font-size="20" text-anchor="middle" fill="#dc143c">के गर्ने ?</text><path d="M22 76q28 10 56 0" stroke="#e9a23b" stroke-width="3" fill="none" stroke-linecap="round"/>` },
-  gurans: { n: 'Lali gurans', s: 'Rhododendron, national flower', svg: () => `${[0,72,144,216,288].map(a => `<ellipse cx="50" cy="32" rx="12" ry="20" fill="#dc143c" transform="rotate(${a} 50 50)"/>`).join('')}${[36,108,180,252,324].map(a => `<ellipse cx="50" cy="36" rx="7" ry="13" fill="#ff4d6d" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="8" fill="#e9a23b"/>${[0,60,120,180,240,300].map(a => `<line x1="50" y1="50" x2="50" y2="38" stroke="#121010" stroke-width="1.4" transform="rotate(${a} 50 50)"/>`).join('')}<path d="M20 86q14-14 30-8q-12 10-30 8zM80 86q-14-14-30-8q12 10 30 8z" fill="#1f7a52"/>` },
-  yak: { n: 'Himalayan yak', s: 'Khumbu local', svg: () => `<path d="M18 50q4-18 26-18h22q16 0 18 16v10q0 8-6 10v14h-7V70H43v12h-7V70q-10-2-14-8-6 2-8-4z" fill="#121010"/><path d="M60 32q2-10 10-12-4 6-3 12zM78 34q8-6 14-2-8 0-10 6z" fill="#f7f1e8"/><path d="M26 62q10 6 22 2l-2 8q-12 2-20-4z" fill="#3a2d26"/><circle cx="74" cy="44" r="2" fill="#fff"/><path d="M8 88h84" stroke="#dc143c" stroke-width="3"/>` },
-  mandala: { n: 'Mandala', s: 'Thangka-inspired', svg: () => `<circle cx="50" cy="50" r="44" fill="none" stroke="#dc143c" stroke-width="3"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e9a23b" stroke-width="2" stroke-dasharray="4 3"/>${Array.from({length:12},(_,i)=>`<path d="M50 20q8 14 0 22q-8-8 0-22z" fill="${i%2?'#003893':'#dc143c'}" transform="rotate(${i*30} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="9" fill="#e9a23b"/><circle cx="50" cy="50" r="4" fill="#121010"/>` },
-  temple: { n: 'Pagoda', s: 'Nyatapola, Bhaktapur', svg: () => `<path d="M50 6v8" stroke="#e9a23b" stroke-width="3"/><circle cx="50" cy="6" r="3" fill="#e9a23b"/>${[0,1,2,3,4].map(i => `<path d="M${30-i*4} ${22+i*13}h${40+i*8}l-${8+i}-9H${38-i*3}z" fill="#7a1f1f"/><rect x="${36-i*3}" y="${22+i*13}" width="${28+i*6}" height="4" fill="#3a2d26"/>`).join('')}<rect x="20" y="86" width="60" height="8" fill="#121010"/>` },
-  prayer: { n: 'Lungta', s: 'Prayer flags', svg: () => `<path d="M4 18q46 26 92 0" stroke="#121010" stroke-width="1.6" fill="none"/>${['#2e6bd6','#f7f1e8','#dc143c','#1f7a52','#e9a23b','#2e6bd6','#f7f1e8','#dc143c'].map((c,i)=>{const x=8+i*11,y=18+Math.sin((i+.5)/8*Math.PI)*12;return `<rect x="${x}" y="${y}" width="9" height="13" fill="${c}" stroke="#121010" stroke-width=".6" transform="rotate(${(i-3.5)*3} ${x} ${y})"/>`}).join('')}<path d="M4 58q46 26 92 0" stroke="#121010" stroke-width="1.6" fill="none"/>${['#e9a23b','#1f7a52','#dc143c','#f7f1e8','#2e6bd6','#e9a23b','#1f7a52','#dc143c'].map((c,i)=>{const x=8+i*11,y=58+Math.sin((i+.5)/8*Math.PI)*12;return `<rect x="${x}" y="${y}" width="9" height="13" fill="${c}" stroke="#121010" stroke-width=".6"/>`}).join('')}` },
-  momo: { n: 'Momo lover', s: 'Jhol momo forever', svg: () => `<ellipse cx="50" cy="70" rx="40" ry="10" fill="#e9a23b" opacity=".35"/>${[[30,58],[70,58],[50,46]].map(([x,y]) => `<path d="M${x-16} ${y+8}q16-26 32 0q-16 8-32 0z" fill="#f7f1e8" stroke="#121010" stroke-width="2"/><path d="M${x-8} ${y-2}q8 4 16 0M${x-4} ${y-8}q4 6 8 0" stroke="#121010" stroke-width="1.6" fill="none"/>`).join('')}<text x="50" y="94" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="10" text-anchor="middle" fill="#dc143c" letter-spacing="1">MOMO MAFIA</text>` },
-  kathmandu: { n: 'Kathmandu', s: 'Valley skyline', svg: () => `<circle cx="50" cy="40" r="26" fill="#e9a23b"/><path d="M6 76V62h8v-6h6v6h6V48l6-8 6 8v28M40 76V58h20v18M60 76V52l8-10 8 10v24M76 76V62h8v-8h10v22" fill="#121010"/><path d="M44 58h12l-6-8z" fill="#121010"/><path d="M6 76h88" stroke="#dc143c" stroke-width="3"/><text x="50" y="92" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="10" text-anchor="middle" letter-spacing="4" fill="#121010">KATHMANDU</text>` },
-  khukuri: { n: 'Khukuri', s: 'Gurkha pride', svg: () => `<g transform="rotate(-35 50 50)"><path d="M20 46h10v8H20q-6-4 0-8z" fill="#3a2d26"/><rect x="30" y="45" width="4" height="10" fill="#e9a23b"/><path d="M34 46q30-8 48 6q4 4-2 6q-18 6-46-2z" fill="#c9ced6" stroke="#121010" stroke-width="1.6"/><path d="M40 52q2 2 0 4" stroke="#121010" stroke-width="1.4" fill="none"/></g><g transform="rotate(35 50 50) translate(0 6)"><path d="M20 46h10v8H20q-6-4 0-8z" fill="#3a2d26"/><rect x="30" y="45" width="4" height="10" fill="#e9a23b"/><path d="M34 46q30-8 48 6q4 4-2 6q-18 6-46-2z" fill="#c9ced6" stroke="#121010" stroke-width="1.6"/></g><circle cx="50" cy="82" r="6" fill="#dc143c"/>` },
-  tika: { n: 'Dashain tika', s: 'Festival special', svg: () => `<circle cx="50" cy="50" r="40" fill="#f7f1e8" stroke="#dc143c" stroke-width="3"/><ellipse cx="50" cy="50" rx="10" ry="16" fill="#dc143c"/>${Array.from({length:14},(_,i)=>`<circle cx="${50+Math.cos(i/14*6.283)*28}" cy="${50+Math.sin(i/14*6.283)*28}" r="3" fill="#f7f1e8" stroke="#e9a23b" stroke-width="1.6"/>`).join('')}<path d="M44 76q6 8 12 0" stroke="#1f7a52" stroke-width="5" stroke-linecap="round"/>` },
-  namaste: { n: 'Namaste', s: 'Folded hands', svg: () => `<path d="M50 14q6 10 6 34v20q0 10-6 16q-6-6-6-16V48q0-24 6-34z" fill="#e9a23b" stroke="#121010" stroke-width="2"/><path d="M50 16v68" stroke="#121010" stroke-width="1.6"/><path d="M34 84q16-6 32 0" stroke="#121010" stroke-width="2" fill="none"/><text x="50" y="98" font-family="Tiro Devanagari Hindi,serif" font-size="11" text-anchor="middle" fill="#dc143c">नमस्ते</text>` },
-  tempo: { n: 'Safa tempo', s: 'Electric since 1993', svg: () => `<path d="M14 66V40q0-8 8-8h40l14 14h10v20z" fill="#1f7a52"/><rect x="24" y="38" width="16" height="12" rx="2" fill="#bfe3ff"/><rect x="44" y="38" width="14" height="12" rx="2" fill="#bfe3ff"/><circle cx="30" cy="68" r="8" fill="#121010"/><circle cx="72" cy="68" r="8" fill="#121010"/><circle cx="30" cy="68" r="3" fill="#ccc"/><circle cx="72" cy="68" r="3" fill="#ccc"/><text x="50" y="92" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="9" letter-spacing="2" text-anchor="middle" fill="#121010">SAFA TEMPO</text>` },
-  peaks: { n: 'Annapurna', s: 'Sunrise range', svg: () => `<rect x="6" y="6" width="88" height="88" rx="44" fill="#ffd9b0"/><circle cx="50" cy="44" r="16" fill="#ff7a3d"/><path d="M6 72 26 46l10 10 14-22 16 22 8-8 20 24v4q-30 18-88 0z" fill="#003893"/><path d="M50 34l-5 8 5-2 4 4z" fill="#fff"/><path d="M6 76q44-10 88 0v8q-44 14-88 0z" fill="#121010"/>` },
-  bhaktapur: { n: 'Juju dhau', s: 'King curd, Bhaktapur', svg: () => `<path d="M22 44h56l-6 40H28z" fill="#b8572c"/><ellipse cx="50" cy="44" rx="28" ry="8" fill="#f7f1e8"/><ellipse cx="50" cy="44" rx="20" ry="5" fill="#fff3d6"/><path d="M28 60h44" stroke="#7a2e14" stroke-width="2"/><text x="50" y="96" font-family="Tiro Devanagari Hindi,serif" font-size="11" text-anchor="middle" fill="#121010">जुजु धौ</text>` },
-  sherpa: { n: 'Sherpa spirit', s: 'Climb higher', svg: () => `<path d="M10 88 50 14l40 74z" fill="none" stroke="#121010" stroke-width="3"/><path d="M50 14l-8 15 8-3 8 3z" fill="#121010"/><path d="M50 40v20M42 50h16M50 60l-8 14M50 60l8 14" stroke="#dc143c" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="34" r="5" fill="#dc143c"/><text x="50" y="98" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="8" letter-spacing="3" text-anchor="middle" fill="#121010">CLIMB HIGHER</text>` },
-  ohm: { n: 'Om mani', s: 'ॐ मणि पद्मे हुँ', svg: () => `<circle cx="50" cy="50" r="40" fill="#003893"/><text x="50" y="66" font-family="Tiro Devanagari Hindi,serif" font-size="46" text-anchor="middle" fill="#e9a23b">ॐ</text><circle cx="50" cy="50" r="40" fill="none" stroke="#e9a23b" stroke-width="2" stroke-dasharray="2 4"/>` },
-  chiya: { n: 'Chiya break', s: 'Two cups a day', svg: () => `<path d="M24 40h44v24q0 16-22 16T24 64z" fill="#f7f1e8" stroke="#121010" stroke-width="2.4"/><path d="M68 46q12 0 12 9t-12 9" fill="none" stroke="#121010" stroke-width="2.4"/><path d="M26 44h40v6H26z" fill="#a86b3c"/><path d="M38 20q-4 6 0 10M48 16q-4 8 0 14M58 20q-4 6 0 10" stroke="#121010" stroke-width="2" fill="none" stroke-linecap="round"/><text x="46" y="96" font-family="Tiro Devanagari Hindi,serif" font-size="12" text-anchor="middle" fill="#dc143c">चिया?</text>` },
-  newari: { n: 'Newari window', s: 'Carved Ankhijhyal', svg: () => `<rect x="18" y="14" width="64" height="72" fill="#5a2e1a"/><rect x="24" y="20" width="52" height="60" fill="#121010"/>${Array.from({length:6},(_,r)=>Array.from({length:5},(_,c)=>`<circle cx="${30+c*10}" cy="${26+r*10}" r="3.2" fill="#e9a23b"/>`).join('')).join('')}<path d="M10 14h80M10 86h80" stroke="#7a1f1f" stroke-width="5"/>` },
-  danphe: { n: 'Danphe', s: 'National bird', svg: () => `<path d="M30 70q-10-30 20-40q24-6 30 16q4 18-16 26z" fill="#1f7a52"/><path d="M50 30q-6-12 4-20q-2 8 4 12" fill="#2e6bd6"/><path d="M52 12q4-8 10-6-4 2-6 8" stroke="#2e6bd6" stroke-width="2" fill="none"/><circle cx="58" cy="26" r="2" fill="#fff"/><path d="M64 28l8 2-8 2z" fill="#e9a23b"/><path d="M30 70q-16 10-22 24q18-6 30-20zM40 72q-6 14-2 24q8-10 10-22z" fill="#dc143c"/><path d="M60 64q6 8 14 10" stroke="#8a4b2a" stroke-width="3" fill="none"/>` },
+  ev1: ['Everest at dawn', 'Sagarmatha, 8,849 m', 18651260], ev2: ['Khumbu ridge', 'Everest region', 33328810], ev3: ['Himalayan blue', 'Everest range', 4665370],
+  sw1: ['Swayambhu stupa', 'Kathmandu', 36564642], sw2: ['Monkey temple steps', 'Swayambhunath', 28831413], sw3: ['Prayer wheels', 'Swayambhunath', 11596793],
+  bo1: ['Boudha at dusk', 'Boudhanath, Kathmandu', 35739391], bo2: ['Boudha prayer flags', 'Boudhanath', 40266571], bo3: ['Boudha eyes', 'Boudhanath', 36888223],
+  mc1: ['Machhapuchhre', 'Fishtail, Pokhara', 14346996], mc2: ['Fishtail sunrise', 'Pokhara', 34655582], mc3: ['Phewa morning', 'Pokhara', 40102563],
+  bk1: ['Bhaktapur square', 'Durbar Square', 40446113], bk2: ['Nyatapola', 'Bhaktapur', 36727807], bk3: ['Bhaktapur lanes', 'Bhaktapur', 15632605],
+  rh1: ['Lali gurans', 'Rhododendron, national flower', 36208707], rh2: ['Gurans bloom', 'Rhododendron', 12677142], rh3: ['Gurans forest', 'Rhododendron', 9567693],
+  pa1: ['Patan Durbar', 'Lalitpur', 11638419], pa2: ['Krishna Mandir', 'Patan', 11586455], pa3: ['Patan rooftops', 'Lalitpur', 11408378],
+  an1: ['Annapurna south', 'Annapurna range', 37159519], an2: ['Annapurna glow', 'Annapurna sanctuary', 41042399], an3: ['Annapurna trail', 'Annapurna circuit', 14892590],
 };
 const DKEYS = Object.keys(DESIGNS);
-const designSVG = (k, extra = '') => { const id = ++uid; return `<svg viewBox="0 0 100 100" ${extra}>${DESIGNS[k].svg(id)}</svg>`; };
+const dImg = (k, w = 400) => img(DESIGNS[k][2], DESIGNS[k][0], w);
 
-/* ---------- products and their mockups ---------- */
-const COLORS = { Black: '#1a1817', White: '#fbf8f3', Red: '#c8102e', Navy: '#14254d', Maroon: '#5c1a22', Forest: '#1f4d3a', Mustard: '#d49a2a', Sand: '#d8c7aa', Sky: '#9cc3e6', Grey: '#8c8f94', Pink: '#f2a7b8', Olive: '#6b6b3a' };
-const darkC = c => ['Black', 'Red', 'Navy', 'Maroon', 'Forest', 'Olive', 'Grey'].includes(c);
-const TYPES = {
-  tee:    { n: 'T-shirt', base: 1450, area: [95, 92, 110], shape: c => `<path d="M100 30q50 24 100 0l64 34-26 52-30-14v196H92V102l-30 14-26-52z" fill="${c}"/><path d="M100 30q50 24 100 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="6"/><path d="M92 102v196M208 102v196" stroke="rgba(0,0,0,.06)" stroke-width="2"/>` },
-  over:   { n: 'Oversized tee', base: 1850, area: [92, 92, 116], shape: c => `<path d="M96 26q54 24 108 0l80 30-24 70-40-12v194H80V114l-40 12-24-70z" fill="${c}"/><path d="M96 26q54 24 108 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7"/>` },
-  hoodie: { n: 'Hoodie', base: 3250, area: [110, 110, 80], shape: c => `<path d="M104 46q46 14 92 0l66 28-22 120-26-8v122H86V186l-26 8L38 74z" fill="${c}"/><path d="M110 46q-12-34 40-40q52 6 40 40q-20 22-40 22t-40-22z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M120 50q30 26 60 0" fill="rgba(0,0,0,.25)"/><path d="M140 64v34M160 64v34" stroke="#ddd" stroke-width="2.4"/><path d="M106 230h88l-10 40h-68z" fill="rgba(0,0,0,.12)"/><path d="M86 290h128" stroke="rgba(0,0,0,.18)" stroke-width="10"/>` },
-  cap:    { n: 'Cap', base: 1150, area: [118, 120, 64], shape: c => `<path d="M58 210q-6-110 92-118q98 8 92 118z" fill="${c}"/><path d="M150 92v118" stroke="rgba(0,0,0,.12)" stroke-width="2"/><circle cx="150" cy="92" r="6" fill="${c}" stroke="rgba(0,0,0,.2)"/><path d="M52 206q98 26 196 0q22 30-8 40q-90 22-180 0q-30-10-8-40z" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="3"/>` },
-  tote:   { n: 'Tote bag', base: 950, area: [100, 140, 100], shape: c => `<path d="M118 112V70q0-40 32-40t32 40v42" fill="none" stroke="${c === COLORS.White ? '#cfc4b1' : c}" stroke-width="12"/><path d="M70 110h160l12 200H58z" fill="${c === COLORS.White ? '#f0e8da' : c}"/><path d="M70 110h160" stroke="rgba(0,0,0,.15)" stroke-width="6"/>` },
-  mug:    { n: 'Mug', base: 850, area: [92, 120, 92], shape: c => `<path d="M216 140q52 0 52 46t-52 46" fill="none" stroke="${c}" stroke-width="22"/><rect x="70" y="100" width="150" height="190" rx="18" fill="${c}"/><ellipse cx="145" cy="100" rx="75" ry="16" fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width="3"/><ellipse cx="145" cy="100" rx="64" ry="11" fill="#4a2a1a"/><path d="M80 120v150" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/>` },
-  case:   { n: 'Phone case', base: 1250, area: [100, 120, 100], shape: c => `<rect x="80" y="20" width="140" height="290" rx="30" fill="${c}"/><rect x="94" y="34" width="54" height="64" rx="16" fill="rgba(0,0,0,.25)"/><circle cx="111" cy="52" r="10" fill="#222"/><circle cx="131" cy="80" r="10" fill="#222"/>` },
-  kids:   { n: 'Kids tee', base: 1050, area: [108, 106, 84], shape: c => `<path d="M112 70q38 20 76 0l50 26-20 40-24-10v150H106V126l-24 10-20-40z" fill="${c}"/><path d="M112 70q38 20 76 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="5"/>` },
+/* ---------- blanks used in the studio: real product photos with a print area in % of the frame ---------- */
+const BLANKS = {
+  wtee:   { n: 'White tee', base: 1450, id: 12039633, dark: false, area: [37, 29, 26, 27] },
+  btee:   { n: 'Black tee', base: 1490, id: 8532616, dark: true, area: [40, 31, 24, 25] },
+  hoodie: { n: 'Black hoodie', base: 3250, id: 28701960, dark: true, area: [37, 44, 20, 20] },
+  tote:   { n: 'Canvas tote', base: 950, id: 6787035, dark: false, area: [25, 55, 25, 25] },
+  mug:    { n: 'Ceramic mug', base: 850, id: 6312178, dark: false, area: [21, 62, 19, 18], twin: [59, 62, 17, 18] },
 };
-// name, type, design, colours, price, old price, rating, reviews, badge, category
-const P = [
-  ['Swayambhu Eyes Tee','tee','eyes',['Black','White','Sand'],1490,1890,4.9,412,'Bestseller'],
-  ['Dhaka Pocket Tee','tee','dhaka',['White','Black','Mustard'],1590,0,4.8,288,'New'],
-  ['Sagarmatha 8849 Tee','tee','everest',['White','Sky','Sand'],1450,0,4.9,350,''],
-  ['नेपाल Type Tee','tee','nepal',['White','Black','Red'],1390,1690,4.7,190,'Sale'],
-  ['Ke Garne Tee','tee','kegarne',['White','Pink','Sand'],1290,0,4.8,505,'Bestseller'],
-  ['Lali Gurans Tee','tee','gurans',['White','Sand','Pink'],1450,0,4.8,142,''],
-  ['Two Pennants Flag Tee','tee','flag',['White','Black','Navy'],1350,0,4.9,620,'Bestseller'],
-  ['Momo Mafia Tee','tee','momo',['Mustard','White','Black'],1290,1490,4.9,733,'Sale'],
-  ['Kathmandu Skyline Tee','over','kathmandu',['Black','Sand','White'],1950,0,4.8,98,'New'],
-  ['Annapurna Sunrise Oversized','over','peaks',['White','Navy','Sand'],1990,2390,4.9,161,'Sale'],
-  ['Khukuri Cross Oversized','over','khukuri',['Black','Olive','Grey'],1990,0,4.7,77,''],
-  ['Mandala Oversized Tee','over','mandala',['White','Black','Sand'],2050,0,4.8,64,'New'],
-  ['Danphe Oversized Tee','over','danphe',['White','Sand','Sky'],1950,0,4.6,41,''],
-  ['Safa Tempo Oversized','over','tempo',['White','Mustard','Sky'],1890,0,4.8,88,''],
-  ['Dhaka Panel Hoodie','hoodie','dhaka',['Black','Maroon','Grey'],3450,3990,4.9,231,'Sale'],
-  ['Himalayan Yak Hoodie','hoodie','yak',['Sand','Grey','White'],3250,0,4.8,120,''],
-  ['Om Mani Hoodie','hoodie','ohm',['Black','Navy','Maroon'],3350,0,4.9,96,'New'],
-  ['Sherpa Spirit Hoodie','hoodie','sherpa',['Grey','Sand','Forest'],3250,0,4.8,73,''],
-  ['Prayer Flag Hoodie','hoodie','prayer',['White','Black','Grey'],3450,0,4.9,182,'Bestseller'],
-  ['Nyatapola Hoodie','hoodie','temple',['Sand','Mustard','White'],3350,3790,4.7,59,'Sale'],
-  ['Kathmandu Skyline Hoodie','hoodie','kathmandu',['Navy','Black','Forest'],3250,0,4.8,104,''],
-  ['Two Pennants Cap','cap','flag',['Black','White','Navy'],1190,0,4.9,402,'Bestseller'],
-  ['नेपाल Embroidered Cap','cap','nepal',['Sand','White','Black'],1250,0,4.8,215,''],
-  ['Everest Dad Cap','cap','everest',['White','Sky','Grey'],1150,1350,4.7,98,'Sale'],
-  ['Dhaka Patch Cap','cap','dhaka',['Black','Maroon','Sand'],1290,0,4.8,130,'New'],
-  ['Momo Cap','cap','momo',['Mustard','White','Pink'],1150,0,4.6,61,''],
-  ['Lungta Tote','tote','prayer',['White','Sand','Black'],950,0,4.8,145,''],
-  ['Juju Dhau Tote','tote','bhaktapur',['White','Mustard','Sand'],990,0,4.9,88,'New'],
-  ['Newari Window Tote','tote','newari',['Sand','White','Black'],990,1190,4.7,66,'Sale'],
-  ['Kathmandu Market Tote','tote','kathmandu',['White','Red','Navy'],950,0,4.8,112,''],
-  ['Chiya Break Mug','mug','chiya',['White','Black','Red'],850,0,4.9,540,'Bestseller'],
-  ['Namaste Mug','mug','namaste',['White','Sand','Sky'],850,0,4.8,203,''],
-  ['Dashain Tika Mug','mug','tika',['White','Red','Mustard'],890,990,4.9,177,'Sale'],
-  ['Om Mani Mug','mug','ohm',['Black','White','Navy'],850,0,4.7,84,''],
-  ['Ke Garne Mug','mug','kegarne',['White','Pink','Black'],850,0,4.8,256,'New'],
-  ['Mandala Phone Case','case','mandala',['Black','White','Navy'],1250,0,4.7,93,''],
-  ['Dhaka Phone Case','case','dhaka',['White','Black','Sand'],1290,1490,4.8,148,'Sale'],
-  ['Danphe Phone Case','case','danphe',['White','Sky','Forest'],1250,0,4.6,37,'New'],
-  ['Everest Phone Case','case','everest',['Sky','White','Black'],1250,0,4.7,58,''],
-  ['Little Yak Kids Tee','kids','yak',['Sky','Pink','White'],1050,0,4.9,120,''],
-  ['Momo Kids Tee','kids','momo',['Mustard','White','Pink'],990,1190,4.9,166,'Sale'],
-  ['Danphe Kids Tee','kids','danphe',['White','Sky','Sand'],1050,0,4.8,54,'New'],
-  ['Tempo Kids Tee','kids','tempo',['Mustard','Sky','White'],990,0,4.8,71,''],
-  ['Namaste Kids Tee','kids','namaste',['White','Pink','Sand'],990,0,4.7,40,''],
-].map((r, i) => ({ id: i, n: r[0], t: r[1], d: r[2], cs: r[3], c: r[3][0], p: r[4], o: r[5], r: r[6], rv: r[7], b: r[8] }));
+const ONE_SIZE = ['tote', 'mug'];
+const FONTS = { sans: "800 1em 'Bricolage Grotesque',sans-serif", serif: "italic 400 1.1em 'Instrument Serif',serif", dev: "400 1em 'Tiro Devanagari Hindi',serif" };
+// a printed product: the blank photo with the Nepal photo and text laid on its print area
+const mock = (b, design, o = {}) => {
+  const B = BLANKS[b], [l, t, w, h] = B.area, dx = o.dx || 0, dy = o.dy || 0;
+  const art = (L, T, W, H) => `<div class="print${B.dark ? ' on-dark' : ''}" style="left:${L + dx}%;top:${T + dy}%;width:${W}%;height:${H}%">${design ? `<span class="art">${dImg(design, 400)}</span>` : ''}${o.text ? `<span class="art-t" style="font:${FONTS[o.font || 'sans']};font-size:${(o.tsize || 22) / 10}cqw;color:${o.tcolor || (B.dark ? '#fff' : '#121010')}">${o.text.replace(/[<>&"]/g, '')}</span>` : ''}</div>`;
+  return `<div class="mock" data-b="${b}">${img(B.id, B.n, o.w || 800)}${art(l, t, w, h)}${B.twin && !o.text ? art(...B.twin) : ''}</div>`;
+};
 
-const mockup = (type, color, design, opts = {}) => {
-  const T = TYPES[type], [ax, ay, aw] = T.area, c = COLORS[color] || color;
-  const ox = opts.dx || 0, oy = opts.dy || 0, sc = opts.scale || 1, w = aw * sc;
-  const plate = type === 'mug' || type === 'case' || type === 'cap' || type === 'tote' ? '' : '';
-  const d = design ? `<g class="art" transform="translate(${ax + ox + (aw - w) / 2} ${ay + oy}) scale(${w / 100})" style="cursor:${opts.drag ? 'grab' : 'auto'}">${darkC(color) && opts.plate !== false ? `<rect x="2" y="2" width="96" height="96" rx="14" fill="rgba(255,255,255,.0)"/>` : ''}${DESIGNS[design].svg(++uid)}</g>` : '';
-  const txt = opts.text ? `<text class="art-t" x="${150 + ox}" y="${ay + oy + w + (opts.tsize || 22) + 6}" text-anchor="middle" font-size="${opts.tsize || 22}" font-family="${opts.font === 'dev' ? 'Tiro Devanagari Hindi,serif' : opts.font === 'serif' ? 'Instrument Serif,serif' : 'Bricolage Grotesque,sans-serif'}" font-weight="${opts.font === 'sans' || !opts.font ? 800 : 400}" ${opts.font === 'serif' ? 'font-style="italic"' : ''} fill="${opts.tcolor || (darkC(color) ? '#fff' : '#121010')}" letter-spacing="${opts.font === 'sans' || !opts.font ? 1 : 0}">${opts.text.replace(/[<>&"]/g, '')}</text>` : '';
-  return `<svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T.n} in ${color}">${T.shape(c)}${d}${txt}</svg>`;
+/* ---------- catalogue: every product shows its real photo ---------- */
+const CATS = {
+  tee: 'T-shirts', graphic: 'Graphic tees', hoodie: 'Hoodies', sweat: 'Sweatshirts', kids: 'Kids', cap: 'Caps',
+  mug: 'Mugs', tote: 'Totes', case: 'Phone cases', topi: 'Dhaka topi', pashmina: 'Pashmina', craft: 'Handicrafts',
 };
-const BG = { tee: '#efe4d3', over: '#e8dccb', hoodie: '#e4e1dc', cap: '#f0e2cf', tote: '#e9e3d6', mug: '#efe3dc', case: '#e6e2ee', kids: '#f3e6d8' };
+// category: [name, photo id, price, old price, rating, reviews, badge, blank used by "Customize"]
+const RAW = {
+  tee: [
+    ['Essential Cotton Tee, White', 8217291, 1290, 0, 4.9, 812, 'Bestseller'], ['Heavyweight Tee, White', 4115035, 1590, 0, 4.8, 344, ''],
+    ['Relaxed Crew Tee, White', 8217314, 1390, 1590, 4.8, 290, 'Sale'], ['Everyday Tee, Off-White', 7824049, 1290, 0, 4.7, 188, ''],
+    ['Boxy Tee, White', 9558716, 1690, 0, 4.8, 141, 'New'], ['Oversized Tee, White', 9558712, 1790, 0, 4.9, 206, ''],
+    ['Supima Crew, White', 4065141, 1890, 2190, 4.9, 97, 'Sale'], ['Classic Crew, Chalk', 8217313, 1290, 0, 4.7, 154, ''],
+    ['Pocket Tee, Heather Grey', 6311573, 1390, 0, 4.6, 120, ''], ['Studio Tee, White', 5712672, 1290, 0, 4.8, 77, 'New'],
+    ['Heavyweight Tee, Black', 8532616, 1590, 0, 4.9, 640, 'Bestseller'], ['Drop-Shoulder Tee, Black', 9985771, 1690, 1990, 4.8, 233, 'Sale'],
+    ['Everyday Tee, Black', 9195817, 1290, 0, 4.8, 402, ''], ['Oversized Tee, Black', 9558567, 1790, 0, 4.9, 318, 'Bestseller'],
+    ['Slim Crew, Black', 13185035, 1390, 0, 4.7, 96, ''], ['Kathmandu Fit Tee, Black', 8791990, 1490, 0, 4.7, 112, 'New'],
+    ['Mint Garment-Dyed Tee', 9225880, 1590, 0, 4.8, 64, 'New'],
+  ],
+  graphic: [
+    ['Sunset Graphic Tee', 9449331, 1690, 0, 4.7, 88, ''], ['Sketch Print Tee', 2451200, 1790, 1990, 4.6, 52, 'Sale'],
+    ['Line Art Tee, Lilac', 11735074, 1690, 0, 4.8, 70, 'New'], ['Gold Hex Print Tee', 8225750, 1890, 0, 4.7, 61, ''],
+    ['Beach Script Tee', 14033090, 1590, 0, 4.6, 45, ''], ['Retro Logo Tee', 29470321, 1690, 0, 4.7, 39, ''],
+    ['Street Print Tee', 37305308, 1790, 0, 4.8, 58, 'New'],
+  ],
+  hoodie: [
+    ['Fleece Hoodie, Black', 28701960, 3250, 0, 4.9, 410, 'Bestseller'], ['Himal Hoodie, Ivory', 6551385, 3450, 3990, 4.9, 231, 'Sale'],
+    ['Heavy Hoodie, Grey Melange', 11340657, 3250, 0, 4.8, 182, ''], ['Quarter-Zip, Stone', 7236120, 3590, 0, 4.7, 74, 'New'],
+    ['Pullover Hoodie, Ash', 5319513, 3150, 0, 4.7, 98, ''], ['Hoodie, Midnight Navy', 15564085, 3350, 0, 4.8, 120, ''],
+    ['Cropped Hoodie, Black', 789712, 2990, 3490, 4.6, 66, 'Sale'], ['Hoodie, Blush Pink', 5257644, 3250, 0, 4.8, 143, ''],
+    ['Oversized Hoodie, Charcoal', 30257616, 3790, 0, 4.9, 87, 'New'],
+  ],
+  sweat: [
+    ['Crewneck Sweatshirt, Oat', 38183424, 2790, 0, 4.8, 118, ''], ['Crewneck, Stone', 39514929, 2790, 0, 4.7, 64, 'New'],
+    ['Crewneck, Peach', 16317063, 2690, 2990, 4.8, 92, 'Sale'], ['Crewneck, Black', 37037992, 2790, 0, 4.9, 151, 'Bestseller'],
+    ['Cloud Sweatshirt, Grey', 8455920, 2890, 0, 4.6, 40, ''], ['Oversized Crew, Grey', 19019635, 2990, 0, 4.7, 55, ''],
+    ['Crewneck, Cream', 7240246, 2690, 0, 4.8, 77, ''],
+  ],
+  kids: [
+    ['Kids Tee, Black', 32071161, 990, 0, 4.9, 120, ''], ['Kids Tee and Shorts Set', 5693888, 1690, 1990, 4.8, 61, 'Sale'],
+    ['Kids Tee, White', 9266466, 990, 0, 4.8, 88, ''], ['Kids Tee, Jet Black', 13086482, 990, 0, 4.9, 73, 'New'],
+    ['Kids Tee, Grey', 30683087, 950, 0, 4.7, 40, ''], ['Kids Graphic Tee', 9254402, 1090, 0, 4.8, 52, ''],
+    ['Kids Play Tee', 28120903, 990, 0, 4.9, 66, 'New'],
+  ],
+  cap: [
+    ['Trekker Cap, Black', 7893079, 1190, 0, 4.9, 302, 'Bestseller'], ['Six-Panel Cap, Black', 35924694, 1150, 0, 4.7, 98, ''],
+    ['Dad Cap, Off-White', 749077, 1090, 1290, 4.7, 130, 'Sale'], ['Flat Cap, Olive Tweed', 8281331, 1490, 0, 4.8, 61, 'New'],
+    ['Washed Cap, Forest', 3019656, 1150, 0, 4.6, 57, ''],
+  ],
+  mug: [
+    ['Photo Mug, White', 6312178, 850, 0, 4.9, 540, 'Bestseller'], ['Stoneware Mug, Rose', 31870686, 990, 0, 4.8, 120, ''],
+    ['Café Mug, Blush', 31046284, 950, 0, 4.8, 96, 'New'], ['Enamel Camp Mug', 7666424, 890, 990, 4.7, 177, 'Sale'],
+    ['Pattern Mug', 11244354, 890, 0, 4.6, 52, ''], ['Number Mug', 14978358, 850, 0, 4.7, 84, ''],
+    ['Window Mug', 26605943, 950, 0, 4.7, 41, ''], ['Studio Mug, Speckled', 36433384, 990, 0, 4.8, 33, 'New'],
+  ],
+  tote: [
+    ['Canvas Tote, Natural', 6787035, 950, 0, 4.9, 245, 'Bestseller'], ['Market Tote, Olive', 7129196, 1290, 0, 4.8, 88, ''],
+    ['Book Tote, Cream', 10409883, 990, 1190, 4.7, 66, 'Sale'], ['Everyday Tote, Ecru', 9032485, 950, 0, 4.8, 112, ''],
+    ['Floral Print Tote', 35156156, 1190, 0, 4.9, 64, 'New'], ['Shopper Tote, Black', 7735446, 1090, 0, 4.7, 59, ''],
+    ['Heavy Canvas Tote', 17836626, 1290, 0, 4.8, 47, ''], ['Leather-Look Tote', 30431969, 1890, 0, 4.6, 28, ''],
+  ],
+  case: [
+    ['Croc Texture Case', 18403793, 1290, 0, 4.7, 93, ''], ['Art Print Case', 374140, 1250, 0, 4.6, 58, ''],
+    ['Clear Case, Green', 12359130, 1190, 1390, 4.8, 148, 'Sale'], ['Rugged Case, Blue', 19557526, 1490, 0, 4.8, 37, 'New'],
+    ['Leather Case, Black', 18423763, 1590, 0, 4.7, 51, ''], ['Croc Case, Silver', 8156983, 1390, 0, 4.6, 29, ''],
+  ],
+  topi: [
+    ['Palpali Dhaka Topi, Classic', 11359601, 1250, 0, 4.9, 410, 'Bestseller'], ['Dhaka Topi, Kids', 38972511, 850, 0, 4.9, 96, ''],
+    ['Dhaka Topi, Festive', 17061135, 1350, 1550, 4.8, 120, 'Sale'], ['Bhadgaule Topi, Black', 11975215, 950, 0, 4.8, 88, ''],
+    ['Dhaka Topi, Hand-woven', 13538545, 1450, 0, 4.9, 61, 'New'], ['Dhaka Topi, Maroon', 25020331, 1250, 0, 4.8, 44, ''],
+    ['Dhaka Topi, Navy Weave', 25020337, 1250, 0, 4.8, 39, ''],
+  ],
+  pashmina: [
+    ['Pashmina Shawl, Sage', 33796022, 6900, 0, 4.9, 77, ''], ['Pashmina Shawl, Fuchsia', 39550983, 7400, 0, 4.9, 54, 'New'],
+    ['Pashmina Wrap, Peach', 32206595, 6900, 7900, 4.8, 61, 'Sale'], ['Pashmina, Paisley Maroon', 31926734, 8900, 0, 4.9, 38, ''],
+    ['Pashmina Scarf, Red', 35572565, 4900, 0, 4.8, 92, 'Bestseller'], ['Pashmina Shawl, Ivory', 34285641, 7400, 0, 4.9, 47, ''],
+    ['Pashmina Shawl, Coral', 14870688, 6900, 0, 4.8, 33, ''],
+  ],
+  craft: [
+    ['Singing Bowl, Hand-Hammered', 3544322, 4500, 0, 4.9, 210, 'Bestseller'], ['Singing Bowl, Large', 3543716, 6900, 0, 4.9, 88, ''],
+    ['Singing Bowl with Mallet', 3543711, 3900, 4500, 4.8, 120, 'Sale'], ['Bronze Singing Bowl', 10574238, 5500, 0, 4.8, 54, ''],
+    ['Singing Bowl Set of 3', 6997994, 11900, 0, 4.9, 31, 'New'], ['Singing Bowl, Brass', 15240821, 4200, 0, 4.8, 66, ''],
+    ['Thangka, Green Tara', 36799278, 18500, 0, 4.9, 22, ''], ['Thangka, Medicine Buddha', 30136170, 22500, 0, 4.9, 14, 'New'],
+    ['Silver Deity Statue', 35422104, 14500, 0, 4.8, 19, ''], ['Lakhe Masks, Pair', 10634688, 3500, 3900, 4.8, 43, 'Sale'],
+    ['Felt Booties, Kids', 39847406, 1450, 0, 4.9, 76, ''], ['Felt Slippers, Classic', 39891610, 1650, 0, 4.8, 58, 'New'],
+    ['Felt Blanket, Rainbow', 34704283, 3900, 0, 4.7, 21, ''], ['Felt Throw, Stripe', 34328388, 3500, 0, 4.7, 17, ''],
+  ],
+};
+const BLANK_FOR = { tee: 'wtee', graphic: 'wtee', hoodie: 'hoodie', sweat: 'hoodie', kids: 'wtee', cap: 'btee', mug: 'mug', tote: 'tote' };
+const P = [];
+Object.entries(RAW).forEach(([k, rows]) => rows.forEach(r => P.push({ id: P.length, n: r[0], img: r[1], p: r[2], o: r[3], r: r[4], rv: r[5], b: r[6], cat: k, blank: r[0].includes('Black') && k === 'tee' ? 'btee' : BLANK_FOR[k] || null })));
+P.forEach(p => { const same = P.filter(q => q.cat === p.cat); p.alt = same[(same.indexOf(p) + 1) % same.length].img; });
+const DHAKA = id => `<defs><pattern id="dk${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#dc143c"/><path d="M10 0 20 10 10 20 0 10z" fill="#121010"/><path d="M10 4 16 10 10 16 4 10z" fill="#e9a23b"/><path d="M10 7.5 12.5 10 10 12.5 7.5 10z" fill="#fff"/></pattern></defs><rect x="6" y="6" width="88" height="88" rx="10" fill="url(#dk${id})"/>`;
 
 /* ---------- announcements ---------- */
 const ANN = ['Free delivery inside Kathmandu valley over Rs 2,500', 'Cash on delivery all over Nepal', 'Dashain–Tihar drop: up to 25% off', 'Pay with eSewa, Khalti or Fonepay', 'Printed in Lalitpur in 2–4 days', 'Bulk orders for schools, teams and companies'];
 $('#ann').innerHTML = [...ANN, ...ANN].map(t => `<span><i></i>${t}</span>`).join('');
 
-/* ---------- hero shirt cycles through designs ---------- */
-const heroSeq = [['tee', 'Black', 'eyes'], ['hoodie', 'Maroon', 'dhaka'], ['tee', 'White', 'everest'], ['over', 'Sand', 'kathmandu'], ['tee', 'Red', 'nepal']];
+/* ---------- hero: a real tee cycles through photo prints ---------- */
+const heroSeq = [['wtee', 'ev1'], ['btee', 'bo1'], ['hoodie', 'mc1'], ['wtee', 'rh1'], ['btee', 'sw1'], ['wtee', 'bk2']];
 let hs = 0;
-const heroDraw = () => { const [t, c, d] = heroSeq[hs % heroSeq.length]; $('#heroShirt').innerHTML = mockup(t, c, d); const s = $('#heroShirt svg'); s.animate([{ transform: 'rotateY(70deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }); hs++; };
-heroDraw(); setInterval(heroDraw, 3200);
+const heroDraw = () => { const [b, d] = heroSeq[hs % heroSeq.length]; const h = $('#heroShirt'); h.innerHTML = mock(b, d, { w: 900 }); h.firstChild.animate([{ transform: 'rotateY(60deg) scale(.92)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }); hs++; };
+heroDraw(); setInterval(heroDraw, 3400);
+heroSeq.forEach(([b, d]) => { new Image().src = px(BLANKS[b].id, 900); new Image().src = px(DESIGNS[d][2], 400); });
 
 /* ---------- categories ---------- */
-const catList = [['tee', 'T-shirts', 'White'], ['hoodie', 'Hoodies', 'Maroon'], ['over', 'Oversized', 'Black'], ['cap', 'Caps', 'Navy'], ['mug', 'Mugs', 'White'], ['tote', 'Totes', 'Sand']];
-const catDes = { tee: 'flag', hoodie: 'dhaka', over: 'mandala', cap: 'nepal', mug: 'chiya', tote: 'prayer' };
-$('#catGrid').innerHTML = catList.map(([t, n, c], i) => `<a href="#shop" class="cat rv" data-cat="${t}" style="transition-delay:${i * 60}ms">${mockup(t, c, catDes[t])}<b>${n}</b><span>${P.filter(p => p.t === t).length} styles · from ${rs(Math.min(...P.filter(p => p.t === t).map(p => p.p)))}</span></a>`).join('');
+const catList = [['tee', 8217291], ['hoodie', 6551385], ['cap', 7893079], ['mug', 31870686], ['tote', 35156156], ['topi', 11359601], ['pashmina', 39550983], ['craft', 3544322]];
+$('#catGrid').innerHTML = catList.map(([k, id], i) => { const list = P.filter(p => p.cat === k); return `<a href="#shop" class="cat rv" data-cat="${k}" style="transition-delay:${i * 60}ms"><div class="cat-img">${img(id, CATS[k], 500)}</div><b>${CATS[k]}</b><span>${list.length} styles · from ${rs(Math.min(...list.map(p => p.p)))}</span></a>`; }).join('');
 $$('.cat').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.cat)));
 
 /* ---------- product grid ---------- */
-const FILTERS = [['all', 'All'], ['tee', 'T-shirts'], ['over', 'Oversized'], ['hoodie', 'Hoodies'], ['cap', 'Caps'], ['tote', 'Totes'], ['mug', 'Mugs'], ['case', 'Phone cases'], ['kids', 'Kids']];
-let filter = 'all', shown = 12;
-$('#filters').innerHTML = FILTERS.map(([k, n]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-f="${k}" role="tab">${n}<sup>${k === 'all' ? P.length : P.filter(p => p.t === k).length}</sup></button>`).join('');
-const cardHTML = p => `<article class="card" data-id="${p.id}" style="--bg:${BG[p.t]}">
+const FILTERS = [['all', 'All'], ...Object.entries(CATS)];
+let filter = 'all', shown = 16;
+$('#filters').innerHTML = FILTERS.map(([k, n]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-f="${k}" role="tab">${n}<sup>${k === 'all' ? P.length : P.filter(p => p.cat === k).length}</sup></button>`).join('');
+const cardHTML = p => `<article class="card" data-id="${p.id}">
   <div class="card-media">${p.b ? `<span class="badge ${p.b === 'Sale' ? 'sale' : p.b === 'New' ? 'new' : ''}">${p.b === 'Sale' ? '−' + Math.round((1 - p.p / p.o) * 100) + '%' : p.b}</span>` : ''}
     <button class="wish" aria-label="Save ${p.n}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
-    <div class="m">${mockup(p.t, p.c, p.d)}</div>
-    <div class="quick"><button class="q-add">Add · ${p.cs.length > 0 ? 'M' : ''}</button><button class="q-cust">Customize</button></div>
+    <div class="m">${img(p.img, p.n)}${img(p.alt, '', 600, 'alt')}</div>
+    <div class="quick"><button class="q-add">Add to cart</button>${p.blank ? '<button class="q-cust">Customize</button>' : ''}</div>
   </div>
-  <div class="card-body"><div class="rating">${'★'.repeat(Math.round(p.r))}<span>${p.r} (${p.rv})</span></div><h3>${p.n}</h3><div class="meta">${TYPES[p.t].n} · ${DESIGNS[p.d].n}</div>
-    <div class="card-foot"><span class="price">${rs(p.p)}${p.o ? `<s>${rs(p.o)}</s>` : ''}</span><span class="colors">${p.cs.map((c, i) => `<button class="${i ? '' : 'on'}" style="background:${COLORS[c]}" data-c="${c}" aria-label="${c}"></button>`).join('')}</span></div></div>
+  <div class="card-body"><div class="rating">${'★'.repeat(Math.round(p.r))}<span>${p.r} (${p.rv})</span></div><h3>${p.n}</h3><div class="meta">${CATS[p.cat]}${p.blank ? ' · add any photo print' : ' · handmade in Nepal'}</div>
+    <div class="card-foot"><span class="price">${rs(p.p)}${p.o ? `<s>${rs(p.o)}</s>` : ''}</span></div></div>
 </article>`;
 const renderGrid = () => {
   const sort = $('#sort').value;
-  let list = P.filter(p => filter === 'all' || p.t === filter);
+  let list = P.filter(p => filter === 'all' || p.cat === filter);
   if (sort === 'low') list = [...list].sort((a, b) => a.p - b.p);
   if (sort === 'high') list = [...list].sort((a, b) => b.p - a.p);
   if (sort === 'new') list = [...list].sort((a, b) => (b.b === 'New') - (a.b === 'New'));
   if (sort === 'pop') list = [...list].sort((a, b) => b.rv - a.rv);
   $('#grid').innerHTML = list.slice(0, shown).map(cardHTML).join('');
   $('#moreBtn').style.display = list.length > shown ? '' : 'none';
-  $$('#grid .card').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(40px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i % 12 * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+  $('#moreBtn').textContent = `Show more products (${list.length - Math.min(shown, list.length)} left)`;
+  $$('#grid .card').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(40px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i % 16 * 45, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
   bindCards();
 };
-const setFilter = k => { filter = k; shown = 12; $$('#filters .chip').forEach(b => b.classList.toggle('on', b.dataset.f === k)); renderGrid(); };
+const setFilter = k => { filter = k; shown = 16; $$('#filters .chip').forEach(b => b.classList.toggle('on', b.dataset.f === k)); renderGrid(); };
 $('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.f); });
 $('#sort').addEventListener('change', renderGrid);
-$('#moreBtn').addEventListener('click', () => { shown += 12; renderGrid(); });
+$('#moreBtn').addEventListener('click', () => { shown += 16; renderGrid(); });
 function bindCards() {
   $$('#grid .card').forEach(card => {
     const p = P[card.dataset.id];
-    card.querySelector('.q-add').textContent = 'Add to cart';
-    card.querySelector('.q-add').onclick = e => { addToCart({ n: p.n, t: p.t, d: p.d, c: p.c, size: 'M', price: p.p }, e.currentTarget); };
-    card.querySelector('.q-cust').onclick = () => { studio.type = p.t; studio.color = p.c; studio.design = p.d; syncStudio(); $('#studio').scrollIntoView({ behavior: 'smooth' }); };
+    card.querySelector('.q-add').onclick = e => { addToCart({ n: p.n, img: p.img, size: ['mug', 'tote', 'case', 'craft', 'pashmina', 'cap'].includes(p.cat) ? 'One size' : 'M', price: p.p }, e.currentTarget); };
+    const qc = card.querySelector('.q-cust');
+    if (qc) qc.onclick = () => { studio.blank = p.blank; studio.dx = studio.dy = 0; syncStudio(); $('#studio').scrollIntoView({ behavior: 'smooth' }); };
     card.querySelector('.wish').onclick = e => { e.currentTarget.classList.toggle('on'); e.currentTarget.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' }); toast(e.currentTarget.classList.contains('on') ? 'Saved to wishlist' : 'Removed from wishlist'); };
-    card.querySelectorAll('.colors button').forEach(b => b.onclick = () => { p.c = b.dataset.c; card.querySelectorAll('.colors button').forEach(x => x.classList.toggle('on', x === b)); const m = card.querySelector('.m'); m.innerHTML = mockup(p.t, p.c, p.d); m.firstChild.animate([{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' }); });
     if (matchMedia('(hover:hover)').matches) {
-      card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`; });
+      card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`; });
       card.addEventListener('pointerleave', () => card.style.transform = '');
     }
   });
 }
 renderGrid();
 
-/* ---------- design strip ---------- */
-const tile = k => `<button class="d-tile" data-d="${k}">${designSVG(k)}<b>${DESIGNS[k].n}</b><span>${DESIGNS[k].s}</span></button>`;
-const half = Math.ceil(DKEYS.length / 2), r1 = DKEYS.slice(0, half), r2 = DKEYS.slice(half);
+/* ---------- photo print library ---------- */
+const tile = k => `<button class="d-tile" data-d="${k}"><div class="d-img">${dImg(k, 500)}</div><b>${DESIGNS[k][0]}</b><span>${DESIGNS[k][1]}</span></button>`;
+const half = Math.ceil(DKEYS.length / 2), r1 = DKEYS.filter((_, i) => i % 2 === 0), r2 = DKEYS.filter((_, i) => i % 2);
 $('#dRow1').innerHTML = [...r1, ...r1].map(tile).join('');
 $('#dRow2').innerHTML = [...r2, ...r2].map(tile).join('');
 $$('.d-tile').forEach(b => b.onclick = () => { studio.design = b.dataset.d; syncStudio(); $('#studio').scrollIntoView({ behavior: 'smooth' }); });
 
 /* ---------- studio ---------- */
-const studio = { type: 'tee', color: 'Black', design: 'eyes', text: '', font: 'sans', tsize: 22, tcolor: '', size: 'M', qty: 1, dx: 0, dy: 0 };
+const studio = { blank: 'wtee', design: 'ev1', text: '', font: 'sans', tsize: 22, tcolor: '', size: 'M', qty: 1, dx: 0, dy: 0 };
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const TCOL = ['', '#dc143c', '#e9a23b', '#003893'];
-$('#sProd').innerHTML = Object.entries(TYPES).map(([k, t]) => `<button class="opt" data-t="${k}">${t.n}</button>`).join('');
-$('#sColor').innerHTML = Object.entries(COLORS).map(([n, c]) => `<button class="sw" data-c="${n}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('');
-$('#sDesign').innerHTML = DKEYS.map(k => `<button data-d="${k}" title="${DESIGNS[k].n}" aria-label="${DESIGNS[k].n}">${designSVG(k)}</button>`).join('') ;
+$('#sProd').innerHTML = Object.entries(BLANKS).map(([k, b]) => `<button class="opt blank-opt" data-b="${k}">${img(b.id, '', 200)}<span>${b.n}</span></button>`).join('');
+$('#sDesign').innerHTML = DKEYS.map(k => `<button data-d="${k}" title="${DESIGNS[k][0]}" aria-label="${DESIGNS[k][0]}">${dImg(k, 200)}</button>`).join('');
 $('#sSizes').innerHTML = SIZES.map(s => `<button class="opt" data-s="${s}">${s}</button>`).join('');
 $('#sTColors').innerHTML = TCOL.map(c => `<button class="sw" data-tc="${c}" style="width:26px;height:26px;background:${c || 'conic-gradient(#fff 0 50%,#121010 0)'}" aria-label="Text colour"></button>`).join('');
-const studioPrice = () => (TYPES[studio.type].base + (studio.text ? 200 : 0)) * studio.qty;
-let lastType = null;
+const studioPrice = () => (BLANKS[studio.blank].base + (studio.text ? 200 : 0)) * studio.qty;
+let lastBlank = null;
+const studioOpts = () => ({ dx: studio.dx, dy: studio.dy, text: studio.text, font: studio.font, tsize: studio.tsize, tcolor: studio.tcolor, w: 1000 });
 function syncStudio() {
-  $$('#sProd .opt').forEach(b => b.classList.toggle('on', b.dataset.t === studio.type));
-  $$('#sColor .sw').forEach(b => b.classList.toggle('on', b.dataset.c === studio.color));
+  $$('#sProd .opt').forEach(b => b.classList.toggle('on', b.dataset.b === studio.blank));
   $$('#sDesign button').forEach(b => b.classList.toggle('on', b.dataset.d === studio.design));
   $$('#sSizes .opt').forEach(b => b.classList.toggle('on', b.dataset.s === studio.size));
   $$('#sTColors .sw').forEach(b => b.classList.toggle('on', b.dataset.tc === studio.tcolor));
   $$('.font-t').forEach(b => b.classList.toggle('on', b.dataset.f === studio.font));
-  $('#sSizes').parentElement && ($('#sSizes').style.display = ['mug', 'case', 'tote', 'cap'].includes(studio.type) ? 'none' : '');
+  $('#sSizes').style.display = ONE_SIZE.includes(studio.blank) ? 'none' : '';
   const st = $('#stage');
-  st.innerHTML = mockup(studio.type, studio.color, studio.design, { dx: studio.dx, dy: studio.dy, text: studio.text, font: studio.font, tsize: studio.tsize, tcolor: studio.tcolor, drag: true }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
-  if (lastType !== studio.type) { st.classList.remove('flip'); void st.offsetWidth; st.classList.add('flip'); lastType = studio.type; }
+  st.innerHTML = mock(studio.blank, studio.design, studioOpts());
+  if (lastBlank !== studio.blank) { st.classList.remove('flip'); void st.offsetWidth; st.classList.add('flip'); lastBlank = studio.blank; }
   const pr = $('#sPrice'), v = studioPrice();
   pr.textContent = rs(v); pr.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.34,1.56,.64,1)' });
   $('#sQty').textContent = studio.qty;
 }
-$('#sProd').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { studio.type = b.dataset.t; studio.dx = studio.dy = 0; syncStudio(); } };
-$('#sColor').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { studio.color = b.dataset.c; syncStudio(); } };
-$('#sDesign').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { studio.design = b.dataset.d === studio.design ? null : b.dataset.d; syncStudio(); const a = $('#stage .art'); a && a.animate([{ opacity: 0, transform: a.getAttribute('transform') + ' scale(.6)' }, { opacity: 1 }], { duration: 450 }); } };
+$('#sProd').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { studio.blank = b.dataset.b; studio.dx = studio.dy = 0; syncStudio(); } };
+$('#sDesign').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { studio.design = b.dataset.d === studio.design ? null : b.dataset.d; syncStudio(); const a = $('#stage .print'); a && a.animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' }); } };
 $('#sSizes').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { studio.size = b.dataset.s; syncStudio(); } };
 $('#sTColors').onclick = e => { const b = e.target.closest('[data-tc]'); if (b) { studio.tcolor = b.dataset.tc; syncStudio(); } };
 $$('.font-t').forEach(b => b.onclick = () => { studio.font = b.dataset.f; syncStudio(); });
@@ -763,18 +829,18 @@ $('#sText').oninput = e => { studio.text = e.target.value; syncStudio(); };
 $('#sSize').oninput = e => { studio.tsize = +e.target.value; syncStudio(); };
 $('#sMinus').onclick = () => { studio.qty = Math.max(1, studio.qty - 1); syncStudio(); };
 $('#sPlus').onclick = () => { studio.qty = Math.min(50, studio.qty + 1); syncStudio(); };
-$('#sAdd').onclick = e => addToCart({ n: `Custom ${TYPES[studio.type].n}${studio.text ? ' · “' + studio.text + '”' : ''}`, t: studio.type, d: studio.design, c: studio.color, size: ['mug', 'case', 'tote', 'cap'].includes(studio.type) ? 'One size' : studio.size, price: TYPES[studio.type].base + (studio.text ? 200 : 0), qty: studio.qty, custom: { ...studio } }, e.currentTarget);
-// drag the artwork on the garment
+$('#sAdd').onclick = e => addToCart({ n: `Custom ${BLANKS[studio.blank].n}${studio.design ? ' · ' + DESIGNS[studio.design][0] : ''}${studio.text ? ' · “' + studio.text + '”' : ''}`, size: ONE_SIZE.includes(studio.blank) ? 'One size' : studio.size, price: BLANKS[studio.blank].base + (studio.text ? 200 : 0), qty: studio.qty, custom: { ...studio } }, e.currentTarget);
+// drag the print around the chest (in % of the frame)
 (() => {
   const st = $('#stage'); let drag = null;
-  st.addEventListener('pointerdown', e => { if (!e.target.closest('.art,.art-t')) return; const pt = st.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(st.getScreenCTM().inverse()); drag = { x: p.x - studio.dx, y: p.y - studio.dy }; st.setPointerCapture(e.pointerId); });
-  st.addEventListener('pointermove', e => { if (!drag) return; const pt = st.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(st.getScreenCTM().inverse()); studio.dx = Math.max(-40, Math.min(40, p.x - drag.x)); studio.dy = Math.max(-40, Math.min(60, p.y - drag.y)); syncStudio(); });
-  const end = () => drag = null; st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('pointerdown', e => { if (!e.target.closest('.print')) return; e.preventDefault(); const r = st.getBoundingClientRect(); drag = { x: e.clientX, y: e.clientY, dx: studio.dx, dy: studio.dy, w: r.width, h: r.height }; st.setPointerCapture(e.pointerId); st.classList.add('dragging'); });
+  st.addEventListener('pointermove', e => { if (!drag) return; studio.dx = Math.max(-10, Math.min(10, drag.dx + (e.clientX - drag.x) / drag.w * 100)); studio.dy = Math.max(-8, Math.min(12, drag.dy + (e.clientY - drag.y) / drag.h * 100)); const pr = $('#stage .print'); const B = BLANKS[studio.blank]; pr.style.left = B.area[0] + studio.dx + '%'; pr.style.top = B.area[1] + studio.dy + '%'; });
+  const end = () => { if (drag) { drag = null; st.classList.remove('dragging'); syncStudio(); } }; st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
 })();
 syncStudio();
 
 /* ---------- lookbook ---------- */
-const LOOK = [['cn-model', 'Oversized white', 'Kathmandu Skyline · Rs 1,950'], ['cn-black', 'Everyday black', 'Om Mani Tee · Rs 1,490'], ['cn-model2', 'Clean white tee', 'Ke Garne Tee · Rs 1,290'], ['cn-pack', 'Packed with care', 'Gift wrap · free over Rs 2,500'], ['cn-fold', 'Fresh from the press', 'Dhaka Pocket Tee · Rs 1,590']];
+const LOOK = [['cn-model', 'Oversized white', 'Oversized Tee, White · Rs 1,790'], ['cn-black', 'Everyday black', 'Heavyweight Tee, Black · Rs 1,590'], ['cn-model2', 'Clean white tee', 'Essential Cotton Tee · Rs 1,290'], ['cn-pack', 'Packed with care', 'Gift wrap · free over Rs 2,500'], ['cn-fold', 'Fresh from the press', 'Supima Crew, White · Rs 1,890']];
 $('#look').innerHTML = LOOK.map(([v, a, b]) => `<div class="lk"><video muted loop playsinline preload="none" data-auto poster="../../media/img/poster-${v}.jpg"><source src="../../media/video/${v}.mp4" type="video/mp4"></video><div class="lk-cap"><div><b>${a}</b><span>${b}</span></div><button aria-label="Shop this look" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>`).join('');
 $('#lkPrev').onclick = () => $('#look').scrollBy({ left: -380, behavior: 'smooth' });
 $('#lkNext').onclick = () => $('#look').scrollBy({ left: 380, behavior: 'smooth' });
@@ -784,13 +850,15 @@ let cart = [];
 try { cart = JSON.parse(localStorage.getItem('cn-cart') || '[]'); } catch (e) {}
 const save = () => { try { localStorage.setItem('cn-cart', JSON.stringify(cart)); } catch (e) {} };
 const FREE = 2500, DELIV = 150;
+const thumb = i => i.custom ? mock(i.custom.blank, i.custom.design, { dx: i.custom.dx, dy: i.custom.dy, text: i.custom.text, font: i.custom.font, tsize: i.custom.tsize, tcolor: i.custom.tcolor, w: 300 }) : img(i.img, i.n, 200);
+cart = cart.filter(i => i.img || (i.custom && i.custom.blank));
 function renderCart() {
   const n = cart.reduce((s, i) => s + i.qty, 0), sub = cart.reduce((s, i) => s + i.qty * i.price, 0);
   const cc = $('#cartCount'); cc.textContent = n; cc.classList.toggle('on', n > 0);
   const left = Math.max(0, FREE - sub);
   $('#free').innerHTML = `${left ? `Add <b>${rs(left)}</b> more for free valley delivery` : '🎉 You unlocked <b>free delivery</b> inside the valley'}<div class="bar"><i style="width:${Math.min(100, sub / FREE * 100)}%"></i></div>`;
-  $('#drItems').innerHTML = cart.length ? cart.map((i, k) => `<div class="ci"><div class="ci-img" style="--bg:${BG[i.t]}">${mockup(i.t, i.c, i.d, i.custom ? { dx: i.custom.dx, dy: i.custom.dy, text: i.custom.text, font: i.custom.font, tsize: i.custom.tsize, tcolor: i.custom.tcolor } : {})}</div><div><b>${i.n}</b><span>${i.c} · ${i.size}</span><div class="qty"><button data-k="${k}" data-a="-1" aria-label="Less">−</button><span>${i.qty}</span><button data-k="${k}" data-a="1" aria-label="More">+</button></div></div><div class="ci-r">${rs(i.price * i.qty)}<button data-k="${k}" data-a="x">Remove</button></div></div>`).join('')
-    : `<div class="empty">${mockup('tote', 'Sand', 'prayer')}<p>Your cart is empty.<br>Find something that feels like home.</p></div>`;
+  $('#drItems').innerHTML = cart.length ? cart.map((i, k) => `<div class="ci"><div class="ci-img">${thumb(i)}</div><div><b>${i.n}</b><span>${i.size}</span><div class="qty"><button data-k="${k}" data-a="-1" aria-label="Less">−</button><span>${i.qty}</span><button data-k="${k}" data-a="1" aria-label="More">+</button></div></div><div class="ci-r">${rs(i.price * i.qty)}<button data-k="${k}" data-a="x">Remove</button></div></div>`).join('')
+    : `<div class="empty">${img(6787035, 'Empty tote', 300)}<p>Your cart is empty.<br>Find something that feels like home.</p></div>`;
   const del = sub === 0 || sub >= FREE ? 0 : DELIV;
   $('#drFoot').innerHTML = cart.length ? `<div class="row"><span>Subtotal</span><span>${rs(sub)}</span></div><div class="row"><span>Delivery (valley)</span><span>${del ? rs(del) : 'Free'}</span></div><div class="row t"><span>Total</span><span>${rs(sub + del)}</span></div><button class="btn btn-red" id="checkout">Checkout · ${rs(sub + del)}</button>` : `<a href="#shop" class="btn btn-red" onclick="document.getElementById('drClose').click()">Start shopping</a>`;
   const co = $('#checkout'); if (co) co.onclick = () => openCheckout(sub + del);
@@ -799,12 +867,12 @@ function renderCart() {
 $('#drItems').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k; if (b.dataset.a === 'x') cart.splice(k, 1); else { cart[k].qty += +b.dataset.a; if (cart[k].qty < 1) cart.splice(k, 1); } renderCart(); });
 function addToCart(item, from) {
   item.qty = item.qty || 1;
-  const same = cart.find(i => !i.custom && !item.custom && i.n === item.n && i.c === item.c && i.size === item.size);
+  const same = cart.find(i => !i.custom && !item.custom && i.n === item.n && i.size === item.size);
   if (same) same.qty += item.qty; else cart.push(item);
   // fly a thumbnail into the cart icon
   if (from) {
     const r = from.getBoundingClientRect(), t = $('#cartBtn').getBoundingClientRect(), f = document.createElement('div');
-    f.className = 'flyer'; f.innerHTML = mockup(item.t, item.c, item.d); f.style.left = r.left + r.width / 2 - 35 + 'px'; f.style.top = r.top + r.height / 2 - 35 + 'px';
+    f.className = 'flyer'; f.innerHTML = thumb(item); f.style.left = r.left + r.width / 2 - 35 + 'px'; f.style.top = r.top + r.height / 2 - 35 + 'px';
     document.body.append(f);
     requestAnimationFrame(() => { f.style.transform = `translate(${t.left + t.width / 2 - (r.left + r.width / 2)}px, ${t.top + t.height / 2 - (r.top + r.height / 2)}px) scale(.25)`; f.style.opacity = '.4'; });
     setTimeout(() => { f.remove(); const cc = $('#cartCount'); cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); }, 820);
@@ -863,7 +931,7 @@ if (matchMedia('(hover:hover)').matches) {
   addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button,.card,input,select')); });
   (function loop() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
 }
-$('#newsDhaka').innerHTML = DESIGNS.dhaka.svg(++uid);
+$('#newsDhaka').innerHTML = DHAKA(++uid);
 $('#yr').textContent = new Date().getFullYear();
 })();
 </script>
