@@ -229,3 +229,13 @@ body:has(.modal:not([hidden])) .to-top{opacity:0;pointer-events:none}
   .p-rev{clip-path:none;opacity:1;translate:none;filter:none}
   .h-drift{translate:none}
 }
+
+/* WhatsApp: floating chat button, bottom left */
+.wa-float{position:fixed;left:20px;bottom:20px;z-index:80;display:flex;align-items:center;gap:0;height:54px;padding:0 14px;border-radius:99px;background:#25d366;color:#fff;font-weight:600;font-size:15px;box-shadow:0 14px 34px -12px rgba(37,211,102,.7);transition:gap .4s var(--ease),padding .4s var(--ease),transform .4s cubic-bezier(.34,1.56,.64,1)}
+.wa-float span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--ease)}
+.wa-float:hover{gap:10px;padding:0 20px 0 16px;transform:translateY(-3px)}
+.wa-float:hover span{max-width:140px}
+.wa-float::before{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid #25d366;animation:wa-ping 2.4s ease-out infinite;pointer-events:none}
+@keyframes wa-ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+@media (max-width:640px){.wa-float{left:14px;bottom:14px;height:50px;padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.wa-float::before{animation:none}}

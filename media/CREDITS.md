@@ -14,3 +14,16 @@ They are not stored in git because of their size; re-download from the links bel
 | np-bhaktapur | https://www.pexels.com/video/34077233/ | Anil Prasad Shrestha |
 | np-phewa | https://www.pexels.com/video/19351685/ | pranish shrestha |
 | np-pokhara-hills | https://www.pexels.com/video/19233752/ | binaya magar |
+
+## Customize Nepal demo store (cn-*)
+
+| File | Pexels video | By |
+|---|---|---|
+| cn-hero | https://www.pexels.com/video/34888657/ | alexandre ribeyrolles |
+| cn-model | https://www.pexels.com/video/4066390/ | cottonbro studio |
+| cn-model2 | https://www.pexels.com/video/6323044/ | Monstera Production |
+| cn-embroider | https://www.pexels.com/video/7043757/ | Everett Bumstead |
+| cn-pack | https://www.pexels.com/video/7287308/ | Kampus Production |
+| cn-thamel | https://www.pexels.com/video/39363937/ | Shital Khadgi |
+| cn-fold | https://www.pexels.com/video/7308220/ | RDNE Stock project |
+| cn-black | https://www.pexels.com/video/7316387/ | Angela Roma |

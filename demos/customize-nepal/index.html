@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customize Nepal — Custom T-shirts, Hoodies &amp; Gifts with Nepali Designs</title>
+<meta name="description" content="Customize Nepal: design your own T-shirts, hoodies, caps, mugs and totes with Dhaka, Swayambhu, Everest and Devanagari artwork. Printed in Kathmandu, delivered across Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121010;--ink2:#1b1817;--ink3:#26211f;--cream:#f7f1e8;--paper:#fffaf2;--sand:#efe4d3;
+  --mute:#6d6259;--line:rgba(18,16,16,.1);--line2:rgba(18,16,16,.18);
+  --red:#dc143c;--red2:#ff4d4d;--blue:#003893;--gold:#e9a23b;--green:#1f7a52;
+  --sans:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;--serif:"Instrument Serif",Georgia,serif;--dev:"Tiro Devanagari Hindi",serif;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.dev{font-family:var(--dev)}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- top bar + nav ---------- */
+.ann{background:var(--ink);color:var(--cream);font-size:13px;overflow:hidden;white-space:nowrap;position:relative;z-index:60}
+.ann-track{display:inline-flex;gap:48px;padding:9px 0;animation:marq 38s linear infinite}
+.ann-track span{display:inline-flex;align-items:center;gap:10px}
+.ann-track i{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+@keyframes marq{to{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--cream) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scrolled{border-color:var(--line);background:color-mix(in srgb,var(--cream) 92%,transparent)}
+.nav-in{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo-mark{width:34px;height:40px}
+.logo small{display:block;font-family:var(--dev);font-weight:400;font-size:12px;color:var(--red);letter-spacing:0;margin-top:-4px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;transition:background .25s,color .25s}
+.nav-links a:hover{background:var(--ink);color:var(--cream)}
+.nav-act{display:flex;align-items:center;gap:8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .25s,transform .4s var(--spring)}
+.icon-btn:hover{background:var(--sand);transform:rotate(-8deg) scale(1.06)}
+.cart-count{position:absolute;top:4px;right:2px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .45s var(--spring)}
+.cart-count.on{transform:scale(1)}
+.cart-count.bump{animation:bump .5s var(--spring)}
+@keyframes bump{40%{transform:scale(1.5)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:99px;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:transform .45s var(--spring),box-shadow .4s}
+.btn::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease);border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 18px 40px -18px var(--red)}
+.btn-line{border:1.5px solid var(--ink)}
+.btn-line:hover{color:var(--cream)}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light::before{background:var(--red)}
+.btn-light:hover{color:#fff}
+.btn:active{transform:scale(.96)}
+.burger{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 110px);display:grid;align-items:center;overflow:hidden;background:var(--ink);color:var(--cream);isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55;transform:scale(1.08);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 80% 40%,transparent,rgba(18,16,16,.85) 70%),linear-gradient(90deg,rgba(18,16,16,.92),rgba(18,16,16,.2) 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 0 90px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:14px;backdrop-filter:blur(8px)}
+.hero-tag b{background:var(--red);padding:3px 10px;border-radius:99px;font-size:12px;letter-spacing:.06em}
+.hero h1{font-size:clamp(46px,7.4vw,108px);line-height:.92;letter-spacing:-.045em;font-weight:700;margin:22px 0 18px}
+.hero h1 .serif{color:var(--gold)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%) rotate(6deg);transform-origin:0 100%;animation:lineUp 1.1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes lineUp{to{transform:none}}
+.hero-dev{font-family:var(--dev);font-size:clamp(22px,2.4vw,32px);color:var(--red2);opacity:0;animation:fadeUp 1s .6s var(--ease) forwards}
+.hero p{max-width:520px;font-size:18px;color:rgba(247,241,232,.78);margin:14px 0 30px;opacity:0;animation:fadeUp 1s .75s var(--ease) forwards}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .9s var(--ease) forwards}
+.hero-cta .btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-proof{display:flex;gap:28px;margin-top:40px;opacity:0;animation:fadeUp 1s 1.05s var(--ease) forwards}
+.hero-proof b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.hero-proof span{font-size:13px;color:rgba(247,241,232,.6)}
+.hero-stage{position:relative;aspect-ratio:1;max-width:520px;justify-self:center;width:100%;perspective:1000px}
+.hero-shirt{position:absolute;inset:6%;transform-style:preserve-3d;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55))}
+.hero-shirt svg{width:100%;height:100%;transition:transform .8s var(--ease)}
+@keyframes floaty{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.hero-ring{position:absolute;inset:-2%;animation:spin 26s linear infinite}
+.hero-ring text{font:600 13px var(--sans);letter-spacing:.32em;fill:rgba(247,241,232,.55);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-chip{position:absolute;padding:10px 14px;border-radius:16px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:floaty 5s ease-in-out infinite}
+.hero-chip.c1{left:-2%;top:18%;animation-delay:-1s}.hero-chip.c2{right:0;bottom:16%;animation-delay:-2.5s}
+.hero-chip i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal}
+.swatch-dots{display:flex;gap:4px}.swatch-dots s{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,241,232,.6);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue::after{content:'';width:1px;height:38px;background:linear-gradient(var(--red),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- sections ---------- */
+.sec{padding:96px 0;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:'';width:22px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(36px,5vw,68px);line-height:.98;letter-spacing:-.04em;font-weight:700;margin-top:12px}
+.h2 .serif{color:var(--red)}
+.lead{color:var(--mute);font-size:17px;max-width:460px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.split-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.split-w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
+.in .split-w>span{transform:none}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 14px 16px;text-align:center;transition:transform .5s var(--spring),box-shadow .4s,background .3s;position:relative;overflow:hidden}
+.cat:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 30px 50px -30px rgba(220,20,60,.5);background:#fff}
+.cat svg{width:100%;aspect-ratio:1;transition:transform .6s var(--spring)}
+.cat:hover svg{transform:scale(1.08) rotate(3deg)}
+.cat b{display:block;margin-top:8px;font-size:16px}
+.cat span{font-size:13px;color:var(--mute)}
+
+/* products */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:42px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line2);font-weight:500;font-size:15px;transition:background .25s,color .25s,border-color .25s,transform .35s var(--spring)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip sup{font-size:11px;margin-left:4px;opacity:.6}
+.tools-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sort{height:42px;border-radius:99px;border:1.5px solid var(--line2);padding:0 16px;background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{position:relative;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .55s var(--spring),box-shadow .45s,opacity .5s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 40px 70px -40px rgba(18,16,16,.45)}
+.card.hide{display:none}
+.card-media{position:relative;aspect-ratio:1/1.08;background:var(--bg,#efe4d3);overflow:hidden;display:grid;place-items:center}
+.card-media::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(255,255,255,.6),transparent 70%)}
+.card-media svg{position:relative;width:82%;transition:transform .8s var(--ease)}
+.card:hover .card-media svg{transform:scale(1.07) rotate(-2deg) translateY(-4px)}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.badge.sale{background:var(--red)}.badge.new{background:var(--blue)}
+.wish{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .4s var(--spring),color .2s}
+.wish:hover{transform:scale(1.15)}
+.wish.on{color:var(--red)}.wish.on svg{fill:currentColor}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;gap:8px;transform:translateY(130%);transition:transform .5s var(--ease)}
+.card:hover .quick,.card:focus-within .quick{transform:none}
+.quick button{flex:1;height:42px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .3s var(--spring)}
+.quick .q-add{background:var(--ink);color:#fff}.quick .q-cust{background:#fff;color:var(--ink)}
+.quick button:hover{transform:translateY(-2px)}
+.card-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.card-body .meta{font-size:13px;color:var(--mute)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price{font-weight:700;font-size:18px;letter-spacing:-.02em}
+.price s{font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}
+.colors{display:flex;gap:5px}
+.colors button{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2);transition:transform .3s var(--spring)}
+.colors button:hover,.colors button.on{transform:scale(1.25);box-shadow:0 0 0 1.5px var(--ink)}
+.rating{font-size:13px;color:var(--gold);letter-spacing:1px}.rating span{color:var(--mute);letter-spacing:0;margin-left:4px}
+.more{display:flex;justify-content:center;margin-top:34px}
+
+/* designs strip */
+.designs{background:var(--ink);color:var(--cream);overflow:hidden}
+.designs .lead{color:rgba(247,241,232,.65)}
+.d-row{display:flex;gap:18px;width:max-content;animation:marq 48s linear infinite}
+.d-row.rev{animation-direction:reverse;animation-duration:56s;margin-top:18px}
+.designs:hover .d-row{animation-play-state:paused}
+.d-tile{width:220px;flex:none;border-radius:20px;background:var(--ink2);border:1px solid rgba(255,255,255,.08);padding:16px;transition:transform .5s var(--spring),background .3s}
+.d-tile:hover{transform:translateY(-10px) rotate(-2deg);background:var(--ink3)}
+.d-tile svg{width:100%;aspect-ratio:1;border-radius:14px;background:var(--cream)}
+.d-tile b{display:block;margin-top:12px;font-size:15px}
+.d-tile span{font-size:13px;color:rgba(247,241,232,.55)}
+
+/* studio */
+.studio{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.canvas-wrap{position:sticky;top:96px;border-radius:28px;background:var(--sand);aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.canvas-wrap::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 45%,#fff,transparent 70%),repeating-linear-gradient(45deg,transparent 0 22px,rgba(18,16,16,.025) 22px 23px)}
+#stage{width:86%;transition:transform .7s var(--ease)}
+#stage.flip{animation:flipIn .8s var(--ease)}
+@keyframes flipIn{0%{transform:rotateY(80deg) scale(.9);opacity:.3}100%{transform:none;opacity:1}}
+.canvas-tools{position:absolute;left:16px;right:16px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price-tag{background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:700;font-size:18px}
+.price-tag small{font-weight:400;opacity:.6;font-size:12px;margin-right:6px}
+.hint{font-size:13px;color:var(--mute);background:rgba(255,255,255,.75);padding:8px 12px;border-radius:99px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px}
+.step-t{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.step-t:first-child{margin-top:0}
+.step-t em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:0}
+.opt-row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line2);font-weight:500;transition:all .25s}
+.opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line2);transition:transform .35s var(--spring),box-shadow .2s}
+.sw:hover{transform:scale(1.12)}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink)}
+.d-pick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.d-pick button{aspect-ratio:1;border-radius:12px;background:var(--cream);border:1.5px solid var(--line);padding:4px;transition:transform .35s var(--spring),border-color .2s}
+.d-pick button:hover{transform:translateY(-3px)}
+.d-pick button.on{border-color:var(--red);box-shadow:0 0 0 3px rgba(220,20,60,.15)}
+.d-pick svg{width:100%;height:100%}
+.field{display:flex;gap:8px}
+.field input{flex:1;height:46px;border-radius:14px;border:1.5px solid var(--line2);padding:0 14px;background:#fff;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--red)}
+.mini-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--mute)}
+.mini-row input[type=range]{accent-color:var(--red);width:140px}
+.font-t{height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line2);font-size:14px}
+.font-t.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size-row .opt{width:52px;padding:0}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line2);border-radius:99px;height:46px}
+.qty button{width:40px;height:100%;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-weight:600}
+.studio-buy{display:flex;gap:10px;margin-top:24px;align-items:center;flex-wrap:wrap}
+.studio-buy .btn{flex:1}
+
+/* story video split */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vcard{position:relative;border-radius:28px;overflow:hidden;min-height:440px;color:#fff;display:flex;align-items:flex-end;isolation:isolate}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.vcard:hover video{transform:scale(1.06)}
+.vcard::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.78))}
+.vcard-in{padding:30px}
+.vcard h3{font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.vcard p{opacity:.8;margin-top:8px;max-width:420px}
+.vtag{position:absolute;top:20px;left:20px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}
+.stat b{display:block;font-size:42px;letter-spacing:-.04em;line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+
+/* lookbook */
+.look{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.look::-webkit-scrollbar{display:none}
+.lk{flex:none;width:min(360px,78vw);aspect-ratio:3/4;border-radius:26px;overflow:hidden;position:relative;scroll-snap-align:start;color:#fff;isolation:isolate}
+.lk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.lk::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7))}
+.lk-cap{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.lk-cap b{font-size:20px;display:block}.lk-cap span{font-size:13px;opacity:.75}
+.lk-cap button{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .4s var(--spring)}
+.lk-cap button:hover{transform:rotate(90deg) scale(1.1)}
+.look-nav{display:flex;gap:8px}
+.look-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;transition:background .25s,color .25s}
+.look-nav button:hover{background:var(--ink);color:#fff}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.how-s{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;transition:transform .5s var(--spring),background .4s,color .4s}
+.how-s:hover{transform:translateY(-8px);background:var(--red);color:#fff}
+.how-s:hover p{color:rgba(255,255,255,.85)}
+.how-s .n{font-family:var(--serif);font-style:italic;font-size:54px;line-height:1;color:var(--red);transition:color .4s}
+.how-s:hover .n{color:#fff}
+.how-s h3{font-size:21px;margin:14px 0 6px;letter-spacing:-.02em}
+.how-s p{color:var(--mute);font-size:15px;transition:color .4s}
+.how-s svg.big{position:absolute;right:-16px;bottom:-16px;width:110px;opacity:.08;transition:transform .7s var(--spring),opacity .4s}
+.how-s:hover svg.big{transform:rotate(-14deg) scale(1.15);opacity:.18}
+
+/* band */
+.band{position:relative;min-height:520px;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:'';position:absolute;inset:0;z-index:-1;background:rgba(18,16,16,.55)}
+.band h2{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.045em;font-weight:700}
+.band h2 .serif{color:var(--gold)}
+.band p{font-size:18px;opacity:.85;margin:16px auto 28px;max-width:560px}
+.pay{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.pay span{padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);font-weight:600;font-size:14px}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .5s var(--spring)}
+.rev:hover{transform:translateY(-6px) rotate(-.6deg)}
+.rev p{font-size:17px;margin:12px 0 18px}
+.who{display:flex;gap:12px;align-items:center}
+.who i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--mute)}
+
+/* newsletter + footer */
+.news{background:var(--red);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.news h2{font-size:clamp(32px,4vw,54px);line-height:1;letter-spacing:-.04em}
+.news form{display:flex;gap:8px;background:#fff;border-radius:99px;padding:6px}
+.news input{flex:1;border:0;outline:0;padding:0 16px;color:var(--ink);background:transparent;min-width:0}
+.news .btn{height:48px}
+.news .dhaka{position:absolute;right:-40px;top:-40px;width:260px;opacity:.18;animation:spin 40s linear infinite}
+footer{padding:70px 0 30px;margin-top:96px;background:var(--ink);color:rgba(247,241,232,.7)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;font-size:15px;margin-bottom:14px}
+footer a{display:block;padding:4px 0;transition:color .2s,transform .3s}
+footer a:hover{color:#fff;transform:translateX(4px)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+.f-logo{color:#fff}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(18,16,16,.45);backdrop-filter:blur(3px);z-index:90;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:100;transform:translateX(105%);transition:transform .6s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dr-head h3{font-size:22px}
+.free{padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px}
+.free .bar{height:6px;border-radius:9px;background:var(--sand);margin-top:8px;overflow:hidden}
+.free .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .6s var(--ease)}
+.dr-items{flex:1;overflow:auto;padding:8px 24px}
+.ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center;animation:fadeUp .5s var(--ease)}
+.ci-img{width:76px;height:76px;border-radius:14px;background:var(--bg,#efe4d3);display:grid;place-items:center;padding:6px}
+.ci b{font-size:15px;display:block;line-height:1.25}.ci span{font-size:13px;color:var(--mute)}
+.ci .qty{height:34px;margin-top:6px}.ci .qty button{width:30px;font-size:16px}
+.ci-r{text-align:right;font-weight:700}
+.ci-r button{display:block;margin:8px 0 0 auto;font-size:12px;color:var(--mute);text-decoration:underline}
+.empty{text-align:center;padding:60px 10px;color:var(--mute)}
+.empty svg{width:120px;margin:0 auto 14px;opacity:.6}
+.dr-foot{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:8px}
+.dr-foot .row{display:flex;justify-content:space-between;font-size:15px}
+.dr-foot .row.t{font-size:20px;font-weight:700;margin-top:4px}
+.dr-foot .btn{width:100%;margin-top:8px}
+/* checkout modal */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;pointer-events:none}
+.modal-box{width:min(520px,100%);background:var(--paper);border-radius:28px;padding:30px;transform:translateY(30px) scale(.96);opacity:0;transition:all .5s var(--ease);max-height:90vh;overflow:auto}
+.modal.on{pointer-events:auto}
+.modal.on .modal-box{transform:none;opacity:1}
+.modal h3{font-size:26px;letter-spacing:-.03em}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.fgrid input,.fgrid select{height:48px;border-radius:14px;border:1.5px solid var(--line2);padding:0 14px;background:#fff;outline:none;width:100%}
+.fgrid .full{grid-column:1/-1}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pm label{border:1.5px solid var(--line2);border-radius:14px;padding:12px;text-align:center;font-weight:600;cursor:pointer;transition:all .2s}
+.pm input{display:none}
+.pm input:checked+label{border-color:var(--red);background:rgba(220,20,60,.07);color:var(--red)}
+.done{text-align:center;padding:16px 0}
+.done svg{width:90px;margin:0 auto 12px}
+.done .tick{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .8s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;bottom:26px;z-index:130;translate:-50% 140%;background:var(--ink);color:#fff;padding:12px 18px 12px 12px;border-radius:99px;display:flex;align-items:center;gap:10px;font-size:15px;transition:translate .55s var(--spring)}
+.toast.on{translate:-50% 0}
+.toast i{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.flyer{position:fixed;z-index:140;width:70px;height:70px;pointer-events:none;border-radius:50%;background:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;place-items:center;padding:8px;transition:transform .8s cubic-bezier(.5,-0.3,.7,1),opacity .8s}
+.cursor-dot{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:200;translate:-50% -50%;transition:width .25s,height .25s,background .25s;mix-blend-mode:multiply}
+.cursor-dot.big{width:54px;height:54px;background:rgba(220,20,60,.22)}
+
+@media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}.how{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .nav-links{display:none}.burger{display:grid}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--paper);padding:12px 20px 20px;border-bottom:1px solid var(--line)}
+  .hero-grid,.studio,.story,.news{grid-template-columns:1fr}
+  .hero-stage{max-width:380px}
+  .canvas-wrap{position:relative;top:0}
+  .reviews{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}.sec{padding:68px 0}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}.cats{grid-template-columns:repeat(2,1fr)}
+  .how{grid-template-columns:1fr}.news{padding:32px 22px}
+  .card-body{padding:12px}.card-body h3{font-size:15px}.price{font-size:16px}
+  .quick{transform:none;position:static;padding:0 12px 12px}.quick .q-cust{display:none}
+  .d-pick{grid-template-columns:repeat(4,1fr)}
+  .panel{padding:20px}.hero-proof{gap:18px}.hero-proof b{font-size:24px}
+  .hero-chip{display:none}
+  .fgrid,.pm{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.split-w>span{transform:none}}
+@media (hover:none){.cursor-dot{display:none}}
+</style>
+</head>
+<body>
+
+<div class="ann" aria-label="Store announcements"><div class="ann-track" id="ann"></div></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Customize Nepal home">
+      <svg class="logo-mark" viewBox="0 0 30 37" aria-hidden="true"><path d="M1 1v35h28L12.5 19.5H28L1 1z" fill="#dc143c" stroke="#003893" stroke-width="2.4" stroke-linejoin="round"/><path d="M5.6 9.6a4 4 0 0 0 7.2 0a3.6 3.6 0 0 1-7.2 0z" fill="#fff"/><circle cx="9.2" cy="27.5" r="3.6" fill="#fff"/></svg>
+      <span>Customize Nepal<small>आफ्नै डिजाइन, आफ्नै पहिचान</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#shop">Shop</a><a href="#designs">Designs</a><a href="#studio">Design studio</a><a href="#story">Our story</a><a href="#lookbook">Lookbook</a>
+    </div>
+    <div class="nav-act">
+      <button class="icon-btn" aria-label="Search" onclick="document.getElementById('shop').scrollIntoView()"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline poster="../../media/img/poster-cn-hero.jpg"><source src="../../media/video/cn-hero.mp4" type="video/mp4"></video>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-tag"><b>NEW</b> Dashain–Tihar drop is live · up to 25% off</span>
+      <h1><span class="ln"><span>Wear your</span></span><span class="ln"><span><em class="serif">roots.</em></span></span><span class="ln"><span>Make it yours.</span></span></h1>
+      <div class="hero-dev">आफ्नो कथा, आफ्नै टिसर्टमा।</div>
+      <p>Custom T-shirts, hoodies, caps and gifts with Dhaka weaves, Swayambhu eyes, Himalayan line art and Devanagari type. Designed by you, printed by hand in Kathmandu.</p>
+      <div class="hero-cta">
+        <a href="#studio" class="btn btn-red mag">Start designing <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#shop" class="btn btn-line mag">Shop the collection</a>
+      </div>
+      <div class="hero-proof">
+        <div><b data-count="18000">0</b><span>happy customers</span></div>
+        <div><b data-count="77">0</b><span>districts delivered</span></div>
+        <div><b>4.9★</b><span>average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-stage" aria-hidden="true">
+      <svg class="hero-ring" viewBox="0 0 200 200"><defs><path id="ringP" d="M100 100m-88 0a88 88 0 1 1 176 0a88 88 0 1 1-176 0"/></defs><text><textPath href="#ringP">Printed in Kathmandu · Made with love · नेपालमा छापिएको ·</textPath></text></svg>
+      <div class="hero-shirt" id="heroShirt"></div>
+      <div class="hero-chip c1"><i>✓</i><div>Live 3D preview<br><span style="font-weight:400;color:var(--mute)">See it before you buy</span></div></div>
+      <div class="hero-chip c2"><div class="swatch-dots"><s style="background:#121010"></s><s style="background:#dc143c"></s><s style="background:#f7f1e8"></s><s style="background:#003893"></s><s style="background:#1f7a52"></s></div>12 colours</div>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section class="sec" id="cats">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Shop by product</span><h2 class="h2 split">Pick a blank, <em class="serif">make it Nepali.</em></h2></div><p class="lead">Every product can be printed or embroidered with any of our 24 Nepali designs, or your own text in English or Devanagari.</p></div>
+    <div class="cats" id="catGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="shop" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">The collection</span><h2 class="h2 split">Bestsellers from <em class="serif">the valley.</em></h2></div></div>
+    <div class="tools-row rv">
+      <div class="filters" id="filters" role="tablist"></div>
+      <select class="sort" id="sort" aria-label="Sort products"><option value="pop">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn btn-line" id="moreBtn">Show more products</button></div>
+  </div>
+</section>
+
+<section class="sec designs" id="designs">
+  <div class="wrap"><div class="sec-head rv"><div><span class="eyebrow" style="color:var(--gold)">Design library</span><h2 class="h2 split" style="color:var(--cream)">24 designs, <em class="serif" style="color:var(--gold)">all from home.</em></h2></div><p class="lead">Drawn by Nepali illustrators: Dhaka weaves, temple roofs, prayer flags, the eyes of Swayambhu, and Devanagari lettering. Tap one to try it in the studio.</p></div></div>
+  <div class="d-row" id="dRow1"></div>
+  <div class="d-row rev" id="dRow2"></div>
+</section>
+
+<section class="sec" id="studio">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Design studio</span><h2 class="h2 split">Design it <em class="serif">in a minute.</em></h2></div><p class="lead">Choose a product and colour, drop in a Nepali design, add your name in English or नेपाली. Drag the artwork to place it.</p></div>
+    <div class="studio">
+      <div class="canvas-wrap rv">
+        <svg id="stage" viewBox="0 0 300 330" aria-label="Live product preview"></svg>
+        <div class="canvas-tools"><span class="hint">Drag the artwork to move it</span><span class="price-tag"><small>Total</small><span id="sPrice">Rs 1,450</span></span></div>
+      </div>
+      <div class="panel rv">
+        <div class="step-t"><em>1</em>Product</div>
+        <div class="opt-row" id="sProd"></div>
+        <div class="step-t"><em>2</em>Colour</div>
+        <div class="opt-row" id="sColor"></div>
+        <div class="step-t"><em>3</em>Nepali design</div>
+        <div class="d-pick" id="sDesign"></div>
+        <div class="step-t"><em>4</em>Your text</div>
+        <div class="field"><input id="sText" maxlength="18" placeholder="e.g. Ramesh, काठमाडौं, Ke garne" aria-label="Custom text"></div>
+        <div class="mini-row">
+          <button class="font-t on" data-f="sans">Aa Bold</button><button class="font-t" data-f="serif">Aa Serif</button><button class="font-t" data-f="dev">देवनागरी</button>
+          <label>Size <input type="range" id="sSize" min="12" max="34" value="22"></label>
+          <span id="sTColors" class="opt-row"></span>
+        </div>
+        <div class="step-t"><em>5</em>Size &amp; quantity</div>
+        <div class="opt-row size-row" id="sSizes"></div>
+        <div class="studio-buy">
+          <div class="qty"><button id="sMinus" aria-label="Less">−</button><span id="sQty">1</span><button id="sPlus" aria-label="More">+</button></div>
+          <button class="btn btn-red" id="sAdd">Add to cart</button>
+        </div>
+        <p style="font-size:13px;color:var(--mute);margin-top:14px">Printed and shipped in 2–4 days. Free reprint if anything is off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="story" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Our story</span><h2 class="h2 split">Made by hand <em class="serif">in Kathmandu.</em></h2></div><p class="lead">A small team of printers, embroiderers and designers in Lalitpur. Every order is printed, checked and packed by a person, not a warehouse robot.</p></div>
+    <div class="story">
+      <div class="vcard rv"><video muted loop playsinline preload="none" data-auto poster="../../media/img/poster-cn-embroider.jpg"><source src="../../media/video/cn-embroider.mp4" type="video/mp4"></video><span class="vtag">Embroidery</span><div class="vcard-in"><h3>Stitched names, logos and lettering on caps and hoodies.</h3><p>Our 12-head machines handle team orders, school batches and one-off gifts.</p></div></div>
+      <div class="vcard rv"><video muted loop playsinline preload="none" data-auto poster="../../media/img/poster-cn-fold.jpg"><source src="../../media/video/cn-fold.mp4" type="video/mp4"></video><span class="vtag">Quality check</span><div class="vcard-in"><h3>Checked, folded and wrapped in a Lokta-paper sleeve.</h3><p>Soft 220 GSM combed cotton that keeps its shape wash after wash.</p></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="42000">0</b><span>pieces printed</span></div>
+      <div class="stat rv"><b data-count="24">0</b><span>Nepali designs</span></div>
+      <div class="stat rv"><b data-count="3">0</b><span>day average dispatch</span></div>
+      <div class="stat rv"><b data-count="38">0</b><span>countries shipped</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="lookbook" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Lookbook</span><h2 class="h2 split">Worn on <em class="serif">the streets.</em></h2></div><div class="look-nav"><button id="lkPrev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button id="lkNext" aria-label="Next"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="look rv" id="look"></div>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">How it works</span><h2 class="h2 split">Four steps <em class="serif">to your tee.</em></h2></div></div>
+    <div class="how">
+      <div class="how-s rv"><span class="n">01</span><h3>Pick a product</h3><p>Tees, hoodies, caps, totes, mugs and more, in 12 colours.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></div>
+      <div class="how-s rv"><span class="n">02</span><h3>Add a design</h3><p>Choose from 24 Nepali designs or upload your own artwork.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg></div>
+      <div class="how-s rv"><span class="n">03</span><h3>We print it</h3><p>Screen print, DTG or embroidery, checked by hand in Lalitpur.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="2"/></svg></div>
+      <div class="how-s rv"><span class="n">04</span><h3>Delivered fast</h3><p>Valley in 1–2 days, the rest of Nepal in 3–5, worldwide in 7–12.</p><svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rv" id="band">
+  <video muted loop playsinline preload="none" data-auto poster="../../media/img/poster-cn-thamel.jpg"><source src="../../media/video/cn-thamel.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <h2>From Thamel <em class="serif">to the world.</em></h2>
+    <p>Free delivery inside Kathmandu valley on orders over Rs 2,500. Cash on delivery all over Nepal.</p>
+    <a href="#shop" class="btn btn-light mag">Shop now</a>
+    <div class="pay"><span>eSewa</span><span>Khalti</span><span>Fonepay</span><span>Cash on delivery</span><span>Visa / Mastercard</span></div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Reviews</span><h2 class="h2 split">4.9 from <em class="serif">2,300+ reviews.</em></h2></div></div>
+    <div class="reviews">
+      <div class="rev rv"><div class="rating">★★★★★</div><p>“Ordered 40 hoodies with our college logo and Dhaka trim. They came in 4 days and the embroidery is so clean.”</p><div class="who"><i style="background:#dc143c">AS</i><div><b>Aarati Shrestha</b><span>Pulchowk Campus, Lalitpur</span></div></div></div>
+      <div class="rev rv"><div class="rating">★★★★★</div><p>“Sent the Swayambhu eyes tee to my brother in Sydney. Print quality is better than shops abroad, and the packaging felt like a gift.”</p><div class="who"><i style="background:#003893">BG</i><div><b>Bikash Gurung</b><span>Pokhara</span></div></div></div>
+      <div class="rev rv"><div class="rating">★★★★★</div><p>“The studio is so easy. I wrote my mum’s name in Devanagari on a mug for Teej and she cried. Worth every rupee.”</p><div class="who"><i style="background:#1f7a52">ST</i><div><b>Sujata Tamang</b><span>Dharan</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="news rv">
+  <svg class="dhaka" viewBox="0 0 100 100" id="newsDhaka"></svg>
+  <div><span class="eyebrow" style="color:#fff">Join the club</span><h2 style="margin-top:10px">Get Rs 200 off <em class="serif">your first order.</em></h2><p style="opacity:.85;margin-top:10px">New drops every festival: Dashain, Tihar, Holi, Losar and Nepali New Year.</p></div>
+  <form id="newsForm"><input type="email" placeholder="you@email.com" aria-label="Email address" required><button class="btn btn-red" style="background:var(--ink)">Subscribe</button></form>
+</div></div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="logo f-logo"><svg class="logo-mark" viewBox="0 0 30 37" aria-hidden="true"><path d="M1 1v35h28L12.5 19.5H28L1 1z" fill="#dc143c" stroke="#3b6fd4" stroke-width="2.4" stroke-linejoin="round"/><path d="M5.6 9.6a4 4 0 0 0 7.2 0a3.6 3.6 0 0 1-7.2 0z" fill="#fff"/><circle cx="9.2" cy="27.5" r="3.6" fill="#fff"/></svg>Customize Nepal</div><p style="margin-top:14px;max-width:300px">Custom apparel and gifts with Nepali designs. Jhamsikhel, Lalitpur, Nepal.</p><p style="margin-top:10px">+977 980-0000000 · hello@customizenepal.com</p></div>
+      <div><h4>Shop</h4><a href="#shop">T-shirts</a><a href="#shop">Hoodies</a><a href="#shop">Caps</a><a href="#shop">Mugs &amp; gifts</a></div>
+      <div><h4>Help</h4><a href="#how">How it works</a><a href="#band">Delivery</a><a href="#reviews">Reviews</a><a href="#studio">Bulk orders</a></div>
+      <div><h4>Follow</h4><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Facebook</a><a href="#top">YouTube</a></div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr"></span> Customize Nepal. A concept store by ninja.</span><span>Prices in Nepali Rupees (Rs), VAT included.</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dr-head"><h3>Your cart</h3><button class="icon-btn" id="drClose" aria-label="Close cart"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="free" id="free"></div>
+  <div class="dr-items" id="drItems"></div>
+  <div class="dr-foot" id="drFoot"></div>
+</aside>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"><i><svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px;color:#fff"><path d="M5 12l5 5L20 7"/></svg></i><span id="toastT"></span></div>
+<div class="cursor-dot" id="cur"></div>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-IN');
+let uid = 0;
+
+/* ---------- Nepali designs (SVG, 100x100) ---------- */
+const DESIGNS = {
+  dhaka: { n: 'Dhaka weave', s: 'Palpali dhaka pattern', svg: id => `<defs><pattern id="dk${id}" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#dc143c"/><path d="M10 0 20 10 10 20 0 10z" fill="#121010"/><path d="M10 4 16 10 10 16 4 10z" fill="#e9a23b"/><path d="M10 7.5 12.5 10 10 12.5 7.5 10z" fill="#fff"/><path d="M0 0h3v3H0zM17 17h3v3h-3zM17 0h3v3h-3zM0 17h3v3H0z" fill="#f7f1e8"/></pattern></defs><rect x="6" y="6" width="88" height="88" rx="10" fill="url(#dk${id})"/>` },
+  eyes: { n: 'Buddha eyes', s: 'Swayambhunath stupa', svg: () => `<path d="M50 6 60 26H40z" fill="#e9a23b"/><rect x="38" y="26" width="24" height="10" fill="#e9a23b"/><path d="M14 52q36-26 72 0v10H14z" fill="#f7f1e8" stroke="#121010" stroke-width="2"/><path d="M24 50q9-7 18 0q-9 5-18 0zM58 50q9-7 18 0q-9 5-18 0z" fill="#121010"/><circle cx="33" cy="49.5" r="2.6" fill="#003893"/><circle cx="67" cy="49.5" r="2.6" fill="#003893"/><path d="M48 56q-4 6 0 10q5 1 4-4" fill="none" stroke="#121010" stroke-width="2.4" stroke-linecap="round"/><path d="M26 42q7-4 15 0M59 42q7-4 15 0" stroke="#121010" stroke-width="2" fill="none"/><path d="M8 66q42 22 84 0v8q-42 22-84 0z" fill="#dc143c"/><path d="M14 80l6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6" stroke="#2e6bd6" stroke-width="2.2" fill="none"/>` },
+  everest: { n: 'Sagarmatha', s: '8,849 m line art', svg: () => `<circle cx="72" cy="28" r="11" fill="#e9a23b"/><path d="M4 82 30 44l10 12 18-30 38 56z" fill="#121010"/><path d="M58 26 49 41l6-2 4 6 5-7 6 3z" fill="#fff"/><path d="M30 44 24 53l5-1 3 3 3-4z" fill="#fff"/><path d="M4 82h92" stroke="#dc143c" stroke-width="3"/><text x="50" y="96" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="9" text-anchor="middle" fill="#121010" letter-spacing="2">8,849 M</text>` },
+  flag: { n: 'Two pennants', s: 'Our flag, the only one', svg: () => `<path d="M24 6v88h56L46 52h32L24 6z" fill="#dc143c" stroke="#003893" stroke-width="5" stroke-linejoin="round"/><path d="M32 30a9 9 0 0 0 16 0a8 8 0 0 1-16 0z" fill="#fff"/><circle cx="40" cy="74" r="8" fill="#fff"/>` },
+  nepal: { n: 'नेपाल', s: 'Devanagari type', svg: () => `<text x="50" y="62" font-family="Tiro Devanagari Hindi,serif" font-size="34" text-anchor="middle" fill="#dc143c">नेपाल</text><path d="M14 72h72" stroke="#121010" stroke-width="2.5"/><text x="50" y="86" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="8" letter-spacing="3" text-anchor="middle" fill="#121010">NEPAL · EST. 1768</text>` },
+  kegarne: { n: 'Ke garne', s: 'Kathmandu attitude', svg: () => `<text x="50" y="44" font-family="Instrument Serif,serif" font-style="italic" font-size="30" text-anchor="middle" fill="#121010">Ke garne</text><text x="50" y="68" font-family="Tiro Devanagari Hindi,serif" font-size="20" text-anchor="middle" fill="#dc143c">के गर्ने ?</text><path d="M22 76q28 10 56 0" stroke="#e9a23b" stroke-width="3" fill="none" stroke-linecap="round"/>` },
+  gurans: { n: 'Lali gurans', s: 'Rhododendron, national flower', svg: () => `${[0,72,144,216,288].map(a => `<ellipse cx="50" cy="32" rx="12" ry="20" fill="#dc143c" transform="rotate(${a} 50 50)"/>`).join('')}${[36,108,180,252,324].map(a => `<ellipse cx="50" cy="36" rx="7" ry="13" fill="#ff4d6d" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="8" fill="#e9a23b"/>${[0,60,120,180,240,300].map(a => `<line x1="50" y1="50" x2="50" y2="38" stroke="#121010" stroke-width="1.4" transform="rotate(${a} 50 50)"/>`).join('')}<path d="M20 86q14-14 30-8q-12 10-30 8zM80 86q-14-14-30-8q12 10 30 8z" fill="#1f7a52"/>` },
+  yak: { n: 'Himalayan yak', s: 'Khumbu local', svg: () => `<path d="M18 50q4-18 26-18h22q16 0 18 16v10q0 8-6 10v14h-7V70H43v12h-7V70q-10-2-14-8-6 2-8-4z" fill="#121010"/><path d="M60 32q2-10 10-12-4 6-3 12zM78 34q8-6 14-2-8 0-10 6z" fill="#f7f1e8"/><path d="M26 62q10 6 22 2l-2 8q-12 2-20-4z" fill="#3a2d26"/><circle cx="74" cy="44" r="2" fill="#fff"/><path d="M8 88h84" stroke="#dc143c" stroke-width="3"/>` },
+  mandala: { n: 'Mandala', s: 'Thangka-inspired', svg: () => `<circle cx="50" cy="50" r="44" fill="none" stroke="#dc143c" stroke-width="3"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e9a23b" stroke-width="2" stroke-dasharray="4 3"/>${Array.from({length:12},(_,i)=>`<path d="M50 20q8 14 0 22q-8-8 0-22z" fill="${i%2?'#003893':'#dc143c'}" transform="rotate(${i*30} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="9" fill="#e9a23b"/><circle cx="50" cy="50" r="4" fill="#121010"/>` },
+  temple: { n: 'Pagoda', s: 'Nyatapola, Bhaktapur', svg: () => `<path d="M50 6v8" stroke="#e9a23b" stroke-width="3"/><circle cx="50" cy="6" r="3" fill="#e9a23b"/>${[0,1,2,3,4].map(i => `<path d="M${30-i*4} ${22+i*13}h${40+i*8}l-${8+i}-9H${38-i*3}z" fill="#7a1f1f"/><rect x="${36-i*3}" y="${22+i*13}" width="${28+i*6}" height="4" fill="#3a2d26"/>`).join('')}<rect x="20" y="86" width="60" height="8" fill="#121010"/>` },
+  prayer: { n: 'Lungta', s: 'Prayer flags', svg: () => `<path d="M4 18q46 26 92 0" stroke="#121010" stroke-width="1.6" fill="none"/>${['#2e6bd6','#f7f1e8','#dc143c','#1f7a52','#e9a23b','#2e6bd6','#f7f1e8','#dc143c'].map((c,i)=>{const x=8+i*11,y=18+Math.sin((i+.5)/8*Math.PI)*12;return `<rect x="${x}" y="${y}" width="9" height="13" fill="${c}" stroke="#121010" stroke-width=".6" transform="rotate(${(i-3.5)*3} ${x} ${y})"/>`}).join('')}<path d="M4 58q46 26 92 0" stroke="#121010" stroke-width="1.6" fill="none"/>${['#e9a23b','#1f7a52','#dc143c','#f7f1e8','#2e6bd6','#e9a23b','#1f7a52','#dc143c'].map((c,i)=>{const x=8+i*11,y=58+Math.sin((i+.5)/8*Math.PI)*12;return `<rect x="${x}" y="${y}" width="9" height="13" fill="${c}" stroke="#121010" stroke-width=".6"/>`}).join('')}` },
+  momo: { n: 'Momo lover', s: 'Jhol momo forever', svg: () => `<ellipse cx="50" cy="70" rx="40" ry="10" fill="#e9a23b" opacity=".35"/>${[[30,58],[70,58],[50,46]].map(([x,y]) => `<path d="M${x-16} ${y+8}q16-26 32 0q-16 8-32 0z" fill="#f7f1e8" stroke="#121010" stroke-width="2"/><path d="M${x-8} ${y-2}q8 4 16 0M${x-4} ${y-8}q4 6 8 0" stroke="#121010" stroke-width="1.6" fill="none"/>`).join('')}<text x="50" y="94" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="10" text-anchor="middle" fill="#dc143c" letter-spacing="1">MOMO MAFIA</text>` },
+  kathmandu: { n: 'Kathmandu', s: 'Valley skyline', svg: () => `<circle cx="50" cy="40" r="26" fill="#e9a23b"/><path d="M6 76V62h8v-6h6v6h6V48l6-8 6 8v28M40 76V58h20v18M60 76V52l8-10 8 10v24M76 76V62h8v-8h10v22" fill="#121010"/><path d="M44 58h12l-6-8z" fill="#121010"/><path d="M6 76h88" stroke="#dc143c" stroke-width="3"/><text x="50" y="92" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="10" text-anchor="middle" letter-spacing="4" fill="#121010">KATHMANDU</text>` },
+  khukuri: { n: 'Khukuri', s: 'Gurkha pride', svg: () => `<g transform="rotate(-35 50 50)"><path d="M20 46h10v8H20q-6-4 0-8z" fill="#3a2d26"/><rect x="30" y="45" width="4" height="10" fill="#e9a23b"/><path d="M34 46q30-8 48 6q4 4-2 6q-18 6-46-2z" fill="#c9ced6" stroke="#121010" stroke-width="1.6"/><path d="M40 52q2 2 0 4" stroke="#121010" stroke-width="1.4" fill="none"/></g><g transform="rotate(35 50 50) translate(0 6)"><path d="M20 46h10v8H20q-6-4 0-8z" fill="#3a2d26"/><rect x="30" y="45" width="4" height="10" fill="#e9a23b"/><path d="M34 46q30-8 48 6q4 4-2 6q-18 6-46-2z" fill="#c9ced6" stroke="#121010" stroke-width="1.6"/></g><circle cx="50" cy="82" r="6" fill="#dc143c"/>` },
+  tika: { n: 'Dashain tika', s: 'Festival special', svg: () => `<circle cx="50" cy="50" r="40" fill="#f7f1e8" stroke="#dc143c" stroke-width="3"/><ellipse cx="50" cy="50" rx="10" ry="16" fill="#dc143c"/>${Array.from({length:14},(_,i)=>`<circle cx="${50+Math.cos(i/14*6.283)*28}" cy="${50+Math.sin(i/14*6.283)*28}" r="3" fill="#f7f1e8" stroke="#e9a23b" stroke-width="1.6"/>`).join('')}<path d="M44 76q6 8 12 0" stroke="#1f7a52" stroke-width="5" stroke-linecap="round"/>` },
+  namaste: { n: 'Namaste', s: 'Folded hands', svg: () => `<path d="M50 14q6 10 6 34v20q0 10-6 16q-6-6-6-16V48q0-24 6-34z" fill="#e9a23b" stroke="#121010" stroke-width="2"/><path d="M50 16v68" stroke="#121010" stroke-width="1.6"/><path d="M34 84q16-6 32 0" stroke="#121010" stroke-width="2" fill="none"/><text x="50" y="98" font-family="Tiro Devanagari Hindi,serif" font-size="11" text-anchor="middle" fill="#dc143c">नमस्ते</text>` },
+  tempo: { n: 'Safa tempo', s: 'Electric since 1993', svg: () => `<path d="M14 66V40q0-8 8-8h40l14 14h10v20z" fill="#1f7a52"/><rect x="24" y="38" width="16" height="12" rx="2" fill="#bfe3ff"/><rect x="44" y="38" width="14" height="12" rx="2" fill="#bfe3ff"/><circle cx="30" cy="68" r="8" fill="#121010"/><circle cx="72" cy="68" r="8" fill="#121010"/><circle cx="30" cy="68" r="3" fill="#ccc"/><circle cx="72" cy="68" r="3" fill="#ccc"/><text x="50" y="92" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="9" letter-spacing="2" text-anchor="middle" fill="#121010">SAFA TEMPO</text>` },
+  peaks: { n: 'Annapurna', s: 'Sunrise range', svg: () => `<rect x="6" y="6" width="88" height="88" rx="44" fill="#ffd9b0"/><circle cx="50" cy="44" r="16" fill="#ff7a3d"/><path d="M6 72 26 46l10 10 14-22 16 22 8-8 20 24v4q-30 18-88 0z" fill="#003893"/><path d="M50 34l-5 8 5-2 4 4z" fill="#fff"/><path d="M6 76q44-10 88 0v8q-44 14-88 0z" fill="#121010"/>` },
+  bhaktapur: { n: 'Juju dhau', s: 'King curd, Bhaktapur', svg: () => `<path d="M22 44h56l-6 40H28z" fill="#b8572c"/><ellipse cx="50" cy="44" rx="28" ry="8" fill="#f7f1e8"/><ellipse cx="50" cy="44" rx="20" ry="5" fill="#fff3d6"/><path d="M28 60h44" stroke="#7a2e14" stroke-width="2"/><text x="50" y="96" font-family="Tiro Devanagari Hindi,serif" font-size="11" text-anchor="middle" fill="#121010">जुजु धौ</text>` },
+  sherpa: { n: 'Sherpa spirit', s: 'Climb higher', svg: () => `<path d="M10 88 50 14l40 74z" fill="none" stroke="#121010" stroke-width="3"/><path d="M50 14l-8 15 8-3 8 3z" fill="#121010"/><path d="M50 40v20M42 50h16M50 60l-8 14M50 60l8 14" stroke="#dc143c" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="34" r="5" fill="#dc143c"/><text x="50" y="98" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="8" letter-spacing="3" text-anchor="middle" fill="#121010">CLIMB HIGHER</text>` },
+  ohm: { n: 'Om mani', s: 'ॐ मणि पद्मे हुँ', svg: () => `<circle cx="50" cy="50" r="40" fill="#003893"/><text x="50" y="66" font-family="Tiro Devanagari Hindi,serif" font-size="46" text-anchor="middle" fill="#e9a23b">ॐ</text><circle cx="50" cy="50" r="40" fill="none" stroke="#e9a23b" stroke-width="2" stroke-dasharray="2 4"/>` },
+  chiya: { n: 'Chiya break', s: 'Two cups a day', svg: () => `<path d="M24 40h44v24q0 16-22 16T24 64z" fill="#f7f1e8" stroke="#121010" stroke-width="2.4"/><path d="M68 46q12 0 12 9t-12 9" fill="none" stroke="#121010" stroke-width="2.4"/><path d="M26 44h40v6H26z" fill="#a86b3c"/><path d="M38 20q-4 6 0 10M48 16q-4 8 0 14M58 20q-4 6 0 10" stroke="#121010" stroke-width="2" fill="none" stroke-linecap="round"/><text x="46" y="96" font-family="Tiro Devanagari Hindi,serif" font-size="12" text-anchor="middle" fill="#dc143c">चिया?</text>` },
+  newari: { n: 'Newari window', s: 'Carved Ankhijhyal', svg: () => `<rect x="18" y="14" width="64" height="72" fill="#5a2e1a"/><rect x="24" y="20" width="52" height="60" fill="#121010"/>${Array.from({length:6},(_,r)=>Array.from({length:5},(_,c)=>`<circle cx="${30+c*10}" cy="${26+r*10}" r="3.2" fill="#e9a23b"/>`).join('')).join('')}<path d="M10 14h80M10 86h80" stroke="#7a1f1f" stroke-width="5"/>` },
+  danphe: { n: 'Danphe', s: 'National bird', svg: () => `<path d="M30 70q-10-30 20-40q24-6 30 16q4 18-16 26z" fill="#1f7a52"/><path d="M50 30q-6-12 4-20q-2 8 4 12" fill="#2e6bd6"/><path d="M52 12q4-8 10-6-4 2-6 8" stroke="#2e6bd6" stroke-width="2" fill="none"/><circle cx="58" cy="26" r="2" fill="#fff"/><path d="M64 28l8 2-8 2z" fill="#e9a23b"/><path d="M30 70q-16 10-22 24q18-6 30-20zM40 72q-6 14-2 24q8-10 10-22z" fill="#dc143c"/><path d="M60 64q6 8 14 10" stroke="#8a4b2a" stroke-width="3" fill="none"/>` },
+};
+const DKEYS = Object.keys(DESIGNS);
+const designSVG = (k, extra = '') => { const id = ++uid; return `<svg viewBox="0 0 100 100" ${extra}>${DESIGNS[k].svg(id)}</svg>`; };
+
+/* ---------- products and their mockups ---------- */
+const COLORS = { Black: '#1a1817', White: '#fbf8f3', Red: '#c8102e', Navy: '#14254d', Maroon: '#5c1a22', Forest: '#1f4d3a', Mustard: '#d49a2a', Sand: '#d8c7aa', Sky: '#9cc3e6', Grey: '#8c8f94', Pink: '#f2a7b8', Olive: '#6b6b3a' };
+const darkC = c => ['Black', 'Red', 'Navy', 'Maroon', 'Forest', 'Olive', 'Grey'].includes(c);
+const TYPES = {
+  tee:    { n: 'T-shirt', base: 1450, area: [95, 92, 110], shape: c => `<path d="M100 30q50 24 100 0l64 34-26 52-30-14v196H92V102l-30 14-26-52z" fill="${c}"/><path d="M100 30q50 24 100 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="6"/><path d="M92 102v196M208 102v196" stroke="rgba(0,0,0,.06)" stroke-width="2"/>` },
+  over:   { n: 'Oversized tee', base: 1850, area: [92, 92, 116], shape: c => `<path d="M96 26q54 24 108 0l80 30-24 70-40-12v194H80V114l-40 12-24-70z" fill="${c}"/><path d="M96 26q54 24 108 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="7"/>` },
+  hoodie: { n: 'Hoodie', base: 3250, area: [110, 110, 80], shape: c => `<path d="M104 46q46 14 92 0l66 28-22 120-26-8v122H86V186l-26 8L38 74z" fill="${c}"/><path d="M110 46q-12-34 40-40q52 6 40 40q-20 22-40 22t-40-22z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M120 50q30 26 60 0" fill="rgba(0,0,0,.25)"/><path d="M140 64v34M160 64v34" stroke="#ddd" stroke-width="2.4"/><path d="M106 230h88l-10 40h-68z" fill="rgba(0,0,0,.12)"/><path d="M86 290h128" stroke="rgba(0,0,0,.18)" stroke-width="10"/>` },
+  cap:    { n: 'Cap', base: 1150, area: [118, 120, 64], shape: c => `<path d="M58 210q-6-110 92-118q98 8 92 118z" fill="${c}"/><path d="M150 92v118" stroke="rgba(0,0,0,.12)" stroke-width="2"/><circle cx="150" cy="92" r="6" fill="${c}" stroke="rgba(0,0,0,.2)"/><path d="M52 206q98 26 196 0q22 30-8 40q-90 22-180 0q-30-10-8-40z" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="3"/>` },
+  tote:   { n: 'Tote bag', base: 950, area: [100, 140, 100], shape: c => `<path d="M118 112V70q0-40 32-40t32 40v42" fill="none" stroke="${c === COLORS.White ? '#cfc4b1' : c}" stroke-width="12"/><path d="M70 110h160l12 200H58z" fill="${c === COLORS.White ? '#f0e8da' : c}"/><path d="M70 110h160" stroke="rgba(0,0,0,.15)" stroke-width="6"/>` },
+  mug:    { n: 'Mug', base: 850, area: [92, 120, 92], shape: c => `<path d="M216 140q52 0 52 46t-52 46" fill="none" stroke="${c}" stroke-width="22"/><rect x="70" y="100" width="150" height="190" rx="18" fill="${c}"/><ellipse cx="145" cy="100" rx="75" ry="16" fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width="3"/><ellipse cx="145" cy="100" rx="64" ry="11" fill="#4a2a1a"/><path d="M80 120v150" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/>` },
+  case:   { n: 'Phone case', base: 1250, area: [100, 120, 100], shape: c => `<rect x="80" y="20" width="140" height="290" rx="30" fill="${c}"/><rect x="94" y="34" width="54" height="64" rx="16" fill="rgba(0,0,0,.25)"/><circle cx="111" cy="52" r="10" fill="#222"/><circle cx="131" cy="80" r="10" fill="#222"/>` },
+  kids:   { n: 'Kids tee', base: 1050, area: [108, 106, 84], shape: c => `<path d="M112 70q38 20 76 0l50 26-20 40-24-10v150H106V126l-24 10-20-40z" fill="${c}"/><path d="M112 70q38 20 76 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="5"/>` },
+};
+// name, type, design, colours, price, old price, rating, reviews, badge, category
+const P = [
+  ['Swayambhu Eyes Tee','tee','eyes',['Black','White','Sand'],1490,1890,4.9,412,'Bestseller'],
+  ['Dhaka Pocket Tee','tee','dhaka',['White','Black','Mustard'],1590,0,4.8,288,'New'],
+  ['Sagarmatha 8849 Tee','tee','everest',['White','Sky','Sand'],1450,0,4.9,350,''],
+  ['नेपाल Type Tee','tee','nepal',['White','Black','Red'],1390,1690,4.7,190,'Sale'],
+  ['Ke Garne Tee','tee','kegarne',['White','Pink','Sand'],1290,0,4.8,505,'Bestseller'],
+  ['Lali Gurans Tee','tee','gurans',['White','Sand','Pink'],1450,0,4.8,142,''],
+  ['Two Pennants Flag Tee','tee','flag',['White','Black','Navy'],1350,0,4.9,620,'Bestseller'],
+  ['Momo Mafia Tee','tee','momo',['Mustard','White','Black'],1290,1490,4.9,733,'Sale'],
+  ['Kathmandu Skyline Tee','over','kathmandu',['Black','Sand','White'],1950,0,4.8,98,'New'],
+  ['Annapurna Sunrise Oversized','over','peaks',['White','Navy','Sand'],1990,2390,4.9,161,'Sale'],
+  ['Khukuri Cross Oversized','over','khukuri',['Black','Olive','Grey'],1990,0,4.7,77,''],
+  ['Mandala Oversized Tee','over','mandala',['White','Black','Sand'],2050,0,4.8,64,'New'],
+  ['Danphe Oversized Tee','over','danphe',['White','Sand','Sky'],1950,0,4.6,41,''],
+  ['Safa Tempo Oversized','over','tempo',['White','Mustard','Sky'],1890,0,4.8,88,''],
+  ['Dhaka Panel Hoodie','hoodie','dhaka',['Black','Maroon','Grey'],3450,3990,4.9,231,'Sale'],
+  ['Himalayan Yak Hoodie','hoodie','yak',['Sand','Grey','White'],3250,0,4.8,120,''],
+  ['Om Mani Hoodie','hoodie','ohm',['Black','Navy','Maroon'],3350,0,4.9,96,'New'],
+  ['Sherpa Spirit Hoodie','hoodie','sherpa',['Grey','Sand','Forest'],3250,0,4.8,73,''],
+  ['Prayer Flag Hoodie','hoodie','prayer',['White','Black','Grey'],3450,0,4.9,182,'Bestseller'],
+  ['Nyatapola Hoodie','hoodie','temple',['Sand','Mustard','White'],3350,3790,4.7,59,'Sale'],
+  ['Kathmandu Skyline Hoodie','hoodie','kathmandu',['Navy','Black','Forest'],3250,0,4.8,104,''],
+  ['Two Pennants Cap','cap','flag',['Black','White','Navy'],1190,0,4.9,402,'Bestseller'],
+  ['नेपाल Embroidered Cap','cap','nepal',['Sand','White','Black'],1250,0,4.8,215,''],
+  ['Everest Dad Cap','cap','everest',['White','Sky','Grey'],1150,1350,4.7,98,'Sale'],
+  ['Dhaka Patch Cap','cap','dhaka',['Black','Maroon','Sand'],1290,0,4.8,130,'New'],
+  ['Momo Cap','cap','momo',['Mustard','White','Pink'],1150,0,4.6,61,''],
+  ['Lungta Tote','tote','prayer',['White','Sand','Black'],950,0,4.8,145,''],
+  ['Juju Dhau Tote','tote','bhaktapur',['White','Mustard','Sand'],990,0,4.9,88,'New'],
+  ['Newari Window Tote','tote','newari',['Sand','White','Black'],990,1190,4.7,66,'Sale'],
+  ['Kathmandu Market Tote','tote','kathmandu',['White','Red','Navy'],950,0,4.8,112,''],
+  ['Chiya Break Mug','mug','chiya',['White','Black','Red'],850,0,4.9,540,'Bestseller'],
+  ['Namaste Mug','mug','namaste',['White','Sand','Sky'],850,0,4.8,203,''],
+  ['Dashain Tika Mug','mug','tika',['White','Red','Mustard'],890,990,4.9,177,'Sale'],
+  ['Om Mani Mug','mug','ohm',['Black','White','Navy'],850,0,4.7,84,''],
+  ['Ke Garne Mug','mug','kegarne',['White','Pink','Black'],850,0,4.8,256,'New'],
+  ['Mandala Phone Case','case','mandala',['Black','White','Navy'],1250,0,4.7,93,''],
+  ['Dhaka Phone Case','case','dhaka',['White','Black','Sand'],1290,1490,4.8,148,'Sale'],
+  ['Danphe Phone Case','case','danphe',['White','Sky','Forest'],1250,0,4.6,37,'New'],
+  ['Everest Phone Case','case','everest',['Sky','White','Black'],1250,0,4.7,58,''],
+  ['Little Yak Kids Tee','kids','yak',['Sky','Pink','White'],1050,0,4.9,120,''],
+  ['Momo Kids Tee','kids','momo',['Mustard','White','Pink'],990,1190,4.9,166,'Sale'],
+  ['Danphe Kids Tee','kids','danphe',['White','Sky','Sand'],1050,0,4.8,54,'New'],
+  ['Tempo Kids Tee','kids','tempo',['Mustard','Sky','White'],990,0,4.8,71,''],
+  ['Namaste Kids Tee','kids','namaste',['White','Pink','Sand'],990,0,4.7,40,''],
+].map((r, i) => ({ id: i, n: r[0], t: r[1], d: r[2], cs: r[3], c: r[3][0], p: r[4], o: r[5], r: r[6], rv: r[7], b: r[8] }));
+
+const mockup = (type, color, design, opts = {}) => {
+  const T = TYPES[type], [ax, ay, aw] = T.area, c = COLORS[color] || color;
+  const ox = opts.dx || 0, oy = opts.dy || 0, sc = opts.scale || 1, w = aw * sc;
+  const plate = type === 'mug' || type === 'case' || type === 'cap' || type === 'tote' ? '' : '';
+  const d = design ? `<g class="art" transform="translate(${ax + ox + (aw - w) / 2} ${ay + oy}) scale(${w / 100})" style="cursor:${opts.drag ? 'grab' : 'auto'}">${darkC(color) && opts.plate !== false ? `<rect x="2" y="2" width="96" height="96" rx="14" fill="rgba(255,255,255,.0)"/>` : ''}${DESIGNS[design].svg(++uid)}</g>` : '';
+  const txt = opts.text ? `<text class="art-t" x="${150 + ox}" y="${ay + oy + w + (opts.tsize || 22) + 6}" text-anchor="middle" font-size="${opts.tsize || 22}" font-family="${opts.font === 'dev' ? 'Tiro Devanagari Hindi,serif' : opts.font === 'serif' ? 'Instrument Serif,serif' : 'Bricolage Grotesque,sans-serif'}" font-weight="${opts.font === 'sans' || !opts.font ? 800 : 400}" ${opts.font === 'serif' ? 'font-style="italic"' : ''} fill="${opts.tcolor || (darkC(color) ? '#fff' : '#121010')}" letter-spacing="${opts.font === 'sans' || !opts.font ? 1 : 0}">${opts.text.replace(/[<>&"]/g, '')}</text>` : '';
+  return `<svg viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${T.n} in ${color}">${T.shape(c)}${d}${txt}</svg>`;
+};
+const BG = { tee: '#efe4d3', over: '#e8dccb', hoodie: '#e4e1dc', cap: '#f0e2cf', tote: '#e9e3d6', mug: '#efe3dc', case: '#e6e2ee', kids: '#f3e6d8' };
+
+/* ---------- announcements ---------- */
+const ANN = ['Free delivery inside Kathmandu valley over Rs 2,500', 'Cash on delivery all over Nepal', 'Dashain–Tihar drop: up to 25% off', 'Pay with eSewa, Khalti or Fonepay', 'Printed in Lalitpur in 2–4 days', 'Bulk orders for schools, teams and companies'];
+$('#ann').innerHTML = [...ANN, ...ANN].map(t => `<span><i></i>${t}</span>`).join('');
+
+/* ---------- hero shirt cycles through designs ---------- */
+const heroSeq = [['tee', 'Black', 'eyes'], ['hoodie', 'Maroon', 'dhaka'], ['tee', 'White', 'everest'], ['over', 'Sand', 'kathmandu'], ['tee', 'Red', 'nepal']];
+let hs = 0;
+const heroDraw = () => { const [t, c, d] = heroSeq[hs % heroSeq.length]; $('#heroShirt').innerHTML = mockup(t, c, d); const s = $('#heroShirt svg'); s.animate([{ transform: 'rotateY(70deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.22,1,.36,1)' }); hs++; };
+heroDraw(); setInterval(heroDraw, 3200);
+
+/* ---------- categories ---------- */
+const catList = [['tee', 'T-shirts', 'White'], ['hoodie', 'Hoodies', 'Maroon'], ['over', 'Oversized', 'Black'], ['cap', 'Caps', 'Navy'], ['mug', 'Mugs', 'White'], ['tote', 'Totes', 'Sand']];
+const catDes = { tee: 'flag', hoodie: 'dhaka', over: 'mandala', cap: 'nepal', mug: 'chiya', tote: 'prayer' };
+$('#catGrid').innerHTML = catList.map(([t, n, c], i) => `<a href="#shop" class="cat rv" data-cat="${t}" style="transition-delay:${i * 60}ms">${mockup(t, c, catDes[t])}<b>${n}</b><span>${P.filter(p => p.t === t).length} styles · from ${rs(Math.min(...P.filter(p => p.t === t).map(p => p.p)))}</span></a>`).join('');
+$$('.cat').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.cat)));
+
+/* ---------- product grid ---------- */
+const FILTERS = [['all', 'All'], ['tee', 'T-shirts'], ['over', 'Oversized'], ['hoodie', 'Hoodies'], ['cap', 'Caps'], ['tote', 'Totes'], ['mug', 'Mugs'], ['case', 'Phone cases'], ['kids', 'Kids']];
+let filter = 'all', shown = 12;
+$('#filters').innerHTML = FILTERS.map(([k, n]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-f="${k}" role="tab">${n}<sup>${k === 'all' ? P.length : P.filter(p => p.t === k).length}</sup></button>`).join('');
+const cardHTML = p => `<article class="card" data-id="${p.id}" style="--bg:${BG[p.t]}">
+  <div class="card-media">${p.b ? `<span class="badge ${p.b === 'Sale' ? 'sale' : p.b === 'New' ? 'new' : ''}">${p.b === 'Sale' ? '−' + Math.round((1 - p.p / p.o) * 100) + '%' : p.b}</span>` : ''}
+    <button class="wish" aria-label="Save ${p.n}"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+    <div class="m">${mockup(p.t, p.c, p.d)}</div>
+    <div class="quick"><button class="q-add">Add · ${p.cs.length > 0 ? 'M' : ''}</button><button class="q-cust">Customize</button></div>
+  </div>
+  <div class="card-body"><div class="rating">${'★'.repeat(Math.round(p.r))}<span>${p.r} (${p.rv})</span></div><h3>${p.n}</h3><div class="meta">${TYPES[p.t].n} · ${DESIGNS[p.d].n}</div>
+    <div class="card-foot"><span class="price">${rs(p.p)}${p.o ? `<s>${rs(p.o)}</s>` : ''}</span><span class="colors">${p.cs.map((c, i) => `<button class="${i ? '' : 'on'}" style="background:${COLORS[c]}" data-c="${c}" aria-label="${c}"></button>`).join('')}</span></div></div>
+</article>`;
+const renderGrid = () => {
+  const sort = $('#sort').value;
+  let list = P.filter(p => filter === 'all' || p.t === filter);
+  if (sort === 'low') list = [...list].sort((a, b) => a.p - b.p);
+  if (sort === 'high') list = [...list].sort((a, b) => b.p - a.p);
+  if (sort === 'new') list = [...list].sort((a, b) => (b.b === 'New') - (a.b === 'New'));
+  if (sort === 'pop') list = [...list].sort((a, b) => b.rv - a.rv);
+  $('#grid').innerHTML = list.slice(0, shown).map(cardHTML).join('');
+  $('#moreBtn').style.display = list.length > shown ? '' : 'none';
+  $$('#grid .card').forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(40px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i % 12 * 55, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' }));
+  bindCards();
+};
+const setFilter = k => { filter = k; shown = 12; $$('#filters .chip').forEach(b => b.classList.toggle('on', b.dataset.f === k)); renderGrid(); };
+$('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) setFilter(b.dataset.f); });
+$('#sort').addEventListener('change', renderGrid);
+$('#moreBtn').addEventListener('click', () => { shown += 12; renderGrid(); });
+function bindCards() {
+  $$('#grid .card').forEach(card => {
+    const p = P[card.dataset.id];
+    card.querySelector('.q-add').textContent = 'Add to cart';
+    card.querySelector('.q-add').onclick = e => { addToCart({ n: p.n, t: p.t, d: p.d, c: p.c, size: 'M', price: p.p }, e.currentTarget); };
+    card.querySelector('.q-cust').onclick = () => { studio.type = p.t; studio.color = p.c; studio.design = p.d; syncStudio(); $('#studio').scrollIntoView({ behavior: 'smooth' }); };
+    card.querySelector('.wish').onclick = e => { e.currentTarget.classList.toggle('on'); e.currentTarget.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.4)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.34,1.56,.64,1)' }); toast(e.currentTarget.classList.contains('on') ? 'Saved to wishlist' : 'Removed from wishlist'); };
+    card.querySelectorAll('.colors button').forEach(b => b.onclick = () => { p.c = b.dataset.c; card.querySelectorAll('.colors button').forEach(x => x.classList.toggle('on', x === b)); const m = card.querySelector('.m'); m.innerHTML = mockup(p.t, p.c, p.d); m.firstChild.animate([{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' }); });
+    if (matchMedia('(hover:hover)').matches) {
+      card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`; });
+      card.addEventListener('pointerleave', () => card.style.transform = '');
+    }
+  });
+}
+renderGrid();
+
+/* ---------- design strip ---------- */
+const tile = k => `<button class="d-tile" data-d="${k}">${designSVG(k)}<b>${DESIGNS[k].n}</b><span>${DESIGNS[k].s}</span></button>`;
+const half = Math.ceil(DKEYS.length / 2), r1 = DKEYS.slice(0, half), r2 = DKEYS.slice(half);
+$('#dRow1').innerHTML = [...r1, ...r1].map(tile).join('');
+$('#dRow2').innerHTML = [...r2, ...r2].map(tile).join('');
+$$('.d-tile').forEach(b => b.onclick = () => { studio.design = b.dataset.d; syncStudio(); $('#studio').scrollIntoView({ behavior: 'smooth' }); });
+
+/* ---------- studio ---------- */
+const studio = { type: 'tee', color: 'Black', design: 'eyes', text: '', font: 'sans', tsize: 22, tcolor: '', size: 'M', qty: 1, dx: 0, dy: 0 };
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const TCOL = ['', '#dc143c', '#e9a23b', '#003893'];
+$('#sProd').innerHTML = Object.entries(TYPES).map(([k, t]) => `<button class="opt" data-t="${k}">${t.n}</button>`).join('');
+$('#sColor').innerHTML = Object.entries(COLORS).map(([n, c]) => `<button class="sw" data-c="${n}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join('');
+$('#sDesign').innerHTML = DKEYS.map(k => `<button data-d="${k}" title="${DESIGNS[k].n}" aria-label="${DESIGNS[k].n}">${designSVG(k)}</button>`).join('') ;
+$('#sSizes').innerHTML = SIZES.map(s => `<button class="opt" data-s="${s}">${s}</button>`).join('');
+$('#sTColors').innerHTML = TCOL.map(c => `<button class="sw" data-tc="${c}" style="width:26px;height:26px;background:${c || 'conic-gradient(#fff 0 50%,#121010 0)'}" aria-label="Text colour"></button>`).join('');
+const studioPrice = () => (TYPES[studio.type].base + (studio.text ? 200 : 0)) * studio.qty;
+let lastType = null;
+function syncStudio() {
+  $$('#sProd .opt').forEach(b => b.classList.toggle('on', b.dataset.t === studio.type));
+  $$('#sColor .sw').forEach(b => b.classList.toggle('on', b.dataset.c === studio.color));
+  $$('#sDesign button').forEach(b => b.classList.toggle('on', b.dataset.d === studio.design));
+  $$('#sSizes .opt').forEach(b => b.classList.toggle('on', b.dataset.s === studio.size));
+  $$('#sTColors .sw').forEach(b => b.classList.toggle('on', b.dataset.tc === studio.tcolor));
+  $$('.font-t').forEach(b => b.classList.toggle('on', b.dataset.f === studio.font));
+  $('#sSizes').parentElement && ($('#sSizes').style.display = ['mug', 'case', 'tote', 'cap'].includes(studio.type) ? 'none' : '');
+  const st = $('#stage');
+  st.innerHTML = mockup(studio.type, studio.color, studio.design, { dx: studio.dx, dy: studio.dy, text: studio.text, font: studio.font, tsize: studio.tsize, tcolor: studio.tcolor, drag: true }).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  if (lastType !== studio.type) { st.classList.remove('flip'); void st.offsetWidth; st.classList.add('flip'); lastType = studio.type; }
+  const pr = $('#sPrice'), v = studioPrice();
+  pr.textContent = rs(v); pr.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  $('#sQty').textContent = studio.qty;
+}
+$('#sProd').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { studio.type = b.dataset.t; studio.dx = studio.dy = 0; syncStudio(); } };
+$('#sColor').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { studio.color = b.dataset.c; syncStudio(); } };
+$('#sDesign').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { studio.design = b.dataset.d === studio.design ? null : b.dataset.d; syncStudio(); const a = $('#stage .art'); a && a.animate([{ opacity: 0, transform: a.getAttribute('transform') + ' scale(.6)' }, { opacity: 1 }], { duration: 450 }); } };
+$('#sSizes').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { studio.size = b.dataset.s; syncStudio(); } };
+$('#sTColors').onclick = e => { const b = e.target.closest('[data-tc]'); if (b) { studio.tcolor = b.dataset.tc; syncStudio(); } };
+$$('.font-t').forEach(b => b.onclick = () => { studio.font = b.dataset.f; syncStudio(); });
+$('#sText').oninput = e => { studio.text = e.target.value; syncStudio(); };
+$('#sSize').oninput = e => { studio.tsize = +e.target.value; syncStudio(); };
+$('#sMinus').onclick = () => { studio.qty = Math.max(1, studio.qty - 1); syncStudio(); };
+$('#sPlus').onclick = () => { studio.qty = Math.min(50, studio.qty + 1); syncStudio(); };
+$('#sAdd').onclick = e => addToCart({ n: `Custom ${TYPES[studio.type].n}${studio.text ? ' · “' + studio.text + '”' : ''}`, t: studio.type, d: studio.design, c: studio.color, size: ['mug', 'case', 'tote', 'cap'].includes(studio.type) ? 'One size' : studio.size, price: TYPES[studio.type].base + (studio.text ? 200 : 0), qty: studio.qty, custom: { ...studio } }, e.currentTarget);
+// drag the artwork on the garment
+(() => {
+  const st = $('#stage'); let drag = null;
+  st.addEventListener('pointerdown', e => { if (!e.target.closest('.art,.art-t')) return; const pt = st.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(st.getScreenCTM().inverse()); drag = { x: p.x - studio.dx, y: p.y - studio.dy }; st.setPointerCapture(e.pointerId); });
+  st.addEventListener('pointermove', e => { if (!drag) return; const pt = st.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(st.getScreenCTM().inverse()); studio.dx = Math.max(-40, Math.min(40, p.x - drag.x)); studio.dy = Math.max(-40, Math.min(60, p.y - drag.y)); syncStudio(); });
+  const end = () => drag = null; st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+})();
+syncStudio();
+
+/* ---------- lookbook ---------- */
+const LOOK = [['cn-model', 'Oversized white', 'Kathmandu Skyline · Rs 1,950'], ['cn-black', 'Everyday black', 'Om Mani Tee · Rs 1,490'], ['cn-model2', 'Clean white tee', 'Ke Garne Tee · Rs 1,290'], ['cn-pack', 'Packed with care', 'Gift wrap · free over Rs 2,500'], ['cn-fold', 'Fresh from the press', 'Dhaka Pocket Tee · Rs 1,590']];
+$('#look').innerHTML = LOOK.map(([v, a, b]) => `<div class="lk"><video muted loop playsinline preload="none" data-auto poster="../../media/img/poster-${v}.jpg"><source src="../../media/video/${v}.mp4" type="video/mp4"></video><div class="lk-cap"><div><b>${a}</b><span>${b}</span></div><button aria-label="Shop this look" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>`).join('');
+$('#lkPrev').onclick = () => $('#look').scrollBy({ left: -380, behavior: 'smooth' });
+$('#lkNext').onclick = () => $('#look').scrollBy({ left: 380, behavior: 'smooth' });
+
+/* ---------- cart ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('cn-cart') || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem('cn-cart', JSON.stringify(cart)); } catch (e) {} };
+const FREE = 2500, DELIV = 150;
+function renderCart() {
+  const n = cart.reduce((s, i) => s + i.qty, 0), sub = cart.reduce((s, i) => s + i.qty * i.price, 0);
+  const cc = $('#cartCount'); cc.textContent = n; cc.classList.toggle('on', n > 0);
+  const left = Math.max(0, FREE - sub);
+  $('#free').innerHTML = `${left ? `Add <b>${rs(left)}</b> more for free valley delivery` : '🎉 You unlocked <b>free delivery</b> inside the valley'}<div class="bar"><i style="width:${Math.min(100, sub / FREE * 100)}%"></i></div>`;
+  $('#drItems').innerHTML = cart.length ? cart.map((i, k) => `<div class="ci"><div class="ci-img" style="--bg:${BG[i.t]}">${mockup(i.t, i.c, i.d, i.custom ? { dx: i.custom.dx, dy: i.custom.dy, text: i.custom.text, font: i.custom.font, tsize: i.custom.tsize, tcolor: i.custom.tcolor } : {})}</div><div><b>${i.n}</b><span>${i.c} · ${i.size}</span><div class="qty"><button data-k="${k}" data-a="-1" aria-label="Less">−</button><span>${i.qty}</span><button data-k="${k}" data-a="1" aria-label="More">+</button></div></div><div class="ci-r">${rs(i.price * i.qty)}<button data-k="${k}" data-a="x">Remove</button></div></div>`).join('')
+    : `<div class="empty">${mockup('tote', 'Sand', 'prayer')}<p>Your cart is empty.<br>Find something that feels like home.</p></div>`;
+  const del = sub === 0 || sub >= FREE ? 0 : DELIV;
+  $('#drFoot').innerHTML = cart.length ? `<div class="row"><span>Subtotal</span><span>${rs(sub)}</span></div><div class="row"><span>Delivery (valley)</span><span>${del ? rs(del) : 'Free'}</span></div><div class="row t"><span>Total</span><span>${rs(sub + del)}</span></div><button class="btn btn-red" id="checkout">Checkout · ${rs(sub + del)}</button>` : `<a href="#shop" class="btn btn-red" onclick="document.getElementById('drClose').click()">Start shopping</a>`;
+  const co = $('#checkout'); if (co) co.onclick = () => openCheckout(sub + del);
+  save();
+}
+$('#drItems').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = +b.dataset.k; if (b.dataset.a === 'x') cart.splice(k, 1); else { cart[k].qty += +b.dataset.a; if (cart[k].qty < 1) cart.splice(k, 1); } renderCart(); });
+function addToCart(item, from) {
+  item.qty = item.qty || 1;
+  const same = cart.find(i => !i.custom && !item.custom && i.n === item.n && i.c === item.c && i.size === item.size);
+  if (same) same.qty += item.qty; else cart.push(item);
+  // fly a thumbnail into the cart icon
+  if (from) {
+    const r = from.getBoundingClientRect(), t = $('#cartBtn').getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'flyer'; f.innerHTML = mockup(item.t, item.c, item.d); f.style.left = r.left + r.width / 2 - 35 + 'px'; f.style.top = r.top + r.height / 2 - 35 + 'px';
+    document.body.append(f);
+    requestAnimationFrame(() => { f.style.transform = `translate(${t.left + t.width / 2 - (r.left + r.width / 2)}px, ${t.top + t.height / 2 - (r.top + r.height / 2)}px) scale(.25)`; f.style.opacity = '.4'; });
+    setTimeout(() => { f.remove(); const cc = $('#cartCount'); cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); }, 820);
+  }
+  renderCart(); toast(`${item.n} added to cart`);
+}
+const openCart = () => { $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); };
+const closeAll = () => { $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); $('#modal').classList.remove('on'); };
+$('#cartBtn').onclick = openCart; $('#drClose').onclick = closeAll; $('#scrim').onclick = closeAll;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+function openCheckout(total) {
+  $('#modalBox').innerHTML = `<h3>Checkout</h3><p style="color:var(--mute);margin-top:4px">Demo store: no real payment is taken.</p>
+  <form id="coForm"><div class="fgrid"><input class="full" required placeholder="Full name" aria-label="Full name"><input required placeholder="Mobile (98XXXXXXXX)" aria-label="Mobile" pattern="9[678][0-9]{8}"><select aria-label="City"><option>Kathmandu</option><option>Lalitpur</option><option>Bhaktapur</option><option>Pokhara</option><option>Chitwan</option><option>Biratnagar</option><option>Butwal</option><option>Dharan</option></select><input class="full" required placeholder="Area, street and landmark" aria-label="Address"></div>
+  <div class="pm"><input type="radio" name="pm" id="pm1" checked><label for="pm1">Cash on delivery</label><input type="radio" name="pm" id="pm2"><label for="pm2">eSewa</label><input type="radio" name="pm" id="pm3"><label for="pm3">Khalti</label></div>
+  <button class="btn btn-red" style="width:100%;margin-top:18px">Place order · ${rs(total)}</button></form>`;
+  $('#modal').classList.add('on'); $('#drawer').classList.remove('on');
+  $('#coForm').onsubmit = e => { e.preventDefault(); const no = 'CN-' + Math.floor(10000 + Math.random() * 89999); $('#modalBox').innerHTML = `<div class="done"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="#dc143c"/><path class="tick" d="M15 27l7 7 15-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Dhanyabad! Order placed.</h3><p style="color:var(--mute);margin:8px 0 18px">Order ${no}. We will call you to confirm, then print within 2–4 days.</p><button class="btn btn-line" id="okBtn">Keep shopping</button></div>`; cart = []; renderCart(); $('#okBtn').onclick = closeAll; };
+}
+renderCart();
+
+/* ---------- toast ---------- */
+let tt; const toast = m => { $('#toastT').textContent = m; $('#toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('on'), 2200); };
+$('#newsForm').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('Subscribed! Your Rs 200 code is NAMASTE200'); };
+
+/* ---------- motion: reveals, split headings, counters, videos, nav, cursor, magnetic buttons ---------- */
+$$('.split').forEach(h => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.append(w); return; } const o = document.createElement('span'); o.className = 'split-w'; const i = document.createElement('span'); i.textContent = w; o.append(i); f.append(o); }); c.replaceWith(f); }
+    else if (c.nodeType === 1) walk(c);
+  });
+  walk(h);
+  $$('.split-w>span', h).forEach((s, i) => s.style.transitionDelay = i * 70 + 'ms');
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  $$('[data-count]', e.target).forEach(countUp); if (e.target.matches('[data-count]')) countUp(e.target); }), { threshold: .15 });
+$$('.rv, .stat b, .hero-proof b[data-count]').forEach(el => io.observe(el));
+$$('.stat').forEach(s => io.observe(s));
+function countUp(el) { if (el.dataset.done) return; el.dataset.done = 1; const to = +el.dataset.count, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(to * e).toLocaleString('en-IN') + (to > 999 ? '+' : ''); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+$$('.rv').forEach(el => { const sib = [...el.parentElement.children].filter(x => x.classList.contains('rv')); const i = sib.indexOf(el); if (i > 0 && !el.style.transitionDelay) el.style.transitionDelay = Math.min(i, 6) * 80 + 'ms'; });
+// videos play only while on screen
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
+$$('video[data-auto]').forEach(v => vio.observe(v));
+// nav state and mobile menu
+const nav = $('#nav'); addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+$('#burger').onclick = () => $('#navLinks').classList.toggle('open');
+$$('#navLinks a').forEach(a => a.onclick = () => $('#navLinks').classList.remove('open'));
+// hero parallax on the shirt
+const hero = $('.hero'), shirt = $('#heroShirt');
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; shirt.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 14}deg)`; });
+hero.addEventListener('pointerleave', () => shirt.style.transform = '');
+addEventListener('scroll', () => { const k = Math.min(1, scrollY / innerHeight); $('.hero video').style.translate = `0 ${k * 80}px`; $('.hero-stage').style.translate = `0 ${k * -60}px`; }, { passive: true });
+// magnetic buttons
+if (matchMedia('(hover:hover)').matches) {
+  $$('.mag').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .35}px`; }); b.addEventListener('pointerleave', () => b.style.translate = ''); });
+  const cur = $('#cur'); let cx = 0, cy = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button,.card,input,select')); });
+  (function loop() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+}
+$('#newsDhaka').innerHTML = DESIGNS.dhaka.svg(++uid);
+$('#yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
