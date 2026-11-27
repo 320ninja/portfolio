@@ -124,6 +124,7 @@
 .foot-social a:hover::before{transform:none}
 .foot-big{margin-top:10px}
 .foot-row{border-top:1px solid var(--line);padding-top:24px;align-items:center}
+.foot-made{display:inline-flex;align-items:center;gap:8px}
 .foot-top{display:inline-flex;align-items:center;gap:8px}
 .foot-top i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);font-style:normal;transition:transform .4s var(--ease),background .3s}
 .foot-top:hover i{transform:translateY(-4px);background:var(--acc);border-color:var(--acc);color:#fff}
