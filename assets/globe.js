@@ -359,28 +359,28 @@ if (section && host && !reduce) {
 
     /*
      * Scroll choreography (p)
-     *   0.00-0.10  spiral in on New York      0.10-0.42  stop at New York, London/Paris, Dubai
-     *   0.42-0.54  turn east and dive to Nepal 0.54-0.64  hold on the Nepal sites
-     *   0.64-0.72  pull back over Asia         0.70-0.90  planes fly out of Nepal, then home to Kathmandu
+     *   0.00-0.30  open over Asia: planes fly out of Kathmandu to the client cities
+     *   0.30-0.40  sweep west to New York   0.40-0.64  stop at New York, London/Paris, Dubai
+     *   0.66-0.78  turn east and dive into Nepal, then hold there until the portrait opens
      */
-    const enter = ss(p, 0, 0.1);
-    const leg1 = ss(p, 0.16, 0.24), leg2 = ss(p, 0.3, 0.38);
-    const focus = ss(p, 0.42, 0.54);
-    const dive = focus - ss(p, 0.64, 0.72);
-    const toAsia = ss(p, 0.64, 0.72);
-    const routesOn = ss(p, 0.7, 0.77) * (1 - ss(q, 0.55, 0.6));
+    const enter = ss(p, 0, 0.08);
+    const routesOn = ss(p, 0.04, 0.1) * (1 - ss(p, 0.27, 0.32));
+    const toNY = ss(p, 0.3, 0.4);
+    const leg1 = ss(p, 0.44, 0.52), leg2 = ss(p, 0.56, 0.64);
+    const focus = ss(p, 0.66, 0.78);
+    const dive = focus;
 
     const a = STOPS[0], b = STOPS[1], c = STOPS[2];
     const tourY = lerp(lerp(a.y, near(a.y, b.y), leg1), near(a.y, c.y), leg2);
     const tourX = lerp(lerp(a.x, b.x, leg1), c.x, leg2);
     const pause = Math.sin(Math.PI * leg1) * 0.6 + Math.sin(Math.PI * leg2) * 0.6;   // ease out a touch between stops
-    const back = toAsia * (1 - home);
-    const target = { y: lerp(NEPAL.y, near(NEPAL.y, ASIA.y), back), x: lerp(NEPAL.x, ASIA.x, back) };
-    earth.rotation.y = lerp(tourY - (1 - enter) * 0.25, near(tourY, target.y), focus);
-    world.rotation.x = lerp(lerp(tourX * 0.8, tourX * 0.8 + 0.4, 1 - enter), target.x, focus);
+    const fromY = lerp(ASIA.y, near(ASIA.y, a.y) + (tourY - a.y), toNY);
+    const fromX = lerp(ASIA.x, tourX * 0.8, toNY);
+    earth.rotation.y = lerp(fromY - (1 - enter) * 0.25, near(fromY, NEPAL.y), focus);
+    world.rotation.x = lerp(fromX + (1 - enter) * 0.4, NEPAL.x, focus);
     world.rotation.z = (1 - enter) * -0.3;
 
-    const zoom = 1 + (1 - focus) * enter * (0.3 - pause * 0.25) + dive * 0.7 + back * 0.25 * (1 - dive) + home * 0.9;
+    const zoom = 1 + (1 - focus) * enter * lerp(0.25, 0.3 - pause * 0.25, toNY) + dive * 0.7 + home * 0.9;
     world.scale.setScalar(lerp(0.35, 1, enter) * zoom * (1 + open * 1.6));
     world.position.set(0, (1 - enter) * -0.8, -(zoom - 1) * 0.9);
     world.position.y += dive * 0.25;
@@ -392,8 +392,8 @@ if (section && host && !reduce) {
     landmarkLayer.visible = dive < 0.25 && routesOn < 0.5 && home < 0.05;
     if (ktmSite) ktmSite.visible = focus > 0.15;   // Kathmandu stays hidden until the tour reaches it
     fade(labels, (1 - dive * 4) * (1 - routesOn));
-    nepalLayer.visible = dive > 0.3 || (home > 0.3 && open < 0.4);
-    fade(nepalLabels, Math.max(ss(dive, 0.6, 0.95), home * (1 - ss(q, 0.66, 0.7))));
+    nepalLayer.visible = dive > 0.3 && open < 0.4;
+    fade(nepalLabels, ss(dive, 0.6, 0.95) * (1 - ss(q, 0.66, 0.7)));
     pulses.forEach(r => { const k = (clock * 0.8 + r.userData.offset) % 1; r.scale.setScalar(1 + k * 3); r.material.opacity = 1 - k; });
     routeLayer.visible = routesOn > 0.01;
     fade(routeLabels, routesOn);
@@ -447,8 +447,8 @@ if (section && host && !reduce) {
       const o = ss(q, a, a + 0.03) * (1 - ss(q, b - 0.03, b));
       set(`--c${n}o`, o.toFixed(3)); set(`--c${n}y`, lerp(40, -40, clamp((q - a) / (b - a), 0, 1)).toFixed(1) + 'px'); set(`--c${n}b`, ((1 - o) * 10).toFixed(1) + 'px');
     };
-    cap(2, 0.06, 0.27);   // Clients worldwide, over the landmarks
-    cap(1, 0.31, 0.44);   // Based in Nepal, over the close-up
+    cap(2, 0.04, 0.44);   // Clients worldwide, over the landmarks
+    cap(1, 0.46, 0.62);   // Based in Nepal, over the close-up
     // the iris and the photo open out of the Kathmandu pin, wherever it is on screen
     world.updateMatrixWorld(true);
     const ks = kathmandu.clone().applyMatrix4(earth.matrixWorld).project(camera);
