@@ -145,7 +145,7 @@ setTimeout(() => pinned.forEach(d => {
   box.addEventListener('click', e => { const s = e.target.closest('.sk-slide'); if (s && !s.classList.contains('on') && !moved) { const d = +getComputedStyle(s).getPropertyValue('--d'); go(cur + Math.sign(d)); } }, true);
   // the cards reveal on scroll individually; inside the carousel reveal them all together
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cards.forEach(c => c.classList.add('in')); o.disconnect(); } }, { threshold: .15 }).observe(box);
-  wheelDeck(box, () => cur, () => n, go, 45);
+  wheelDeck(box, () => cur, () => n, go, 30);
   autoDeck(box, () => go(cur + 1));
   box.classList.add('ready');
   layout(); fit();
@@ -194,7 +194,7 @@ setTimeout(() => pinned.forEach(d => {
   // main.js filters toggle .hidden on the cards; rebuild the deck after it has run
   $('#filters') && $('#filters').addEventListener('click', () => setTimeout(refresh, 0));
   addEventListener('resize', fit); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit);
-  wheelDeck(box, () => cur, () => list.length, go, 32);
+  wheelDeck(box, () => cur, () => list.length, go, 22);
   autoDeck(box.parentElement, () => go(cur + 1));   // includes the dots and count under the slider
   box.classList.add('ready');
   refresh();
@@ -242,7 +242,7 @@ $$('.draw-rule,.foot-big').forEach(el => once.observe(el));
   track.addEventListener('pointermove', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 8) moved = true; });
   track.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1); });
   autoDeck(wrap.parentElement, () => $('#tNext').click());   // 2 s instead of main.js's 6.5 s (each step resets main.js's own timer)
-  wheelDeck(wrap, active, () => n, k => { const d = dots.querySelector(`i[data-i="${k}"]`); d && d.click(); });
+  wheelDeck(wrap, active, () => n, k => { const d = dots.querySelector(`i[data-i="${k}"]`); d && d.click(); }, 30);
   track.addEventListener('pointercancel', () => x0 = null);
   track.addEventListener('click', e => { const c = e.target.closest('.t-card'); if (c && !c.classList.contains('on') && !moved) step(Math.sign(+c.style.getPropertyValue('--d'))); });
 })();
@@ -290,9 +290,9 @@ const zoomTick = () => {
     const enter = clamp((vh - r.top) / band, 0, 1);          // 0 while still below the fold, 1 once well inside
     const leave = clamp(r.bottom / band, 0, 1);              // drops to 0 as the bottom edge scrolls off the top
     const k = Math.min(enter, leave), e = 1 - Math.pow(1 - k, 3);
-    el.style.setProperty('--zs', (0.92 + 0.08 * e).toFixed(4));
-    el.style.setProperty('--zo', (0.35 + 0.65 * e).toFixed(3));
-    el.style.setProperty('--zy', ((1 - e) * (r.top > 0 ? 40 : -40)).toFixed(1) + 'px');
+    el.style.setProperty('--zs', (0.97 + 0.03 * e).toFixed(4));
+    el.style.setProperty('--zo', (0.6 + 0.4 * e).toFixed(3));
+    el.style.setProperty('--zy', ((1 - e) * (r.top > 0 ? 12 : -12)).toFixed(1) + 'px');
   }
 };
 

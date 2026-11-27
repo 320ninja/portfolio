@@ -27,7 +27,7 @@ const PROJECTS = [
     d: 'A data-rich dashboard with animated canvas charts, KPI cards, category breakdowns and budget tracking. Add or delete transactions and every chart recalculates instantly.',
     try: ['Hover the cash-flow chart for monthly detail', 'Switch between 3M / 6M / 12M', 'Add a transaction and watch the charts update'],
     stack: ['Canvas 2D charts', 'JavaScript', 'Data modelling', 'Responsive grid'], size: 'narrow' },
-  { id: 'stride', t: 'Yatra Travel', cat: 'web', sub: 'Trek & tour booking platform', c1: '#0d2b3a', y: 2025, client: 'Travel agency, Kathmandu', vid: 'nature-coast-aerial', size: 'wide',
+  { id: 'stride', t: 'Yatra Travel', cat: 'web', sub: 'Trek & tour booking platform', c1: '#0d2b3a', y: 2025, client: 'Travel agency, Kathmandu', vid: 'np-phewa', size: 'wide',
     d: 'A booking platform for treks and holidays: search and filter packages, explore photo galleries and day-by-day itineraries, price a trip by date and travellers, and book through a two-step checkout.',
     try: ['Search a destination or filter by trip type', 'Open Everest Base Camp and read the itinerary', 'Pick dates and travellers, then book'],
     stack: ['JavaScript', 'Booking flow UX', 'Form validation', 'Responsive design'] },
@@ -47,15 +47,15 @@ const PROJECTS = [
     d: 'Generate harmonious palettes (analogous, complementary, triadic, mono), lock favourites, check accessibility contrast, preview them on a live UI, and export CSS variables.',
     try: ['Press Space to generate', 'Lock a colour and regenerate', 'Save a palette and export CSS'],
     stack: ['HSL colour maths', 'WCAG 2.1 contrast', 'JavaScript', 'Clipboard API'], size: 'narrow' },
-  { id: 'reelcut', t: 'ReelCut', cat: 'video', sub: 'Browser-based video editor', c1: '#0e0f13', vid: 'travel-market-walk', y: 2025, client: 'Creator tool',
+  { id: 'reelcut', t: 'ReelCut', cat: 'video', sub: 'Browser-based video editor', c1: '#0e0f13', vid: 'np-indrachowk', y: 2025, client: 'Creator tool',
     d: 'A multi-clip video editor that runs entirely in the browser: a media library, timeline with drag-to-reorder, cross-fades, colour looks, text overlays, your own video imports and real .webm export.',
     try: ['Press Play to watch the reel', 'Drag clips to reorder, change a clip\'s look', 'Import your own video, then Export .webm'],
     stack: ['Canvas rendering', 'MediaRecorder API', 'Motion design', 'Timeline UX'], size: 'wide' },
-  { id: 'gradebox', t: 'GradeBox', cat: 'video', sub: 'Colour grading for photo & video', c1: '#111', vid: 'city-night-traffic', y: 2024, client: 'Post-production',
+  { id: 'gradebox', t: 'GradeBox', cat: 'video', sub: 'Colour grading for photo & video', c1: '#111', vid: 'np-ktm-traffic', y: 2024, client: 'Post-production',
     d: 'Real pixel-level colour grading: exposure, contrast, temperature, tint, shadows, highlights, vignette and grain, plus cinematic presets, a split before/after view and a live histogram.',
     try: ['Try the Teal & Orange preset', 'Drag the before/after divider', 'Import your own photo or video'],
     stack: ['ImageData processing', 'Colour science', 'Canvas', 'JavaScript'], size: 'narrow' },
-  { id: 'captionly', t: 'Captionly', cat: 'video', sub: 'Subtitle editor with SRT/VTT export', c1: '#111', vid: 'character-street-reporter', y: 2024, client: 'Media agency',
+  { id: 'captionly', t: 'Captionly', cat: 'video', sub: 'Subtitle editor with SRT/VTT export', c1: '#111', vid: 'np-jyatha-stupa', y: 2024, client: 'Media agency',
     d: 'A subtitle workflow tool: add captions at the playhead, drag caption edges on the timeline, style the overlay and export .srt or .vtt files ready for YouTube and Premiere.',
     try: ['Play and press Enter to add a caption', 'Drag caption blocks on the timeline', 'Export an .srt file'],
     stack: ['HTML5 video', 'SRT / VTT formats', 'Timeline editing', 'JavaScript'], size: 'wide' },
@@ -152,7 +152,7 @@ $('#marquee').innerHTML = [...TOOLS, ...TOOLS].map(t => `<span>${t}</span>`).joi
 
 $('#skillsGrid').innerHTML = SKILLS.map((s, i) => `
   <article class="skill${s.best ? ' best-skill' : ''}" style="--c:${s.c || `var(--${s.k})`}">
-    <div class="skill-media"><video muted loop playsinline preload="none" poster="media/img/poster-${['city-crosswalk-rush','tech-code-glow','anime-cloud-drift','travel-market-walk','nature-forest-rays','character-music-producer','food-pan-sizzle','travel-beach-stroll','character-street-reporter','tech-code-glow','city-night-traffic'][i]}.jpg"><source src="media/video/${['city-crosswalk-rush','tech-code-glow','anime-cloud-drift','travel-market-walk','nature-forest-rays','character-music-producer','food-pan-sizzle','travel-beach-stroll','character-street-reporter','tech-code-glow','city-night-traffic'][i]}.mp4" type="video/mp4"></video></div>
+    <div class="skill-media"><video muted loop playsinline preload="none" poster="media/img/poster-${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i]}.jpg"><source src="media/video/${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i]}.mp4" type="video/mp4"></video></div>
     <div class="skill-top"><div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></div><span class="skill-num">${String(i + 1).padStart(2, '0')}</span></div>
     ${s.best ? '<span class="best">★ Best service</span>' : ''}<h3>${s.n}</h3><p>${s.d}</p>
     <div class="bars">${s.bars.map(([n, v]) => `<div class="bar-row"><div><span>${n}</span><b>${v}%</b></div><div class="bar-track"><i style="--w:${v}%"></i></div></div>`).join('')}</div>
@@ -345,8 +345,8 @@ $$('.work-card').forEach(c => {
 /* ---------- showreel ---------- */
 (function reel() {
   const wrap = $('#reel'); if (!wrap) return;
-  const clips = ['prayer-flags', 'sunset-clouds', 'machhapuchhre', 'nature-coast-aerial', 'travel-market-walk', 'food-coffee-pour', 'city-night-traffic', 'nature-forest-rays', 'food-pan-sizzle', 'tech-code-glow', 'travel-beach-stroll', 'city-crosswalk-rush', 'house-tour'];
-  const labels = ['Lungta · Every flag carries a wish', 'Kathmandu · Under the same stars as Everest', 'Machhapuchhre · Come see our mountains', 'Travel film · Pokhara coast', 'Documentary · Street market', 'Café promo · Himalayan Brew', 'Music video · City nights', 'Brand film · Into the woods', 'Restaurant ad · Kitchen fire', 'Product teaser · Dev tools', 'Nepal travel · Lakeside stroll', 'Nepal vlog · Kathmandu streets', 'Nepal travel · Himalayan village'];
+  const clips = ['prayer-flags', 'sunset-clouds', 'machhapuchhre', 'np-phewa', 'np-indrachowk', 'food-coffee-pour', 'np-ktm-traffic', 'np-pokhara-hills', 'food-pan-sizzle', 'np-swayambhu', 'np-bhaktapur', 'np-ason-street', 'np-valley'];
+  const labels = ['Lungta · Every flag carries a wish', 'Kathmandu · Under the same stars as Everest', 'Machhapuchhre · Come see our mountains', 'Travel film · Phewa Lake, Pokhara', 'Documentary · Indra Chowk market', 'Café promo · Himalayan Brew', 'Timelapse · Kathmandu traffic', 'Brand film · Pokhara hills', 'Restaurant ad · Kitchen fire', 'Heritage film · Swayambhunath', 'Nepal travel · Bhaktapur Durbar Square', 'Nepal vlog · Kathmandu streets', 'Aerial · Kathmandu valley'];
   const vids = $$('video', wrap); let i = 0, a = 0;
   const load = (v, k) => { v.poster = `media/img/poster-${clips[k]}.jpg`; v.src = `media/video/${clips[k]}.mp4`; };
   load(vids[0], 0); load(vids[1], 1);
