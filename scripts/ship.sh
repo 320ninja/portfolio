@@ -12,6 +12,6 @@ base="$(git merge-base HEAD hostinger-deploy)"
 scripts/bump-version.sh && git commit -qam "Bump cache version" || true
 git checkout hostinger-deploy
 git merge --no-ff "$branch" -m "Ship $branch"
-git push origin hostinger-deploy
 echo; echo "Files to upload to Hostinger public_html:"
-git diff --name-only "$base" HEAD -- . ':!AGENTS.md' ':!scripts' ':!.codex' ':!.gitignore'
+git diff --name-only "$base" HEAD -- . ':!AGENTS.md' ':!README.md' ':!scripts' ':!.codex' ':!.gitignore' | tee "$(dirname "$PWD")/ninja-portfolio-backups/last-ship-files.txt"
+git push origin hostinger-deploy || echo "Push failed: run 'git push origin hostinger-deploy' once you are online."
