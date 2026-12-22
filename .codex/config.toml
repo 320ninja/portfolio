@@ -1,0 +1,4 @@
+# Project settings for Codex (used when this folder is a trusted project).
+# Codex may edit files inside this repo; it asks before anything outside it or before network use.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
