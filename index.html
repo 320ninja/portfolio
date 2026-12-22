@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ninja — Apps, SaaS, Web, Branding, Marketing, SEO &amp; Business Growth</title>
-<meta name="description" content="Portfolio of ninja, a Kathmandu-based app, SaaS and web developer, brand designer, video editor, AI builder, social media manager, digital marketer and SEO expert who helps businesses grow. 22 live projects.">
+<title>ninja — Game Developer, Apps, Web, SaaS &amp; Branding · Nepal Highway Rush out 23 Dec</title>
+<meta name="description" content="Portfolio of ninja, a Kathmandu-based game developer (Nepal Highway Rush, out 23 Dec 2026), app, SaaS and web developer, brand designer, video editor, AI builder, social media manager, digital marketer and SEO expert who helps businesses grow. 22 live projects.">
 <meta property="og:title" content="ninja — Portfolio">
-<meta property="og:description" content="Mobile apps, SaaS, websites, business branding, videos, AI tools, social media, digital marketing, SEO and business growth. 22 live projects.">
+<meta property="og:description" content="New game: Nepal Highway Rush, out 23 Dec 2026. Games, mobile apps, SaaS, websites, business branding, videos, AI tools, social media, digital marketing, SEO and business growth. 22 live projects.">
 <meta name="theme-color" content="#08080b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2308080b'/><text x='50%25' y='58%25' text-anchor='middle' font-family='Arial' font-weight='900' font-size='30' fill='%23ff5b2e'>NJ</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/img/kathmandu-puppets.jpg">
-<link rel="stylesheet" href="assets/style.css?v=d1127r">
-<link rel="stylesheet" href="assets/motion-v3.css?v=d1127r">
-<link rel="stylesheet" href="assets/motion-v4.css?v=d1127r">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/img/nhr-bend.jpg">
+<link rel="stylesheet" href="assets/style.css?v=d1222g">
+<link rel="stylesheet" href="assets/motion-v3.css?v=d1222g">
+<link rel="stylesheet" href="assets/motion-v4.css?v=d1222g">
+<link rel="stylesheet" href="assets/game-launch.css?v=d1222g">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="ld-logo">nin<span>ja</span>.</div><div class="ld-num" id="ldNum">0</div><div class="ld-bar"><i id="ldBar"></i></div></div>
@@ -25,7 +26,7 @@
 <nav class="nav" id="nav">
   <a href="#top" class="brand">nin<span>ja</span>.</a>
   <div class="nav-links" id="navLinks">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+    <a href="#game" class="nav-game">Game <b>NEW</b></a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
   </div>
   <a href="#contact" class="btn btn-sm magnetic">Let's talk <i>→</i></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -35,33 +36,35 @@
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <figure class="portrait" id="portrait" aria-label="Portrait of ninja">
+    <figure class="portrait" id="portrait" aria-label="Nepal Highway Rush, ninja's new game">
       <div class="pt-tilt">
         <div class="pt-glow"></div>
         <div class="pt-ring"></div>
-        <svg class="pt-orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ptGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".35" stop-color="#ff2e7e"/><stop offset=".65" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8b0"/></linearGradient><path id="ptOrb" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text><textPath href="#ptOrb">APP DEVELOPER · WEB · SAAS · BRANDING · MARKETING · SEO ·</textPath></text></svg>
+        <svg class="pt-orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ptGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".35" stop-color="#ff2e7e"/><stop offset=".65" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8b0"/></linearGradient><path id="ptOrb" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text><textPath href="#ptOrb">GAME DEVELOPER · APPS · WEB · SAAS · BRANDING · SEO ·</textPath></text></svg>
         <div class="pt-sphere" aria-hidden="true">
           <div class="pt-earth-atm"></div>
           <div class="pt-earth">
             <div class="pt-earth-clouds"></div>
           </div>
         </div>
-        <div class="pt-photo"><img src="media/img/ninja-portrait.jpg" alt="ninja, app and web developer" width="900" height="900"></div>
+        <div class="pt-photo"><img src="media/img/nhr-rider.jpg" alt="A dirt bike racing round a bend in Nepal Highway Rush" width="900" height="900"></div>
       </div>
       <span class="pt-badge b1"><b>7+</b> years</span>
       <span class="pt-badge b2"><i></i>Available now</span>
-      <span class="pt-badge b3">📱 Apps that ship</span>
+      <span class="pt-badge b3"><b>NEW</b> game · 23 Dec</span>
     </figure>
+    <a href="#game" class="hero-launch reveal" id="heroLaunch"><img src="media/img/nhr-icon.png" alt="" width="26" height="26"><span><b>New game</b> Nepal Highway Rush · <span data-when>out 23 Dec</span> <span class="ne" lang="ne">· भोलि रिलिज!</span></span></a>
     <div class="pill reveal"><svg class="np-flag" viewBox="0 0 30 37" width="13" height="16" aria-hidden="true"><path d="M1 1v35h28L12.5 19.5H28L1 1z" fill="#dc143c" stroke="#003893" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.6 9.6a4 4 0 0 0 7.2 0a3.6 3.6 0 0 1-7.2 0z" fill="#fff"/><circle cx="9.2" cy="27.5" r="3.6" fill="#fff"/></svg> Kathmandu, Nepal</div>
     <h1 class="hero-title">
       <span class="line"><span class="word">I craft <em class="serif">digital</em></span></span>
       <span class="line"><span class="word">experiences as a</span></span>
-      <span class="line role-line"><span class="role" id="role">Web Developer</span><span class="caret"></span></span>
+      <span class="line role-line"><span class="role" id="role">Game Developer</span><span class="caret"></span></span>
     </h1>
-    <p class="hero-sub reveal">Hi, I'm <b>ninja</b>. I build mobile apps, SaaS products and fast websites, create complete business brands, edit cinematic videos, ship practical AI tools, and grow businesses with social media, digital marketing and SEO, all under one roof at <b>ninja.com.np</b>.</p>
+    <p class="hero-sub reveal">Hi, I'm <b>ninja</b>. I make games, build mobile apps, SaaS products and fast websites, create complete business brands, edit cinematic videos, ship practical AI tools, and grow businesses with social media, digital marketing and SEO, all under one roof at <b>ninja.com.np</b>.</p>
+    <p class="hero-ne reveal" lang="ne">नमस्ते! म निन्जा, काठमाडौंको गेम र एप डेभलपर। मेरो नयाँ गेम <b>नेपाल हाइवे रस</b> भोलि आउँदैछ।</p>
     <div class="hero-cta reveal">
-      <a href="#work" class="btn magnetic">See 22 live projects <i>↓</i></a>
-      <a href="#contact" class="btn btn-ghost magnetic">Start a project</a>
+      <a href="#game" class="btn magnetic">See my new game <i>↓</i></a>
+      <a href="#work" class="btn btn-ghost magnetic">See 23 projects</a>
     </div>
     <div class="hero-meta reveal">
       <div><b data-count="7">0</b><span>+ years<br>experience</span></div>
@@ -73,26 +76,85 @@
   <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
 </header>
 
+<section class="game-launch" id="game" aria-labelledby="glTitle">
+  <div class="gl-bg" aria-hidden="true"><img src="media/img/nhr-bend.jpg" alt=""></div>
+  <div class="container gl-inner">
+    <div class="gl-copy">
+      <span class="gl-tag reveal"><span class="gl-dot"></span>Launching 23 Dec 2026 <span class="ne" lang="ne">· भोलि रिलिज हुँदैछ</span></span>
+      <div class="gl-head reveal">
+        <img class="gl-icon" src="media/img/nhr-icon.png" alt="Nepal Highway Rush app icon" width="72" height="72">
+        <h2 class="h2" id="glTitle">Nepal Highway <em class="serif">Rush.</em></h2>
+      </div>
+      <p class="gl-ne reveal" lang="ne">नेपाल हाइवे रस: नेपालका साँचो सडकमा दौडौं, खेल्दै नेपाल चिनौं।</p>
+      <p class="gl-lead reveal">My new 3D racing game for the browser and phone. Race <b>five rivals</b> by car or dirt bike over <b>86 real roads</b> in every province of Nepal, from the Terai plains to Muktinath at 3,672 m, and learn about each district on the way, in Nepali and English.</p>
+      <div class="gl-count reveal" id="glCount" aria-live="off" aria-label="Time until launch">
+        <div data-u="d"><b>00</b><span>days</span><span class="ne" lang="ne">०० दिन</span></div>
+        <div data-u="h"><b>00</b><span>hours</span><span class="ne" lang="ne">०० घण्टा</span></div>
+        <div data-u="m"><b>00</b><span>min</span><span class="ne" lang="ne">०० मिनेट</span></div>
+        <div data-u="s"><b>00</b><span>sec</span><span class="ne" lang="ne">०० सेकेन्ड</span></div>
+        <p class="gl-out">Out now <span class="ne" lang="ne">· अब खेल्न मिल्छ!</span></p>
+      </div>
+      <div class="gl-cta reveal">
+        <a class="btn soon magnetic" id="glPlay" href="#game" aria-disabled="true">Play from 23 Dec <i>→</i></a>
+        <a class="btn btn-ghost magnetic" href="https://wa.me/9779841228768?text=Hi%20ninja%2C%20please%20send%20me%20the%20Nepal%20Highway%20Rush%20link%20when%20it%20launches" target="_blank" rel="noopener">Remind me on WhatsApp</a>
+      </div>
+      <p class="gl-by reveal">Designed and built by <b>ninja</b>: code, 3D world, cars, bikes and soundtrack. three.js · WebGL2 · TypeScript.</p>
+    </div>
+    <div class="gl-media reveal">
+      <figure class="gl-screen">
+        <img src="media/img/nhr-bend.jpg" alt="Dirt bike leaning into a bend on the Prithvi Highway" data-en="Hairpins on the Prithvi Highway" data-ne="पृथ्वी राजमार्गको मोड" class="on">
+        <img src="media/img/nhr-start.jpg" alt="Six riders on the start grid under a red सुरु banner" data-en="Start grid, 3, 2, 1" data-ne="सुरु!" loading="lazy">
+        <img src="media/img/nhr-finish.jpg" alt="Finish screen showing first place and race times" data-en="Finish first, win prize money" data-ne="पहिलो स्थान" loading="lazy">
+        <img src="media/img/nhr-pause.jpg" alt="Pause menu with Resume, Restart and Nepal map" data-en="Pause, restart or open the Nepal map" data-ne="नेपालको नक्सा" loading="lazy">
+        <figcaption id="glCap"></figcaption>
+      </figure>
+      <div class="gl-thumbs" role="group" aria-label="Game screenshots">
+        <button type="button" aria-label="Show bend screenshot"><img src="media/img/nhr-bend.jpg" alt="" loading="lazy"></button>
+        <button type="button" aria-label="Show start grid screenshot"><img src="media/img/nhr-start.jpg" alt="" loading="lazy"></button>
+        <button type="button" aria-label="Show finish screenshot"><img src="media/img/nhr-finish.jpg" alt="" loading="lazy"></button>
+        <button type="button" aria-label="Show pause menu screenshot"><img src="media/img/nhr-pause.jpg" alt="" loading="lazy"></button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="gl-stats reveal">
+      <div><b>86</b><span>real roads</span><span class="ne" lang="ne">८६ साँचो सडक</span></div>
+      <div><b>77</b><span>districts</span><span class="ne" lang="ne">७७ जिल्ला</span></div>
+      <div><b>7</b><span>provinces</span><span class="ne" lang="ne">७ प्रदेश</span></div>
+      <div><b>392</b><span>quiz questions</span><span class="ne" lang="ne">३९२ प्रश्न</span></div>
+      <div><b>10</b><span>cars &amp; bikes</span><span class="ne" lang="ne">१० कार र बाइक</span></div>
+    </div>
+    <div class="gl-feats">
+      <article class="gl-feat reveal"><h3>Real Nepal roads <span class="ne" lang="ne">साँचो सडक</span></h3><p>Roads from OpenStreetMap, real ground heights, rivers and villages, with the Himalaya on the horizon.</p></article>
+      <article class="gl-feat reveal"><h3>Car or dirt bike <span class="ne" lang="ne">कार वा बाइक</span></h3><p>Five cars and five bikes, all original, with nitro, drifting, damage and Nepali number plates.</p></article>
+      <article class="gl-feat reveal"><h3>Day, night &amp; storms <span class="ne" lang="ne">दिन, रात, पानी</span></h3><p>Sunrise, starry nights, rain, mist and lightning, with HD lighting that adapts to your phone or PC.</p></article>
+      <article class="gl-feat reveal"><h3>Learn Nepal <span class="ne" lang="ne">खेल्दै सिकौं</span></h3><p>Know Nepal atlas, fact cards on the road and quizzes after each race, in नेपाली and English.</p></article>
+      <article class="gl-feat reveal"><h3>Nepali roadside <span class="ne" lang="ne">देवनागरीमा</span></h3><p>Km stones, billboards, prayer flags, temples and खतरनाक मोड signs, all written in Devanagari.</p></article>
+      <article class="gl-feat reveal"><h3>Phone ready <span class="ne" lang="ne">मोबाइलमा पनि</span></h3><p>Touch steering, pedals and nitro buttons, a tour mode for calm drives, and an original soundtrack.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="globe-journey" id="globe" aria-label="Based in Kathmandu, working worldwide">
   <div class="gj-stage">
     <div class="gj-sky" aria-hidden="true"></div>
     <div class="gj-canvas" id="gjCanvas" aria-hidden="true"></div>
-    <div class="gj-caption gj-cap1" aria-hidden="true"><p class="eyebrow">Kathmandu · 27.7° N</p><p class="gj-line">Based in Nepal.</p></div>
+    <div class="gj-caption gj-cap1" aria-hidden="true"><p class="eyebrow">Kathmandu · 27.7° N · <span class="ne" lang="ne">काठमाडौं</span></p><p class="gj-line">Based in Nepal.</p></div>
     <div class="gj-caption gj-cap2" aria-hidden="true"><p class="eyebrow">New York · London · Paris · Dubai</p><p class="gj-line">Clients <em class="serif">worldwide.</em></p></div>
     <div class="gj-iris">
-      <figure class="gj-portrait" aria-label="Portrait of Ninja">
+      <figure class="gj-portrait" aria-label="Nepal Highway Rush, ninja's new game">
         <div class="pt-glow"></div>
         <span class="gj-ringwrap"><span class="pt-ring"></span></span>
-        <svg class="pt-orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gjGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".35" stop-color="#ff2e7e"/><stop offset=".65" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8b0"/></linearGradient><path id="gjOrb" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text fill="url(#gjGrad)"><textPath href="#gjOrb">APP DEVELOPER · WEB · SAAS · BRANDING · MARKETING · SEO ·</textPath></text></svg>
-        <div class="pt-photo"><img src="media/img/ninja-portrait.jpg" alt="Ninja, app and web developer" width="900" height="900" loading="lazy"></div>
+        <svg class="pt-orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gjGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset=".35" stop-color="#ff2e7e"/><stop offset=".65" stop-color="#a855f7"/><stop offset="1" stop-color="#38e8b0"/></linearGradient><path id="gjOrb" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs><text fill="url(#gjGrad)"><textPath href="#gjOrb">GAME DEVELOPER · APPS · WEB · SAAS · BRANDING · SEO ·</textPath></text></svg>
+        <div class="pt-photo"><img src="media/img/nhr-rider.jpg" alt="A dirt bike racing round a bend in Nepal Highway Rush" width="900" height="900" loading="lazy"></div>
         <span class="pt-badge b1 gj-chip"><b>7+</b> years</span>
         <span class="pt-badge b2 gj-chip"><i></i>Available now</span>
-        <span class="pt-badge b3 gj-chip">📱 Apps that ship</span>
+        <span class="pt-badge b3 gj-chip"><b>NEW</b> game · 23 Dec</span>
         <span class="pt-badge b4 gj-chip"><b>60+</b> projects</span>
         <span class="pt-badge b5 gj-chip"><b>35+</b> happy clients</span>
-        <span class="pt-badge b6 gj-chip">🇳🇵 Based in Kathmandu</span>
+        <span class="pt-badge b6 gj-chip"><svg class="np-flag" viewBox="0 0 30 37" width="11" height="14" aria-hidden="true"><path d="M1 1v35h28L12.5 19.5H28L1 1z" fill="#dc143c" stroke="#003893" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.6 9.6a4 4 0 0 0 7.2 0a3.6 3.6 0 0 1-7.2 0z" fill="#fff"/><circle cx="9.2" cy="27.5" r="3.6" fill="#fff"/></svg><span lang="ne">काठमाडौं, नेपाल</span></span>
       </figure>
-      <div class="gj-caption gj-cap3"><p class="eyebrow">Hi, I'm Ninja</p><p class="gj-line">One person. <em class="serif">Every</em> time zone.</p></div>
+      <div class="gj-caption gj-cap3"><p class="eyebrow">Hi, I'm ninja · <span class="ne" lang="ne">नमस्ते!</span></p><p class="gj-line">Games, apps &amp; web. <em class="serif">Made in Nepal.</em></p></div>
     </div>
   </div>
 </section>
@@ -118,13 +180,13 @@
         <figure class="ph ph2" data-par=".12" data-rot="5"><img src="media/img/kathmandu-puppets.jpg" alt="Colourful Kathmandu puppets, a design reference" fetchpriority="high" decoding="async"><figcaption>Design</figcaption></figure>
         <figure class="ph ph3" data-par=".03" data-rot="-2"><video autoplay muted loop playsinline poster="media/img/poster-np-ktm-traffic.jpg"><source src="media/video/np-ktm-traffic.mp4" type="video/mp4"></video><figcaption>Video</figcaption></figure>
         <div class="float-card fc1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>60+</b><span>projects shipped</span></div></div>
-        <div class="float-card fc2"><span class="dot"></span><div><b>Open to work</b><span>Nov 2026</span></div></div>
+        <div class="float-card fc2"><span class="dot"></span><div><b>Open to work</b><span>Dec 2026</span></div></div>
       </div>
     </div>
     <div class="about-copy">
-      <p class="eyebrow reveal">About me</p>
-      <h2 class="h2 reveal">One person, <em class="serif">eleven</em> superpowers, zero hand-offs.</h2>
-      <p class="reveal">I started editing YouTube videos at 15, fell into Photoshop, then into code. Today I help startups, restaurants, creators and agencies in Nepal and abroad launch things that look great and work flawlessly.</p>
+      <p class="eyebrow reveal">About me · <span class="ne" lang="ne">मेरो बारेमा</span></p>
+      <h2 class="h2 reveal">One person, <em class="serif">twelve</em> superpowers, zero hand-offs.</h2>
+      <p class="reveal">I started editing YouTube videos at 15, fell into Photoshop, then into code, and now into games: my 3D racing game Nepal Highway Rush launches on 23 December 2026. Today I help startups, restaurants, creators and agencies in Nepal and abroad launch things that look great and work flawlessly.</p>
       <p class="reveal">Because I design, build, edit and automate, your project never gets lost between freelancers. You get one clear point of contact, one consistent visual language, and a product that ships on time.</p>
       <div class="about-tags reveal"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Based in Kathmandu</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Working worldwide</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Replies within 24h</span></div>
     </div>
@@ -134,7 +196,7 @@
 
 <section id="skills" class="section">
   <div class="container">
-    <div class="section-head"><p class="eyebrow reveal">What I do</p><h2 class="h2 reveal">Skills that <em class="serif">ship.</em></h2></div>
+    <div class="section-head"><p class="eyebrow reveal">What I do · <span class="ne" lang="ne">म के गर्छु</span></p><h2 class="h2 reveal">Skills that <em class="serif">ship.</em></h2></div>
     <div class="sk-carousel" id="skCarousel" aria-roledescription="carousel" aria-label="Skills">
       <button type="button" class="sk-btn sk-prev" aria-label="Previous skill">&#8592;</button>
       <div class="skills-grid sk-stage" id="skillsGrid" tabindex="0"></div>
@@ -147,7 +209,7 @@
 <section id="work" class="section">
   <div class="container">
     <div class="section-head split">
-      <div><p class="eyebrow reveal">Selected work</p><h2 class="h2 reveal">22 projects. <em class="serif">All</em> clickable.</h2></div>
+      <div><p class="eyebrow reveal">Selected work · <span class="ne" lang="ne">मेरा काम</span></p><h2 class="h2 reveal">23 projects. <em class="serif">All</em> clickable.</h2></div>
       <div class="filters reveal" id="filters" role="tablist"></div>
     </div>
     <p class="work-note reveal">Every card opens a real, working app, not a screenshot. Try swiping in the dating app, bidding on a house, booking a tour, dragging tasks or training a neural net.</p>
@@ -163,14 +225,14 @@
 
 <section id="process" class="section">
   <div class="container">
-    <div class="section-head"><p class="eyebrow reveal">How we'll work</p><h2 class="h2 reveal">A simple, <em class="serif">honest</em> process.</h2></div>
+    <div class="section-head"><p class="eyebrow reveal">How we'll work · <span class="ne" lang="ne">काम गर्ने तरिका</span></p><h2 class="h2 reveal">A simple, <em class="serif">honest</em> process.</h2></div>
     <div class="process" id="processList"></div>
   </div>
 </section>
 
 <section class="section testimonials">
   <div class="container">
-    <div class="section-head"><p class="eyebrow reveal">Kind words</p><h2 class="h2 reveal">Clients say it <em class="serif">better.</em></h2></div>
+    <div class="section-head"><p class="eyebrow reveal">Kind words · <span class="ne" lang="ne">ग्राहकका कुरा</span></p><h2 class="h2 reveal">Clients say it <em class="serif">better.</em></h2></div>
     <div class="t-wrap reveal"><div class="t-track" id="tTrack"></div></div>
     <div class="t-nav"><button id="tPrev" aria-label="Previous testimonial">←</button><div class="t-dots" id="tDots"></div><button id="tNext" aria-label="Next testimonial">→</button></div>
   </div>
@@ -179,7 +241,7 @@
 <section id="contact" class="section contact">
   <div class="container contact-inner">
     <div>
-      <p class="eyebrow reveal">Contact</p>
+      <p class="eyebrow reveal">Contact · <span class="ne" lang="ne">सम्पर्क</span></p>
       <h2 class="h2 big reveal">Got an idea?<br><em class="serif">Let's make it real.</em></h2>
       <p class="reveal">Tell me a little about your project. I reply to every message within 24 hours.</p>
       <div class="contact-links reveal">
@@ -193,7 +255,7 @@
     <form class="form reveal" id="contactForm" novalidate>
       <div class="field"><label for="cName">Your name</label><input id="cName" name="name" required autocomplete="name"><small></small></div>
       <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" required autocomplete="email"><small></small></div>
-      <div class="field"><span class="flabel">I need help with</span><div class="chips" id="needChips"><button type="button" data-v="Website">Website</button><button type="button" data-v="Mobile app">Mobile app</button><button type="button" data-v="Business branding">Business branding</button><button type="button" data-v="SaaS">SaaS</button><button type="button" data-v="Video">Video</button><button type="button" data-v="AI tool">AI tool</button><button type="button" data-v="Social media">Social media</button><button type="button" data-v="Digital marketing">Digital marketing</button><button type="button" data-v="SEO">SEO</button><button type="button" data-v="Business growth">Business growth</button></div></div>
+      <div class="field"><span class="flabel">I need help with</span><div class="chips" id="needChips"><button type="button" data-v="Game">Game</button><button type="button" data-v="Website">Website</button><button type="button" data-v="Mobile app">Mobile app</button><button type="button" data-v="Business branding">Business branding</button><button type="button" data-v="SaaS">SaaS</button><button type="button" data-v="Video">Video</button><button type="button" data-v="AI tool">AI tool</button><button type="button" data-v="Social media">Social media</button><button type="button" data-v="Digital marketing">Digital marketing</button><button type="button" data-v="SEO">SEO</button><button type="button" data-v="Business growth">Business growth</button></div></div>
       <div class="field"><label for="cBudget">Budget</label><select id="cBudget" name="budget"><option>Under Rs 50,000</option><option selected>Rs 50,000 – 1,50,000</option><option>Rs 1,50,000 – 5,00,000</option><option>Rs 5,00,000+</option></select></div>
       <div class="field"><label for="cMsg">Project details</label><textarea id="cMsg" name="msg" rows="4" required placeholder="A few lines about goals, timeline, links…"></textarea><small></small></div>
       <button class="btn magnetic" type="submit" id="sendBtn">Send message <i>→</i></button>
@@ -208,7 +270,7 @@
   <div class="container">
     <div class="foot-cta">
       <div>
-        <p class="eyebrow reveal">Have a project in mind?</p>
+        <p class="eyebrow reveal">Have a project in mind? · <span class="ne" lang="ne">केही बनाउनु छ?</span></p>
         <h2 class="h2 foot-h reveal">Let's build something <em class="serif">great</em> together.</h2>
       </div>
       <div class="foot-cta-side reveal">
@@ -220,16 +282,16 @@
     <div class="foot-grid">
       <div class="foot-brand reveal">
         <a href="#top" class="brand foot-logo">nin<span>ja</span>.</a>
-        <p>App, web &amp; SaaS developer, brand designer and growth partner. Based in Kathmandu, working with clients worldwide.</p>
+        <p>Game, app, web &amp; SaaS developer, brand designer and growth partner. Based in Kathmandu, working with clients worldwide.</p>
         <div class="foot-status"><i></i>Available for new projects</div>
       </div>
       <nav class="foot-col reveal" aria-label="Services">
         <h4>Services</h4>
-        <a href="#skills">App Development</a><a href="#skills">Web Development</a><a href="#skills">SaaS Development</a><a href="#skills">Brand &amp; Business Branding</a><a href="#skills">Digital Marketing &amp; SEO</a><a href="#skills">Social Media Management</a>
+        <a href="#game">Game Development</a><a href="#skills">App Development</a><a href="#skills">Web Development</a><a href="#skills">SaaS Development</a><a href="#skills">Brand &amp; Business Branding</a><a href="#skills">Digital Marketing &amp; SEO</a><a href="#skills">Social Media Management</a>
       </nav>
       <nav class="foot-col reveal" aria-label="Explore">
         <h4>Explore</h4>
-        <a href="#about">About me</a><a href="#work">Selected work</a><a href="#process">How I work</a><a href="#contact">Contact</a>
+        <a href="#game">Nepal Highway Rush</a><a href="#about">About me</a><a href="#work">Selected work</a><a href="#process">How I work</a><a href="#contact">Contact</a>
       </nav>
       <div class="foot-col reveal">
         <h4>Get in touch</h4>
@@ -281,10 +343,11 @@
   </div>
 </div>
 
-<script src="assets/main.js?v=d1127r"></script>
-<script src="assets/motion-v3.js?v=d1127r"></script>
-<script src="assets/motion-v4.js?v=d1127r"></script>
-<script type="module" src="assets/globe.js?v=d1127r"></script>
+<script src="assets/main.js?v=d1222g"></script>
+<script src="assets/motion-v3.js?v=d1222g"></script>
+<script src="assets/motion-v4.js?v=d1222g"></script>
+<script src="assets/game-launch.js?v=d1222g"></script>
+<script type="module" src="assets/globe.js?v=d1222g"></script>
 <a class="wa-float" href="https://wa.me/9779841228768?text=Hi%20ninja%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +977-9841228768"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp me</span></a>
 </body>
 </html>

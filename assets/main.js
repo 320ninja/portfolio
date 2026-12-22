@@ -9,9 +9,13 @@ const CAT = {
   design: { n: 'Graphic Design', c: 'var(--design)' },
   video: { n: 'Video Editing', c: 'var(--video)' },
   ai: { n: 'AI & Machine Learning', c: 'var(--ai)' },
-  app: { n: 'App Development', c: 'var(--app)' }
+  app: { n: 'App Development', c: 'var(--app)' },
+  game: { n: 'Game Development', c: 'var(--game)' }
 };
 const PROJECTS = [
+  { id: 'nhr', t: 'Nepal Highway Rush', cat: 'game', sub: 'My 3D racing game on 86 real Nepal roads. Launching 23 Dec 2026', c1: '#0d1a3a', y: 2026, client: 'My own game', anchor: '#game', size: 'wide',
+    d: 'My own 3D road-racing game for browsers and phones. Race five rivals by car or dirt bike over 86 real roads in all 7 provinces and 77 districts of Nepal, and learn about Nepal in Nepali and English as you drive.',
+    try: ['Opens the game launch section'], stack: ['three.js', 'WebGL2', 'TypeScript', 'Vite'] },
   { id: 'techagent247', t: 'Tech Agent 247', cat: 'web', sub: 'My UK digital agency: websites, apps, hosting, SEO & marketing', c1: '#0b120a', y: 2026, client: 'My agency, UK', ext: 'https://www.techagent247.co.uk', live: 'techagent247.co.uk',
     d: 'My own UK digital agency. Tech Agent 247 gives small businesses one team for websites, apps, UK hosting, SEO, marketing, design and social media, all on one simple monthly plan, plus AI chat assistants.',
     try: ['Opens techagent247.co.uk in a new tab'], stack: ['Agency site', 'UK hosting', 'AI chat assistants'] },
@@ -101,6 +105,9 @@ const PROJECTS = [
     stack: ['Information retrieval', 'TF-IDF', 'Conversational UX', 'JavaScript'], size: 'wide' }
 ];
 const SKILLS = [
+  { k: 'game', c: '#e11d48', img: 'media/img/nhr-bend.jpg', n: 'Game Development', d: 'Browser and mobile 3D games built from scratch: real-world maps, vehicle physics, AI rivals, day-night weather, touch controls and Nepali-language UI. My new game Nepal Highway Rush launches 23 Dec 2026.',
+    bars: [['3D & WebGL (three.js)', 90], ['Gameplay & vehicle physics', 86], ['Mobile performance', 88]], tools: ['three.js', 'WebGL2', 'TypeScript', 'Vite', 'Godot', 'Blender'],
+    ic: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/>' },
   { k: 'app', best: true, n: 'App Development', d: 'My best and most requested service. Cross-platform iOS and Android apps from idea to App Store and Play Store launch: food ordering, dating, real estate, travel booking and music apps.',
     bars: [['React Native & Expo', 88], ['Flutter & Dart', 82], ['iOS & Android release', 85]], tools: ['React Native', 'Expo', 'Flutter', 'Firebase', 'Supabase', 'App Store / Play'],
     ic: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/>' },
@@ -147,8 +154,8 @@ const TESTI = [
   ['Our support chatbot now answers 70% of customer questions automatically. Setup was smooth and everything was explained clearly.', 'Anjali Gurung', 'Ops lead, Kora Travels', '#38e8b0', 45],
   ['Fast, reliable and genuinely creative. Our YouTube retention jumped after ninja took over editing. We have not looked back.', 'Bikash Thapa', 'Creator, 450k subscribers', '#ffb02e', 57]
 ];
-const ROLES = ['App Developer', 'Web Developer', 'SaaS Builder', 'Brand Designer', 'Video Editor', 'AI Builder', 'Social Media Manager', 'Digital Marketer', 'SEO Expert', 'Growth Partner'];
-const TOOLS = ['React', 'Next.js', 'Figma', 'After Effects', 'Premiere Pro', 'Illustrator', 'Python', 'DaVinci Resolve', 'Tailwind', 'OpenAI', 'Photoshop', 'Node.js', 'Blender', 'TypeScript', 'Meta Ads', 'Google Ads', 'Search Console', 'Ahrefs', 'Stripe', 'Supabase', 'HubSpot'];
+const ROLES = ['Game Developer', 'App Developer', 'Web Developer', 'SaaS Builder', 'Brand Designer', 'Video Editor', 'AI Builder', 'Social Media Manager', 'Digital Marketer', 'SEO Expert', 'Growth Partner'];
+const TOOLS = ['three.js', 'WebGL', 'Godot', 'React', 'Next.js', 'Figma', 'After Effects', 'Premiere Pro', 'Illustrator', 'Python', 'DaVinci Resolve', 'Tailwind', 'OpenAI', 'Photoshop', 'Node.js', 'Blender', 'TypeScript', 'Meta Ads', 'Google Ads', 'Search Console', 'Ahrefs', 'Stripe', 'Supabase', 'HubSpot'];
 
 /* ---------- render ---------- */
 $('#year').textContent = new Date().getFullYear();
@@ -156,7 +163,7 @@ $('#marquee').innerHTML = [...TOOLS, ...TOOLS].map(t => `<span>${t}</span>`).joi
 
 $('#skillsGrid').innerHTML = SKILLS.map((s, i) => `
   <article class="skill${s.best ? ' best-skill' : ''}" style="--c:${s.c || `var(--${s.k})`}">
-    <div class="skill-media"><video muted loop playsinline preload="none" poster="media/img/poster-${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i]}.jpg"><source src="media/video/${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i]}.mp4" type="video/mp4"></video></div>
+    <div class="skill-media">${s.img ? `<img src="${s.img}" alt="" loading="lazy">` : `<video muted loop playsinline preload="none" poster="media/img/poster-${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i - 1]}.jpg"><source src="media/video/${['np-indrachowk','tech-code-glow','np-phewa','np-ason-street','np-pokhara-hills','np-swayambhu','food-pan-sizzle','np-bhaktapur','np-jyatha-stupa','tech-code-glow','np-ktm-traffic'][i - 1]}.mp4" type="video/mp4"></video>`}</div>
     <div class="skill-top"><div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${s.ic}</svg></div><span class="skill-num">${String(i + 1).padStart(2, '0')}</span></div>
     ${s.best ? '<span class="best">★ Best service</span>' : ''}<h3>${s.n}</h3><p>${s.d}</p>
     <div class="bars">${s.bars.map(([n, v]) => `<div class="bar-row"><div><span>${n}</span><b>${v}%</b></div><div class="bar-track"><i style="--w:${v}%"></i></div></div>`).join('')}</div>
@@ -165,15 +172,15 @@ $('#skillsGrid').innerHTML = SKILLS.map((s, i) => `
 
 const counts = { all: PROJECTS.length };
 PROJECTS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
-$('#filters').innerHTML = [['all', 'All'], ['web', 'Web'], ['design', 'Design'], ['video', 'Video'], ['ai', 'AI'], ['app', 'Apps']]
+$('#filters').innerHTML = [['all', 'All'], ['web', 'Web'], ['design', 'Design'], ['video', 'Video'], ['ai', 'AI'], ['app', 'Apps'], ['game', 'Games']]
   .map(([k, n], i) => `<button role="tab" data-f="${k}" class="${i ? '' : 'on'}" aria-selected="${!i}">${n}<sup>${counts[k]}</sup></button>`).join('');
 
 $('#workGrid').innerHTML = PROJECTS.map((p, i) => `
-  <button class="work-card ${i===PROJECTS.length-1&&PROJECTS.length%2?'full':(Math.floor(i/2)%2?(i%2?'wide':'narrow'):(i%2?'narrow':'wide'))}" data-id="${p.id}" data-cat="${p.cat}" style="--cat:${CAT[p.cat].c};--c1:${p.c1}" aria-label="${p.ext ? 'Visit website' : 'Open live demo'}: ${p.t}">
+  <button class="work-card ${i===PROJECTS.length-1&&PROJECTS.length%2?'full':(Math.floor(i/2)%2?(i%2?'wide':'narrow'):(i%2?'narrow':'wide'))}" data-id="${p.id}" data-cat="${p.cat}" style="--cat:${CAT[p.cat].c};--c1:${p.c1}" aria-label="${p.anchor ? 'See game launch' : p.ext ? 'Visit website' : 'Open live demo'}: ${p.t}">
     <div class="wc-media">
-      <img src="assets/shots/${p.id}.jpg?v=d1127r" alt="${p.t} screenshot" loading="lazy" onerror="this.remove()">
+      <img src="assets/shots/${p.id}.jpg?v=d1222g" alt="${p.t} screenshot" loading="lazy" onerror="this.remove()">
       ${p.vid ? `<video class="wc-vid" muted loop playsinline preload="none" poster="media/img/poster-${p.vid}.jpg"><source src="media/video/${p.vid}.mp4" type="video/mp4"></video><span class="wc-play"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Hover to preview</span>` : ''}
-      <span class="wc-badge"><i></i>${CAT[p.cat].n}</span><span class="wc-live">LIVE</span>
+      <span class="wc-badge"><i></i>${CAT[p.cat].n}</span><span class="wc-live">${p.anchor ? '23 DEC' : 'LIVE'}</span>
     </div>
     <div class="wc-body"><div><h3>${String(i + 1).padStart(2, '0')} · ${p.t}</h3><p>${p.sub}</p><div class="wc-tags">${p.stack.slice(0, 3).map(s => `<span>${s}</span>`).join('')}</div></div><span class="wc-arrow">↗</span></div>
   </button>`).join('');
@@ -402,6 +409,7 @@ const modal = $('#modal'), frame = $('#mFrame');
 let lastFocus;
 function openProject(id) {
   const p = PROJECTS.find(x => x.id === id); if (!p) return;
+  if (p.anchor) { const t = $(p.anchor); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
   if (p.ext) { window.open(p.ext, '_blank', 'noopener'); return; }
   lastFocus = document.activeElement;
   const url = p.url || `demos/${p.id}/index.html`;
