@@ -15,5 +15,5 @@ tag="backup/${stamp}"
 git tag -f "$tag" >/dev/null && echo "Tag:  $tag"
 branch="$(git rev-parse --abbrev-ref HEAD)"
 if git push -q origin "$tag" "$branch" 2>/dev/null; then echo "Pushed $branch and $tag to GitHub"; else echo "(GitHub push skipped: offline or no login)"; fi
-ls -1t "$dest"/*.zip 2>/dev/null | tail -n +21 | xargs -r rm -f
-ls -1t "$dest"/*.gitbundle 2>/dev/null | tail -n +6 | xargs -r rm -f
+ls -1t "$dest"/*.zip 2>/dev/null | tail -n +21 | while read -r old; do rm -f "$old"; done
+ls -1t "$dest"/*.gitbundle 2>/dev/null | tail -n +6 | while read -r old; do rm -f "$old"; done
